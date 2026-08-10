@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Panel Cliente";
 }
 
@@ -209,7 +209,79 @@
 
 
 
-      <a asp-controller="Cliente"
+      <a asp-controller="Admin"
+       asp-action="Horarios"
+       class="client-card">
+
+            <div class="icon">
+                🗓️
+            </div>
+
+            <h3>
+                Gestión de Horarios
+            </h3>
+
+            <p>
+                Administra los horarios de servicios y espacios.
+            </p>
+
+        </a>
+
+    <a asp-controller="Admin"
+       asp-action="Actividades"
+       class="client-card">
+
+            <div class="icon">
+                🏋️
+            </div>
+
+            <h3>
+                Actividades Grupales
+            </h3>
+
+            <p>
+                Crea actividades y controla los cupos disponibles.
+            </p>
+
+        </a>
+
+    <a asp-controller="Admin"
+       asp-action="Inventario"
+       class="client-card">
+
+            <div class="icon">
+                📦
+            </div>
+
+            <h3>
+                Gestión de Inventario
+            </h3>
+
+            <p>
+                Controla los productos e insumos del negocio.
+            </p>
+
+        </a>
+
+    <a asp-controller="Admin"
+       asp-action="Notificaciones"
+       class="client-card">
+
+            <div class="icon">
+                🔔
+            </div>
+
+            <h3>
+                Notificaciones
+            </h3>
+
+            <p>
+                Configura las alertas del sistema.
+            </p>
+
+        </a>
+
+    <a asp-controller="Cliente"
        asp-action="Nutricion"
        class="client-card">
 
