@@ -59,5 +59,21 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return View();
         }
+        public IActionResult Horarios()
+        {
+            return View();
+        }
+        public IActionResult Actividades()
+        {
+            return View();
+        }
+        public IActionResult Inventario()
+        {
+            return View();
+        }
+        public IActionResult Notificaciones()
+        {
+            return View();
+        }
     }
 }
