@@ -1,0 +1,224 @@
+﻿@{
+    ViewData["Title"] = "Notificaciones";
+}
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Notificaciones del Sistema
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Configura qué alertas se envían y a quién.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <!-- CONFIGURACION -->
+
+        <div class="col-lg-8 mb-4">
+
+            <div class="card bg-black border-warning shadow">
+
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        Canales y Alertas
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom border-secondary">
+
+                        <div>
+                            <strong>Recordatorios de citas</strong>
+                            <p class="text-secondary mb-0">
+                                Notifica a los clientes 24 horas antes de su actividad.
+                            </p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom border-secondary">
+
+                        <div>
+                            <strong>Vencimiento de membresías</strong>
+                            <p class="text-secondary mb-0">
+                                Alerta cuando una membresía está por vencer.
+                            </p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom border-secondary">
+
+                        <div>
+                            <strong>Cupos llenos en actividades</strong>
+                            <p class="text-secondary mb-0">
+                                Avisa al equipo cuando una actividad alcanza el cupo máximo.
+                            </p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom border-secondary">
+
+                        <div>
+                            <strong>Inventario bajo</strong>
+                            <p class="text-secondary mb-0">
+                                Notifica cuando un producto llega al stock mínimo.
+                            </p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox">
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-3">
+
+                        <div>
+                            <strong>Nuevas consultas de clientes</strong>
+                            <p class="text-secondary mb-0">
+                                Alerta al administrador cuando ingresa una consulta nueva.
+                            </p>
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" checked>
+                        </div>
+
+                    </div>
+
+                    <div class="text-end mt-3">
+
+                        <button type="button" class="btn btn-warning px-4" onclick="guardarNotificaciones()">
+                            Guardar Configuración
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RESUMEN -->
+
+        <div class="col-lg-4">
+
+            <div class="card bg-black border-warning shadow mb-4">
+
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        Canal de envío
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" value="notificaciones@wellnesshub.com">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Frecuencia de resumen</label>
+                        <select class="form-select">
+                            <option>Inmediata</option>
+                            <option selected>Diaria</option>
+                            <option>Semanal</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card bg-black border-warning shadow">
+
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        Últimas notificaciones enviadas
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Recordatorio de cita</strong><br>
+                        <span class="text-secondary">Enviado a 12 clientes · hace 2 horas</span>
+                    </p>
+
+                    <hr class="border-secondary">
+
+                    <p>
+                        <strong>Cupo lleno - Cross Training</strong><br>
+                        <span class="text-secondary">Enviado al equipo · hace 5 horas</span>
+                    </p>
+
+                    <hr class="border-secondary">
+
+                    <p class="mb-0">
+                        <strong>Membresía por vencer</strong><br>
+                        <span class="text-secondary">Enviado a 4 clientes · ayer</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        // Guardar configuración de notificaciones
+        function guardarNotificaciones() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Configuración guardada!",
+                text: "Las preferencias de notificaciones se actualizaron correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+    </script>
+
+}

@@ -1,0 +1,480 @@
+﻿@{
+    ViewData["Title"] = "Inventario";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Gestión de Inventario
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Administra el inventario de productos e insumos.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="alert alert-warning text-dark shadow mb-5">
+
+    <h4 class="fw-bold">
+        Estado del inventario
+    </h4>
+
+    <p class="mb-1">
+        Productos registrados:
+        <strong>4</strong>
+    </p>
+
+    <p class="mb-0">
+        Productos con stock bajo:
+        <strong>1</strong>
+    </p>
+
+</div>
+
+<!-- INVENTARIO -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="mb-1">
+            Productos e insumos
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta y administra las existencias disponibles.
+        </p>
+
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+
+        + Nuevo Producto
+
+    </button>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="card bg-black border-warning shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+
+                        <th>Producto</th>
+
+                        <th>Categoría</th>
+
+                        <th>Existencias</th>
+
+                        <th>Unidad</th>
+
+                        <th>Estado</th>
+
+                        <th class="text-center">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- PRODUCTO 1 -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+                            <strong>Toallas de Gimnasio</strong>
+                        </td>
+
+                        <td>
+                            Amenidades
+                        </td>
+
+                        <td>
+                            120
+                        </td>
+
+                        <td>
+                            Unidades
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Suficiente
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verProducto()">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarProducto()">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarProducto()">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- PRODUCTO 2 -->
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+                            <strong>Bandas de Resistencia</strong>
+                        </td>
+
+                        <td>
+                            Equipo Deportivo
+                        </td>
+
+                        <td>
+                            35
+                        </td>
+
+                        <td>
+                            Unidades
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Suficiente
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- PRODUCTO 3 -->
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+                            <strong>Botellas de Agua</strong>
+                        </td>
+
+                        <td>
+                            Cafetería
+                        </td>
+
+                        <td>
+                            8
+                        </td>
+
+                        <td>
+                            Cajas
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Stock Bajo
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- PRODUCTO 4 -->
+
+                    <tr>
+
+                        <td>4</td>
+
+                        <td>
+                            <strong>Colchonetas de Yoga</strong>
+                        </td>
+
+                        <td>
+                            Equipo Deportivo
+                        </td>
+
+                        <td>
+                            40
+                        </td>
+
+                        <td>
+                            Unidades
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Suficiente
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="productoModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Producto
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre del producto
+                    </label>
+
+                    <input type="text"
+                           id="nombreProducto"
+                           class="form-control"
+                           placeholder="Ej. Mancuernas 5kg">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Categoría
+                    </label>
+
+                    <select id="categoriaProducto" class="form-select">
+                        <option>Equipo Deportivo</option>
+                        <option>Amenidades</option>
+                        <option>Cafetería</option>
+                        <option>Limpieza</option>
+                    </select>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Existencias
+                        </label>
+
+                        <input type="number"
+                               id="cantidadProducto"
+                               class="form-control"
+                               placeholder="Ej. 20">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Unidad
+                        </label>
+
+                        <input type="text"
+                               id="unidadProducto"
+                               class="form-control"
+                               placeholder="Ej. Unidades">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="guardarProducto()">
+                    Guardar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        // Abrir modal para nuevo producto
+        function abrirModal() {
+
+            document.getElementById("nombreProducto").value = "";
+            document.getElementById("cantidadProducto").value = "";
+            document.getElementById("unidadProducto").value = "";
+
+            new bootstrap.Modal(
+                document.getElementById("productoModal")
+            ).show();
+        }
+
+        // Editar producto existente
+        function editarProducto() {
+
+            document.getElementById("nombreProducto").value = "Toallas de Gimnasio";
+            document.getElementById("cantidadProducto").value = "120";
+            document.getElementById("unidadProducto").value = "Unidades";
+
+            new bootstrap.Modal(
+                document.getElementById("productoModal")
+            ).show();
+        }
+
+        // Guardar producto
+        function guardarProducto() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Producto guardado!",
+                text: "El producto se guardó correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+        // Ver producto
+        function verProducto() {
+
+            Swal.fire({
+                icon: "info",
+                title: "Toallas de Gimnasio",
+                text: "Categoría: Amenidades | Existencias: 120 Unidades",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+        // Eliminar producto
+        function eliminarProducto() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Producto eliminado!",
+                text: "El producto fue eliminado correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+    </script>
+
+}

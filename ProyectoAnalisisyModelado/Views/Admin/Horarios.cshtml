@@ -1,0 +1,432 @@
+﻿@{
+    ViewData["Title"] = "Horarios";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Gestión de Horarios
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Administra los horarios de servicios y espacios disponibles.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="alert alert-warning text-dark shadow mb-5">
+
+    <h4 class="fw-bold">
+        Planificación semanal
+    </h4>
+
+    <p class="mb-1">
+        Espacios activos:
+        <strong>4</strong>
+    </p>
+
+    <p class="mb-0">
+        Horarios configurados:
+        <strong>3</strong>
+    </p>
+
+</div>
+
+<!-- HORARIOS -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="mb-1">
+            Horarios de servicios
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta y administra los horarios de cada espacio.
+        </p>
+
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+
+        + Nuevo Horario
+
+    </button>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="card bg-black border-warning shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+
+                        <th>Espacio</th>
+
+                        <th>Día</th>
+
+                        <th>Hora Inicio</th>
+
+                        <th>Hora Fin</th>
+
+                        <th>Estado</th>
+
+                        <th class="text-center">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- HORARIO 1 -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+                            <strong>Sala de Yoga</strong>
+                        </td>
+
+                        <td>
+                            Lunes a Viernes
+                        </td>
+
+                        <td>
+                            6:00 AM
+                        </td>
+
+                        <td>
+                            9:00 PM
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verHorario()">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarHorario()">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarHorario()">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- HORARIO 2 -->
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+                            <strong>Área de Cross Training</strong>
+                        </td>
+
+                        <td>
+                            Lunes, Miércoles y Viernes
+                        </td>
+
+                        <td>
+                            5:00 PM
+                        </td>
+
+                        <td>
+                            8:00 PM
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- HORARIO 3 -->
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+                            <strong>Piscina</strong>
+                        </td>
+
+                        <td>
+                            Fines de Semana
+                        </td>
+
+                        <td>
+                            8:00 AM
+                        </td>
+
+                        <td>
+                            4:00 PM
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Mantenimiento
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="horarioModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Horario
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Espacio
+                    </label>
+
+                    <select id="espacioHorario" class="form-select">
+                        <option>Sala de Yoga</option>
+                        <option>Área de Cross Training</option>
+                        <option>Piscina</option>
+                        <option>Sala de Spinning</option>
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Días
+                    </label>
+
+                    <input type="text"
+                           id="diasHorario"
+                           class="form-control"
+                           placeholder="Ej. Lunes a Viernes">
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Hora Inicio
+                        </label>
+
+                        <input type="time"
+                               id="inicioHorario"
+                               class="form-control">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Hora Fin
+                        </label>
+
+                        <input type="time"
+                               id="finHorario"
+                               class="form-control">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="guardarHorario()">
+                    Guardar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        // Abrir modal para nuevo horario
+        function abrirModal() {
+
+            document.getElementById("diasHorario").value = "";
+            document.getElementById("inicioHorario").value = "";
+            document.getElementById("finHorario").value = "";
+
+            new bootstrap.Modal(
+                document.getElementById("horarioModal")
+            ).show();
+        }
+
+        // Editar horario existente
+        function editarHorario() {
+
+            document.getElementById("diasHorario").value = "Lunes a Viernes";
+            document.getElementById("inicioHorario").value = "06:00";
+            document.getElementById("finHorario").value = "21:00";
+
+            new bootstrap.Modal(
+                document.getElementById("horarioModal")
+            ).show();
+        }
+
+        // Guardar horario
+        function guardarHorario() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Horario guardado!",
+                text: "El horario se guardó correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+        // Ver horario
+        function verHorario() {
+
+            Swal.fire({
+                icon: "info",
+                title: "Sala de Yoga",
+                text: "Lunes a Viernes | 6:00 AM - 9:00 PM",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+        // Eliminar horario
+        function eliminarHorario() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Horario eliminado!",
+                text: "El horario fue eliminado correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+    </script>
+
+}
