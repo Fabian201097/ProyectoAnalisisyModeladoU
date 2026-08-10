@@ -1,0 +1,522 @@
+﻿@{
+    ViewData["Title"] = "Pagos";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Pagos
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Consulta y administra los pagos de membresías.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+
+
+<!-- ACCIÓN -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="mb-1">
+            Pagos registrados
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta las transacciones y registra nuevos pagos.
+        </p>
+
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="registrarPago()">
+
+        + Registrar Pago
+
+    </button>
+
+</div>
+
+
+
+<!-- TABLA -->
+
+<div class="card bg-black border-warning shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Membresía</th>
+                        <th>Fecha</th>
+                        <th>Monto</th>
+                        <th>Método</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- PAGO 1 -->
+
+                    <tr>
+
+                        <td>
+                            1
+                        </td>
+
+                        <td>
+                            <strong>Juan Pérez</strong>
+                        </td>
+
+                        <td>
+                            Premium
+                        </td>
+
+                        <td>
+                            10/08/2026
+                        </td>
+
+                        <td>
+                            $60
+                        </td>
+
+                        <td>
+                            Tarjeta
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pagado
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verPago()">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="registrarPago()">
+
+                                Modificar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarPago()">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- PAGO 2 -->
+
+                    <tr>
+
+                        <td>
+                            2
+                        </td>
+
+                        <td>
+                            <strong>María Rodríguez</strong>
+                        </td>
+
+                        <td>
+                            Básico
+                        </td>
+
+                        <td>
+                            09/08/2026
+                        </td>
+
+                        <td>
+                            $30
+                        </td>
+
+                        <td>
+                            SINPE Móvil
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pagado
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+
+                                Modificar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- PAGO 3 -->
+
+                    <tr>
+
+                        <td>
+                            3
+                        </td>
+
+                        <td>
+                            <strong>Carlos Gómez</strong>
+                        </td>
+
+                        <td>
+                            Elite
+                        </td>
+
+                        <td>
+                            08/08/2026
+                        </td>
+
+                        <td>
+                            $100
+                        </td>
+
+                        <td>
+                            Tarjeta
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Pagado
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+
+                                Modificar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="pagoModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Registrar Pago
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cliente
+                    </label>
+
+                    <input type="text"
+                           id="clientePago"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Nombre del cliente">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Membresía
+                    </label>
+
+                    <input type="text"
+                           id="membresiaPago"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Membresía">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Fecha
+                    </label>
+
+                    <input type="text"
+                           id="fechaPago"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Fecha">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Monto
+                    </label>
+
+                    <input type="text"
+                           id="montoPago"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Monto">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Método de pago
+                    </label>
+
+                    <select id="metodoPago"
+                            class="form-select bg-black text-white border-secondary">
+
+                        <option>
+                            Tarjeta
+                        </option>
+
+                        <option>
+                            SINPE Móvil
+                        </option>
+
+                        <option>
+                            Transferencia bancaria
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="confirmarPago()">
+
+                    Registrar Pago
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+@section Scripts {
+
+    <script>
+
+        // Abrir modal para registrar pago
+
+        function registrarPago() {
+
+            document.getElementById("clientePago").value = "Juan Pérez";
+
+            document.getElementById("membresiaPago").value = "Premium";
+
+            document.getElementById("fechaPago").value = "10/08/2026";
+
+            document.getElementById("montoPago").value = "$60";
+
+            document.getElementById("metodoPago").value = "Tarjeta";
+
+
+            new bootstrap.Modal(
+                document.getElementById("pagoModal")
+            ).show();
+
+        }
+
+
+
+        // Confirmar registro de pago
+
+        function confirmarPago() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Pago registrado!",
+
+                text: "El pago de Juan Pérez fue registrado correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+
+
+        // Ver pago
+
+        function verPago() {
+
+            Swal.fire({
+
+                icon: "info",
+
+                title: "Pago #001",
+
+                text: "Cliente: Juan Pérez | Membresía: Premium | Monto: $60 | Método: Tarjeta",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+
+
+        // Eliminar pago
+
+        function eliminarPago() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Pago eliminado!",
+
+                text: "El pago de Juan Pérez fue eliminado correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+    </script>
+
+}

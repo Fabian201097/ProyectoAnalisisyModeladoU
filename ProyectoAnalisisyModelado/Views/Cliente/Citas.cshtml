@@ -1,0 +1,423 @@
+﻿@{
+    ViewData["Title"] = "Citas";
+}
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Actividades Grupales
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Inscríbete en clases y eventos disponibles.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+    </div>
+
+
+
+    <!-- RESUMEN -->
+
+    <div class="alert alert-warning text-dark shadow mb-5">
+
+
+        <h4 class="fw-bold">
+            Mi participación
+        </h4>
+
+
+        <p class="mb-1">
+            Membresía:
+            <strong>Premium</strong>
+        </p>
+
+
+        <p class="mb-0">
+
+            Actividades inscritas:
+
+            <span class="">
+                3
+            </span>
+
+        </p>
+
+
+    </div>
+
+
+
+
+    <!-- ACTIVIDADES DISPONIBLES -->
+
+
+    <h3 class="mb-4">
+        Clases disponibles
+    </h3>
+
+
+
+    <div class="row g-4">
+
+
+
+        <!-- YOGA -->
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100 activity-card">
+
+
+                <div class="card-body">
+
+
+                    <div class="text-center mb-3">
+
+                        <span class="display-4">
+                            🧘
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="text-warning text-center">
+                        Yoga
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        📅 Lunes y Miércoles
+                    </p>
+
+
+                    <p>
+                        ⏰ 6:00 PM - 7:00 PM
+                    </p>
+
+
+                    <p>
+                        👥 Cupos disponibles:
+                        <strong>
+                            8 / 20
+                        </strong>
+                    </p>
+
+
+                    <button class="btn btn-outline-warning w-100"
+                            onclick="inscribirse()">
+
+                        Inscribirme
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- CROSS TRAINING -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100 activity-card">
+
+
+                <div class="card-body">
+
+
+                    <div class="text-center mb-3">
+
+                        <span class="display-4">
+                            🏋️
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="text-warning text-center">
+                        Cross Training
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        📅 Martes y Jueves
+                    </p>
+
+
+                    <p>
+                        ⏰ 7:00 PM - 8:00 PM
+                    </p>
+
+
+                    <p>
+                        👥 Cupos disponibles:
+                        <strong>
+                            5 / 15
+                        </strong>
+                    </p>
+
+
+                    <button class="btn btn-outline-warning w-100"
+                            onclick="inscribirse()">
+
+                        Inscribirme
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- AIRE LIBRE -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100 activity-card">
+
+
+                <div class="card-body">
+
+
+                    <div class="text-center mb-3">
+
+                        <span class="display-4">
+                            🏃‍🌿
+                        </span>
+
+                    </div>
+
+
+                    <h3 class="text-warning text-center">
+                        Clase al Aire Libre
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        📅 Viernes
+                    </p>
+
+
+                    <p>
+                        ⏰ 5:00 PM - 6:00 PM
+                    </p>
+
+
+                    <p>
+                        👥 Cupos disponibles:
+                        <strong>
+                            20 / 25
+                        </strong>
+                    </p>
+
+
+                    <button class="btn btn-outline-warning w-100"
+                            onclick="inscribirse()">
+
+                        Inscribirme
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- MIS ACTIVIDADES -->
+
+
+    <h3 class="mt-5 mb-4">
+        Mis próximas actividades
+    </h3>
+
+
+
+    <div class="card bg-black border-warning shadow">
+
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-dark table-hover">
+
+
+                    <thead>
+
+                        <tr class="text-warning">
+
+                            <th>
+                                Actividad
+                            </th>
+
+                            <th>
+                                Fecha
+                            </th>
+
+                            <th>
+                                Hora
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Yoga
+                            </td>
+
+                            <td>
+                                10/08/2026
+                            </td>
+
+                            <td>
+                                6:00 PM
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Inscrito
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Cross Training
+                            </td>
+
+                            <td>
+                                12/08/2026
+                            </td>
+
+                            <td>
+                                7:00 PM
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Inscrito
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+@section Scripts {
+
+    <script>
+
+        function inscribirse(){
+
+            Swal.fire({
+
+                icon: 'success',
+                title: '¡Inscripción realizada!',
+                text: 'Te has registrado correctamente en la actividad.',
+                confirmButtonColor: '#f59e0b'
+
+            });
+
+        }
+
+    </script>
+
+}

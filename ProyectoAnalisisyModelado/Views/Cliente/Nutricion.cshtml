@@ -1,0 +1,425 @@
+﻿@{
+    ViewData["Title"] = "Nutrición";
+}
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100" style="padding-bottom: 120px !important;">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Mi Plan Nutricional
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Consulta las indicaciones asignadas por tu nutricionista.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+    </div>
+
+
+
+
+    <!-- RESUMEN DEL PLAN -->
+
+
+    <div class="alert alert-warning text-dark shadow mb-5">
+
+
+        <h4 class="fw-bold">
+            Plan actual: Definición muscular
+        </h4>
+
+
+        <p class="mb-1">
+            Nutricionista:
+            <strong>
+                Ana Rodríguez
+            </strong>
+        </p>
+
+
+        <p class="mb-0">
+
+            Estado:
+
+            <span class="badge bg-success">
+                Activo
+            </span>
+
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <!-- INFORMACION NUTRICIONAL -->
+
+
+    <div class="row g-4">
+
+
+
+        <!-- OBJETIVOS -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-4">
+                        🎯
+                    </span>
+
+
+                    <h3 class="text-warning mt-3">
+                        Objetivo
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        Reducir porcentaje de grasa y mantener masa muscular.
+                    </p>
+
+
+                    <p>
+                        Peso objetivo:
+                        <strong>
+                            75 kg
+                        </strong>
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- CALORIAS -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-4">
+                        🔥
+                    </span>
+
+
+                    <h3 class="text-warning mt-3">
+                        Consumo Diario
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <h2>
+                        2200
+                    </h2>
+
+
+                    <p>
+                        Calorías recomendadas
+                    </p>
+
+
+                    <p>
+                        Proteína:
+                        <strong>
+                            150g
+                        </strong>
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <!-- PROGRESO -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-4">
+                        📈
+                    </span>
+
+
+                    <h3 class="text-warning mt-3">
+                        Seguimiento
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        Última evaluación:
+                    </p>
+
+
+                    <h4>
+                        05/08/2026
+                    </h4>
+
+
+                    <span class="badge bg-success">
+                        En progreso
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- PLAN DE COMIDAS -->
+
+
+    <h3 class="mt-5 mb-4">
+        Plan de alimentación diario
+    </h3>
+
+
+
+    <div class="card bg-black border-warning shadow">
+
+
+        <div class="card-body">
+
+
+
+            <div class="table-responsive">
+
+
+                <table class="table table-dark table-hover align-middle">
+
+
+                    <thead>
+
+
+                        <tr class="text-warning">
+
+
+                            <th>
+                                Tiempo de comida
+                            </th>
+
+
+                            <th>
+                                Alimentos recomendados
+                            </th>
+
+
+                            <th>
+                                Horario
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                🍳 Desayuno
+                            </td>
+
+                            <td>
+                                Huevos, avena y fruta
+                            </td>
+
+                            <td>
+                                7:00 AM
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                🥗 Almuerzo
+                            </td>
+
+                            <td>
+                                Pollo, arroz integral y vegetales
+                            </td>
+
+                            <td>
+                                12:30 PM
+                            </td>
+
+                        </tr>
+
+
+
+
+                        <tr>
+
+                            <td>
+                                🥤 Merienda
+                            </td>
+
+                            <td>
+                                Yogurt y frutos secos
+                            </td>
+
+                            <td>
+                                4:00 PM
+                            </td>
+
+                        </tr>
+
+
+
+
+
+                        <tr>
+
+                            <td>
+                                🍲 Cena
+                            </td>
+
+                            <td>
+                                Proteína magra y ensalada
+                            </td>
+
+                            <td>
+                                8:00 PM
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- RECOMENDACIONES -->
+
+
+    <div class="card bg-black border-warning shadow mt-5 mb-5">
+
+
+        <div class="card-body">
+
+
+            <h4 class="text-warning">
+                Recomendaciones del nutricionista
+            </h4>
+
+
+            <hr class="border-warning">
+
+
+            <p>
+                ✓ Mantener hidratación de 2 litros de agua diarios.
+            </p>
+
+
+            <p>
+                ✓ Evitar alimentos procesados durante la semana.
+            </p>
+
+
+            <p>
+                ✓ Mantener horarios establecidos de comida.
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>

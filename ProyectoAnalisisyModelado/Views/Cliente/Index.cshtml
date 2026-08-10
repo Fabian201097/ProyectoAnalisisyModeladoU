@@ -19,18 +19,6 @@
                 Bienvenido a tu espacio personal Wellness Hub
             </p>
         </div>
-
-
-        <button class="client-profile-btn">
-            Mi Perfil
-        </button>
-        <a asp-controller="Home"
-           asp-action="Index"
-           class="logout-btn">
-
-            Cerrar sesión
-
-        </a>
     </div>
 
 
@@ -108,30 +96,28 @@
 
 
 
-    <div class="client-options">
+    <a asp-controller="Cliente"
+       asp-action="Perfil"
+       class="client-card">
 
-
-
-        <div class="client-card">
-
-            <div class="icon">
-                👤
-            </div>
-
-            <h3>
-                Mi Perfil
-            </h3>
-
-            <p>
-                Actualiza tus datos personales.
-            </p>
-
+        <div class="icon">
+            👤
         </div>
 
+        <h3>
+            Mi Perfil
+        </h3>
+
+        <p>
+            Actualiza tus datos personales.
+        </p>
+
+    </a>
 
 
-
-        <div class="client-card">
+    <a asp-controller="Cliente"
+       asp-action="Membresia"
+       class="client-card">
 
             <div class="icon">
                 💳
@@ -144,51 +130,88 @@
             <p>
                 Consulta tu plan y renovaciones.
             </p>
+        </a>
 
+    <a asp-controller="Cliente"
+       asp-action="Pagos"
+       class="client-card">
+
+        <div class="icon">
+            💲
         </div>
 
+        <h3>
+            Pagos
+        </h3>
+
+        <p>
+            Actualiza o renueva tu membresia.
+        </p>
+
+    </a>
+
+    <a asp-controller="Cliente"
+       asp-action="Facturacion"
+       class="client-card">
+
+        <div class="icon">
+            🧾
+        </div>
+
+        <h3>
+            Facturacion
+        </h3>
+
+        <p>
+            Consultar y descargar facturas.
+        </p>
+
+    </a>
 
 
 
-        <div class="client-card">
+    <a asp-controller="Cliente"
+       asp-action="Citas"
+       class="client-card">
 
             <div class="icon">
                 📅
             </div>
 
             <h3>
-                Mis Citas
+                Inscripción a Actividades
             </h3>
 
             <p>
                 Gestiona tus entrenamientos.
             </p>
 
-        </div>
+        </a>
 
 
 
-
-        <div class="client-card">
+    <a asp-controller="Cliente"
+       asp-action="Dashboard"
+       class="client-card">
 
             <div class="icon">
-                🏋️
+            📊
             </div>
 
             <h3>
-                Entrenamiento
+                Dashboard y Estadisticas
             </h3>
 
             <p>
-                Rutinas asignadas.
+            Resumen de mis actividades y estado de mi membresía.
             </p>
-
-        </div>
-
+         </a>
 
 
 
-        <div class="client-card">
+      <a asp-controller="Cliente"
+       asp-action="Nutricion"
+       class="client-card">
 
             <div class="icon">
                 🥗
@@ -202,12 +225,13 @@
                 Plan alimenticio personalizado.
             </p>
 
-        </div>
+        </a>
 
 
 
-
-        <div class="client-card">
+        <a asp-controller="Cliente"
+        asp-action="Progreso"
+        class="client-card">
 
             <div class="icon">
                 📈
@@ -220,11 +244,6 @@
             <p>
                 Evolución y estadísticas.
             </p>
-
-        </div>
-
+          </a>
 
     </div>
-
-
-</div>

@@ -1,0 +1,338 @@
+﻿@{
+    ViewData["Title"] = "Promociones";
+}
+
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100" style="padding-bottom:120px;">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Promociones y Descuentos
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Conoce las promociones disponibles para tu membresía.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+
+    </div>
+
+
+
+
+
+    <!-- PROMOCIONES DESTACADAS -->
+
+
+    <div class="alert alert-warning text-dark shadow mb-5">
+
+
+        <h4 class="fw-bold">
+            Ofertas especiales Wellness Hub 🎁
+        </h4>
+
+
+        <p class="mb-0">
+            Aprovecha beneficios exclusivos para clientes activos.
+        </p>
+
+
+    </div>
+
+
+
+
+
+
+    <h3 class="mb-4">
+        Promociones disponibles
+    </h3>
+
+
+
+
+
+    <div class="row g-4">
+
+
+
+
+
+        <!-- PROMOCION 1 -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-4">
+                        💪
+                    </span>
+
+
+                    <h3 class="text-warning mt-3">
+                        Descuento Premium
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <h2>
+                        20% OFF
+                    </h2>
+
+
+                    <p>
+                        Renovación de membresía Premium.
+                    </p>
+
+
+                    <p>
+                        Vigencia:
+                        <strong>
+                            Agosto 2026
+                        </strong>
+                    </p>
+
+
+                    <button class="btn btn-outline-warning"
+                            onclick="verPromocion()">
+
+                        Ver promoción
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- PROMOCION 2 -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-4">
+                        🥗
+                    </span>
+
+
+                    <h3 class="text-warning mt-3">
+                        Nutrición Gratis
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <h2>
+                        1 Consulta
+                    </h2>
+
+
+                    <p>
+                        Evaluación nutricional sin costo.
+                    </p>
+
+
+                    <p>
+                        Disponible para clientes Premium.
+                    </p>
+
+
+                    <button class="btn btn-outline-warning"
+                            onclick="verPromocion()">
+
+                        Ver promoción
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        <!-- PROMOCION 3 -->
+
+
+        <div class="col-lg-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-4">
+                        🏋️
+                    </span>
+
+
+                    <h3 class="text-warning mt-3">
+                        Entrenamiento Personal
+                    </h3>
+
+
+                    <hr class="border-warning">
+
+
+                    <h2>
+                        2x1
+                    </h2>
+
+
+                    <p>
+                        Sesiones con entrenador personal.
+                    </p>
+
+
+                    <p>
+                        Cupos limitados.
+                    </p>
+
+
+                    <button class="btn btn-outline-warning"
+                            onclick="verPromocion()">
+
+                        Ver promoción
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+    <!-- BENEFICIOS CLIENTE -->
+
+
+    <div class="card bg-black border-warning shadow mt-5">
+
+
+        <div class="card-header bg-warning text-dark">
+
+
+            <h4 class="mb-0">
+                Mis beneficios actuales
+            </h4>
+
+
+        </div>
+
+
+
+        <div class="card-body">
+
+
+            <p>
+                ✓ Acceso a promociones exclusivas.
+            </p>
+
+
+            <p>
+                ✓ Descuentos en servicios adicionales.
+            </p>
+
+
+            <p>
+                ✓ Beneficios según tu membresía Premium.
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+@section Scripts {
+
+    <script>
+
+        function verPromocion(){
+
+            Swal.fire({
+
+                icon:'info',
+                title:'Promoción disponible',
+                text:'Puedes solicitar esta promoción desde administración.',
+                confirmButtonColor:'#f59e0b'
+
+            });
+
+        }
+
+    </script>
+
+}

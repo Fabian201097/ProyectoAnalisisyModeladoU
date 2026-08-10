@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["Title"] = "Panel Cliente";
+}
+
+
+<div class="client-panel">
+
+
+    <!-- HEADER -->
+
+    <div class="client-header">
+
+        <div>
+            <h1>
+                Hola, <span>Juan Admin</span>
+            </h1>
+
+            <p>
+                Espacio Administrativo de Wellness Hub.
+            </p>
+        </div>
+    </div>
+
+
+
+
+    <!-- INDICADORES -->
+
+
+    <div class="client-summary">
+
+
+        <div class="summary-card">
+
+            <h3>
+                Membresía
+            </h3>
+
+            <strong>
+                Premium
+            </strong>
+
+            <p>
+                Vence: 30/08/2026
+            </p>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <h3>
+                Clientes Nuevos
+            </h3>
+
+            <strong>
+                200+
+            </strong>
+
+            <p>
+                Este mes
+            </p>
+
+        </div>
+
+
+
+        <div class="summary-card">
+
+            <h3>
+                Satisfaccion
+            </h3>
+
+            <strong>
+                +25%
+            </strong>
+
+            <p>
+                Clientes Satisfechos
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- MENU -->
+
+    <h2 class="section-title">
+        Area de Gestión
+    </h2>
+
+
+
+    <a asp-controller="Admin"
+       asp-action="Perfil"
+       class="client-card">
+
+        <div class="icon">
+            👤
+        </div>
+
+        <h3>
+            Administracion de Clientes
+        </h3>
+
+        <p>
+            Actualiza tus datos personales.
+        </p>
+
+    </a>
+
+
+    <a asp-controller="Admin"
+       asp-action="Membresia"
+       class="client-card">
+
+            <div class="icon">
+                💳
+            </div>
+
+            <h3>
+                Membresía
+            </h3>
+
+            <p>
+                Consulta tu plan y renovaciones.
+            </p>
+        </a>
+
+    <a asp-controller="Admin"
+       asp-action="Pagos"
+       class="client-card">
+
+        <div class="icon">
+            💲
+        </div>
+
+        <h3>
+            Pagos
+        </h3>
+
+        <p>
+            Actualiza o renueva tu membresia.
+        </p>
+
+    </a>
+
+    <a asp-controller="Admin"
+       asp-action="Facturacion"
+       class="client-card">
+
+        <div class="icon">
+            🧾
+        </div>
+
+        <h3>
+            Facturacion
+        </h3>
+
+        <p>
+            Consultar y descargar facturas.
+        </p>
+
+    </a>
+
+
+
+    <a asp-controller="Admin"
+       asp-action="Citas"
+       class="client-card">
+
+            <div class="icon">
+                📅
+            </div>
+
+            <h3>
+                Inscripción a Actividades
+            </h3>
+
+            <p>
+                Gestiona tus entrenamientos.
+            </p>
+
+        </a>
+
+
+
+    <a asp-controller="Cliente"
+       asp-action="Dashboard"
+       class="client-card">
+
+            <div class="icon">
+            📊
+            </div>
+
+            <h3>
+                Dashboard y Estadisticas
+            </h3>
+
+            <p>
+            Resumen de mis actividades y estado de mi membresía.
+            </p>
+         </a>
+
+
+
+      <a asp-controller="Cliente"
+       asp-action="Nutricion"
+       class="client-card">
+
+            <div class="icon">
+                🥗
+            </div>
+
+            <h3>
+                Nutrición
+            </h3>
+
+            <p>
+                Plan alimenticio personalizado.
+            </p>
+
+        </a>
+
+
+
+        <a asp-controller="Cliente"
+        asp-action="Progreso"
+        class="client-card">
+
+            <div class="icon">
+                📈
+            </div>
+
+            <h3>
+                Mi progreso
+            </h3>
+
+            <p>
+                Evolución y estadísticas.
+            </p>
+          </a>
+
+    </div>

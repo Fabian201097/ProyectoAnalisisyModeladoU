@@ -1,0 +1,216 @@
+﻿@{
+    ViewData["Title"] = "Mi Membresía";
+}
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Mi Membresía
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Consulta tu plan actual y los beneficios disponibles.
+            </p>
+        </div>
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+            ← Volver al Panel
+        </a>
+
+    </div>
+
+
+    <!-- MEMBRESIA ACTUAL -->
+
+    <div class="alert alert-warning text-dark mb-5 shadow">
+
+        <h4 class="fw-bold">
+            Tu membresía actual: Premium
+        </h4>
+
+        <p class="mb-0">
+            Estado:
+            <span class="badge bg-success">
+                Activa
+            </span>
+
+            | Próxima renovación: 30/08/2026
+        </p>
+
+    </div>
+
+
+    <!-- PLANES DISPONIBLES -->
+
+    <h3 class="mb-4">
+        Planes disponibles
+    </h3>
+
+
+    <div class="row g-4">
+
+
+        <!-- BASICO -->
+
+        <div class="col-md-4">
+
+            <div class="card membership-card h-100 bg-black border-warning shadow">
+
+                <div class="card-body text-center">
+
+                    <h3 class="text-warning">
+                        Básico
+                    </h3>
+
+                    <h2 class="fw-bold">
+                        $30
+                    </h2>
+
+                    <hr class="border-warning">
+
+                    <p>
+                        ✓ Acceso gimnasio
+                    </p>
+
+                    <p>
+                        ✓ Clases grupales
+                    </p>
+
+
+                    <button class="btn btn-outline-warning mt-3" onclick="guardarMembresia()">
+                        Seleccionar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PREMIUM -->
+
+        <div class="col-md-4">
+
+            <div class="card membership-card active-plan h-100 bg-black border-warning shadow">
+
+                <div class="card-body text-center">
+
+
+                    <span class="badge bg-warning text-dark mb-3">
+                        PLAN ACTUAL
+                    </span>
+
+
+                    <h3 class="text-warning">
+                        Premium
+                    </h3>
+
+
+                    <h2 class="fw-bold">
+                        $60
+                    </h2>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        ✓ Acceso gimnasio
+                    </p>
+
+                    <p>
+                        ✓ Entrenador personal
+                    </p>
+
+                    <p>
+                        ✓ Plan nutricional
+                    </p>
+
+
+                    <button class="btn btn-warning mt-3">
+                        Membresía Activa
+                    </button>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- ELITE -->
+
+        <div class="col-md-4">
+
+
+            <div class="card membership-card h-100 bg-black border-warning shadow">
+
+                <div class="card-body text-center">
+
+
+                    <h3 class="text-warning">
+                        Elite
+                    </h3>
+
+
+                    <h2 class="fw-bold">
+                        $100
+                    </h2>
+
+
+                    <hr class="border-warning">
+
+
+                    <p>
+                        ✓ Plan completo personalizado
+                    </p>
+
+                    <p>
+                        ✓ Entrenamiento avanzado
+                    </p>
+
+                    <p>
+                        ✓ Seguimiento personalizado
+                    </p>
+
+
+                    <button class="btn btn-outline-warning mt-3" onclick="guardarMembresia()">
+                        Seleccionar
+                    </button>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+    <script>
+        function guardarMembresia() {
+        Swal.fire({
+        icon: 'success',
+        title: '¡Nueva membresia agregada al carrito!',
+        text: 'La información se actualizó correctamente.',
+        confirmButtonColor: '#f59e0b'
+        });
+        }
+    </script>
+}

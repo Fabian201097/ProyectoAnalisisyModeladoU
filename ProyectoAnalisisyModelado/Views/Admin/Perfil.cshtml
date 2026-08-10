@@ -1,0 +1,389 @@
+﻿@{
+    ViewData["Title"] = "Mi Perfil";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Perfil de Juan Perez
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Administra y actualiza la información personal de los Clientes.
+            </p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        <!-- INFORMACION PERSONAL -->
+        <div class="col-lg-8 mb-4">
+
+            <div class="card bg-black border-warning shadow">
+
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        Cliente
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" value="Juan">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Apellidos</label>
+                                <input type="text" class="form-control" value="Pérez Gómez">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" value="juan@email.com">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" value="8888-8888">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Fecha de Nacimiento</label>
+                                <input type="date" class="form-control" value="1998-05-20">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Género</label>
+                                <select class="form-select">
+                                    <option>Masculino</option>
+                                    <option>Femenino</option>
+                                    <option>Prefiero no indicar</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Dirección</label>
+                                <textarea class="form-control" rows="3">Heredia, Costa Rica</textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="text-end">
+
+                            <button type="button" class="btn btn-warning px-4 alert" onclick="guardarCambios()">
+                                Guardar Cambios
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RESUMEN DEL CLIENTE -->
+        <div class="col-lg-4">
+
+            <div class="card bg-black border-warning shadow mb-4">
+
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        Resumen
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Usuario:</strong><br />
+                        Juan Pérez
+                    </p>
+
+                    <hr class="border-secondary">
+
+                    <p>
+                        <strong>Membresía:</strong><br />
+                        Premium
+                    </p>
+
+                    <hr class="border-secondary">
+
+                    <p>
+                        <strong>Estado:</strong><br />
+                        <span class="badge bg-success">
+                            Activa
+                        </span>
+                    </p>
+
+                    <hr class="border-secondary">
+
+                    <p>
+                        <strong>Vencimiento:</strong><br />
+                        30/08/2026
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="card bg-black border-warning shadow">
+
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        Seguridad
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <button class="btn btn-outline-warning w-100 mb-3">
+                        Cambiar Contraseña
+                    </button>
+
+                    <button class="btn btn-outline-light w-100">
+                        Actualizar Fotografía
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <h3 class="mb-4">
+        Listado de Clientes
+    </h3>
+
+
+    <div class="card bg-black border-warning shadow">
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle">
+
+                    <thead>
+
+                        <tr class="text-warning">
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Nombre Cliente
+                            </th>
+
+                            <th>
+                                Fecha de Ingreso
+                            </th>
+
+                            <th>
+                                Concepto
+                            </th>
+
+                            <th>
+                                Monto
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Acción
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                #CLI-001
+                            </td>
+                            <td>
+                                Carlos Morales
+                            </td>
+                            <td>
+                                30/07/2026
+                            </td>
+
+                            <td>
+                                Membresía Premium
+                            </td>
+
+                            <td>
+                                $60
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-warning">
+                                    Pendiente
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-outline-warning btn-sm"
+                                        onclick="modificarCliente()">
+
+                                    Modificar Cliente
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                #CLI-002
+                            </td>
+                            <td>
+                                Juan Perez
+                            </td>
+                            <td>
+                                30/06/2026
+                            </td>
+
+                            <td>
+                                Membresía Premium
+                            </td>
+
+                            <td>
+                                $60
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Pagada
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-outline-warning btn-sm"
+                                        onclick="modificarCliente()">
+
+                                    Modificar Cliente
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                #CLI-003
+                            </td>
+                            <td>
+                                Maria Rodriguez
+                            </td>
+                            <td>
+                                30/05/2026
+                            </td>
+
+                            <td>
+                                Membresía Premium
+                            </td>
+
+                            <td>
+                                $60
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-danger">
+                                    Inactiva
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-outline-warning btn-sm"
+                                        onclick="modificarCliente()">
+
+                                    Modificar Cliente
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+</div>
+
+
+@section Scripts {
+    <script>
+        function guardarCambios() {
+        Swal.fire({
+        icon: 'success',
+        title: '¡Cambios guardados!',
+        text: 'La información se actualizó correctamente.',
+        confirmButtonColor: '#f59e0b'
+        });
+        }
+    </script>
+                <script>
+                    function modificarCliente() {
+                    Swal.fire({
+                    icon: 'success',
+                    title: '¡Nuevo Cliente Seleccionado!',
+                    text: 'Modifique la informacion del cliente.',
+                    confirmButtonColor: '#f59e0b'
+                    });
+                    }
+                </script>
+}
+         

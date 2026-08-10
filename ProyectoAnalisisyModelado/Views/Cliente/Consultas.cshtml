@@ -1,0 +1,218 @@
+﻿@{
+    ViewData["Title"] = "Consultas";
+}
+
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100" style="padding-bottom:120px;">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Consultas
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Envía tus consultas al área correspondiente.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+
+    </div>
+
+
+
+
+
+    <!-- FORMULARIO -->
+
+
+    <div class="row justify-content-center">
+
+
+        <div class="col-lg-7">
+
+
+            <div class="card bg-black border-warning shadow">
+
+
+                <div class="card-header bg-warning text-dark">
+
+
+                    <h4 class="mb-0">
+                        Nueva Consulta
+                    </h4>
+
+
+                </div>
+
+
+
+                <div class="card-body">
+
+
+                    <form>
+
+
+                        <!-- DESTINATARIO -->
+
+
+                        <div class="mb-4">
+
+
+                            <label class="form-label">
+                                Enviar consulta a:
+                            </label>
+
+
+                            <select class="form-select">
+
+
+                                <option>
+                                    Seleccione un área
+                                </option>
+
+
+                                <option>
+                                    🏋️ Entrenador
+                                </option>
+
+
+                                <option>
+                                    🥗 Nutrición
+                                </option>
+
+
+                                <option>
+                                    ⚙️ Administración
+                                </option>
+
+
+                            </select>
+
+
+                        </div>
+
+
+
+
+
+                        <!-- ASUNTO -->
+
+
+                        <div class="mb-4">
+
+
+                            <label class="form-label">
+                                Asunto
+                            </label>
+
+
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Ej: Consulta sobre mi rutina">
+
+
+                        </div>
+
+
+
+
+
+                        <!-- MENSAJE -->
+
+
+                        <div class="mb-4">
+
+
+                            <label class="form-label">
+                                Mensaje
+                            </label>
+
+
+                            <textarea class="form-control"
+                                      rows="5"
+                                      placeholder="Escribe tu consulta aquí..."></textarea>
+
+
+                        </div>
+
+
+
+
+
+                        <!-- BOTON -->
+
+
+                        <div class="text-end">
+
+
+                            <button type="button"
+                                    class="btn btn-warning px-4"
+                                    onclick="enviarConsulta()">
+
+
+                                Enviar Consulta
+
+
+                            </button>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+@section Scripts {
+
+    <script>
+
+        function enviarConsulta(){
+
+            Swal.fire({
+
+                icon:'success',
+                title:'Consulta enviada',
+                text:'Tu consulta fue enviada correctamente.',
+                confirmButtonColor:'#f59e0b'
+
+            });
+
+        }
+
+    </script>
+
+}

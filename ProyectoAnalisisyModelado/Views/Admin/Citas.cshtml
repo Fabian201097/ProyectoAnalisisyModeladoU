@@ -1,0 +1,537 @@
+﻿@{
+    ViewData["Title"] = "Citas";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Citas
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Administra las citas y actividades programadas.
+        </p>
+
+    </div>
+
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="alert alert-warning text-dark shadow mb-5">
+
+
+    <h4 class="fw-bold">
+        Gestión de citas
+    </h4>
+
+    <p class="mb-1">
+        Citas programadas:
+        <strong>3</strong>
+    </p>
+
+    <p class="mb-0">
+        Citas activas:
+        <strong>3</strong>
+    </p>
+
+
+</div>
+
+<!-- CITAS -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+
+    <div>
+
+        <h3 class="mb-1">
+            Citas programadas
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta y administra las citas de los clientes.
+        </p>
+
+    </div>
+
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+
+        + Nueva Cita
+
+    </button>
+
+
+</div>
+
+<!-- TABLA -->
+
+<div class="card bg-black border-warning shadow">
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+
+                        <th>Cliente</th>
+
+                        <th>Actividad</th>
+
+                        <th>Fecha</th>
+
+                        <th>Hora</th>
+
+                        <th>Estado</th>
+
+                        <th class="text-center">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- CITA 1 -->
+
+                    <tr>
+
+                        <td>
+                            1
+                        </td>
+
+                        <td>
+                            <strong>Juan Pérez</strong>
+                        </td>
+
+                        <td>
+                            Yoga
+                        </td>
+
+                        <td>
+                            10/08/2026
+                        </td>
+
+                        <td>
+                            6:00 PM
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Confirmada
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verCita()">
+
+                                Ver
+
+                            </button>
+
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarCita()">
+
+                                Editar
+
+                            </button>
+
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarCita()">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- CITA 2 -->
+
+                    <tr>
+
+                        <td>
+                            2
+                        </td>
+
+                        <td>
+                            <strong>María Rodríguez</strong>
+                        </td>
+
+                        <td>
+                            Cross Training
+                        </td>
+
+                        <td>
+                            12/08/2026
+                        </td>
+
+                        <td>
+                            7:00 PM
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Confirmada
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+
+                    <!-- CITA 3 -->
+
+                    <tr>
+
+                        <td>
+                            3
+                        </td>
+
+                        <td>
+                            <strong>Carlos Gómez</strong>
+                        </td>
+
+                        <td>
+                            Clase al Aire Libre
+                        </td>
+
+                        <td>
+                            14/08/2026
+                        </td>
+
+                        <td>
+                            5:00 PM
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Confirmada
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="citaModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Cita
+                </h5>
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+
+            <div class="modal-body">
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cliente
+                    </label>
+
+                    <input type="text"
+                           id="clienteCita"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Nombre del cliente">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Actividad
+                    </label>
+
+                    <input type="text"
+                           id="actividadCita"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Actividad">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Fecha
+                    </label>
+
+                    <input type="text"
+                           id="fechaCita"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Fecha">
+
+                </div>
+
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Hora
+                    </label>
+
+                    <input type="text"
+                           id="horaCita"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Hora">
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="modal-footer border-warning">
+
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="guardarCita()">
+
+                    Guardar
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+
+        // Abrir modal para nueva cita
+        function abrirModal() {
+
+            document.getElementById("clienteCita").value = "";
+
+            document.getElementById("actividadCita").value = "";
+
+            document.getElementById("fechaCita").value = "";
+
+            document.getElementById("horaCita").value = "";
+
+
+            new bootstrap.Modal(
+                document.getElementById("citaModal")
+            ).show();
+
+        }
+
+
+
+        // Editar cita
+        function editarCita() {
+
+            document.getElementById("clienteCita").value =
+                "Juan Pérez";
+
+            document.getElementById("actividadCita").value =
+                "Yoga";
+
+            document.getElementById("fechaCita").value =
+                "10/08/2026";
+
+            document.getElementById("horaCita").value =
+                "6:00 PM";
+
+
+            new bootstrap.Modal(
+                document.getElementById("citaModal")
+            ).show();
+
+        }
+
+
+
+        // Guardar cita
+        function guardarCita() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Cita guardada!",
+
+                text: "La cita se guardó correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+
+
+        // Ver cita
+        function verCita() {
+
+            Swal.fire({
+
+                icon: "info",
+
+                title: "Cita #001",
+
+                text: "Cliente: Juan Pérez | Actividad: Yoga | Fecha: 10/08/2026 | Hora: 6:00 PM",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+
+
+        // Eliminar cita
+        function eliminarCita() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Cita eliminada!",
+
+                text: "La cita de Juan Pérez fue eliminada correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+
+    </script>
+
+}

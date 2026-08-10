@@ -246,6 +246,7 @@ footer {
     min-height: 100vh;
     background: #080808;
     padding: 120px 60px 40px;
+    padding-bottom: 200px;
 }
 
 
@@ -422,4 +423,15 @@ footer {
     .logout-btn:hover {
         background: #ff7a00;
         color: white;
+    }
+
+.client-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+    .client-card:hover {
+        text-decoration: none;
+        color: inherit;
     }

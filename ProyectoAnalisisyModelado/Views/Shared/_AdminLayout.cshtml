@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Wellness Hub</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet" href="~/css/site.css" />
+
+</head>
+
+
+<body class="bg-dark text-light">
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-warning">
+
+        <div class="container-fluid">
+
+
+            <a class="navbar-brand text-warning fw-bold"
+               asp-controller="Admin"
+               asp-action="Index">
+
+                Wellness Hub
+
+            </a>
+
+
+            <div>
+                <button class="btn btn-outline-warning me-2"
+                        onclick="mostrarNotificacion()">
+
+                    🔔
+
+                </button>
+
+                <a class="btn btn-outline-warning me-2"
+                   asp-controller="Cliente"
+                   asp-action="Consultas">
+
+                    💬 Consultas
+
+                </a>
+
+                <a class="btn btn-outline-warning me-2"
+                   asp-controller="Cliente"
+                   asp-action="Promociones">
+
+                    🎁 Promociones
+
+                </a>
+
+                <a class="btn btn-outline-warning me-2"
+                   asp-controller="Cliente"
+                   asp-action="Biblioteca">
+
+                    📚 Biblioteca
+
+                </a>
+
+                <a class="btn btn-outline-danger"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    Cerrar sesión
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <main>
+
+        @RenderBody()
+
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+
+        function mostrarNotificacion(){
+
+        Swal.fire({
+
+        icon: 'info',
+        title: 'Recordatorio',
+        text: 'Mañana tienes cita de nutrición a las 5:00 PM.',
+        confirmButtonColor: '#f59e0b'
+
+        });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

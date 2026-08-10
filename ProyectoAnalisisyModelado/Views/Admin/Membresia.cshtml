@@ -1,0 +1,523 @@
+﻿@{
+    ViewData["Title"] = "Mi Membresía";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+
+    <div>
+        <h2 class="fw-bold mb-1">
+            Membresías
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Actualiza las membresías disponibles.
+        </p>
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+        ← Volver al Panel
+    </a>
+
+
+</div>
+
+<!-- PLANES DISPONIBLES -->
+
+<h3 class="mb-4">
+    Planes disponibles
+</h3>
+
+<div class="row g-4">
+
+
+    <!-- BASICO -->
+
+    <div class="col-md-4">
+
+        <div class="card membership-card h-100 bg-black border-warning shadow">
+
+            <div class="card-body text-center">
+
+                <h3 class="text-warning">
+                    Básico
+                </h3>
+
+                <h2 class="fw-bold">
+                    $30
+                </h2>
+
+                <hr class="border-warning">
+
+                <p>
+                    ✓ Acceso gimnasio
+                </p>
+
+                <p>
+                    ✓ Clases grupales
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PREMIUM -->
+
+    <div class="col-md-4">
+
+        <div class="card membership-card active-plan h-100 bg-black border-warning shadow">
+
+            <div class="card-body text-center">
+
+                <span class="badge bg-warning text-dark mb-3">
+                    PLAN ACTUAL
+                </span>
+
+                <h3 class="text-warning">
+                    Premium
+                </h3>
+
+                <h2 class="fw-bold">
+                    $60
+                </h2>
+
+                <hr class="border-warning">
+
+                <p>
+                    ✓ Acceso gimnasio
+                </p>
+
+                <p>
+                    ✓ Entrenador personal
+                </p>
+
+                <p>
+                    ✓ Plan nutricional
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ELITE -->
+
+    <div class="col-md-4">
+
+        <div class="card membership-card h-100 bg-black border-warning shadow">
+
+            <div class="card-body text-center">
+
+                <h3 class="text-warning">
+                    Elite
+                </h3>
+
+                <h2 class="fw-bold">
+                    $100
+                </h2>
+
+                <hr class="border-warning">
+
+                <p>
+                    ✓ Plan completo personalizado
+                </p>
+
+                <p>
+                    ✓ Entrenamiento avanzado
+                </p>
+
+                <p>
+                    ✓ Seguimiento personalizado
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+
+</div>
+
+
+<!-- GESTIÓN DE MEMBRESÍAS -->
+
+<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+
+
+    <div>
+        <h3 class="mb-1">
+            Gestión de membresías
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Administra los planes disponibles.
+        </p>
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+        + Nueva Membresía
+    </button>
+
+
+</div>
+
+<!-- TABLA CRUD -->
+
+<div class="card bg-black border-warning shadow">
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+                        <th>Plan</th>
+                        <th>Precio</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+
+
+                    <!-- BÁSICO -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+                            <strong>Básico</strong>
+                        </td>
+
+                        <td>
+                            $30
+                        </td>
+
+                        <td>
+                            Acceso al gimnasio y clases grupales.
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activa
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verBasico()">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarBasico()">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarBasico()">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- PREMIUM -->
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+                            <strong>Premium</strong>
+                        </td>
+
+                        <td>
+                            $60
+                        </td>
+
+                        <td>
+                            Gimnasio, entrenador personal y plan nutricional.
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activa
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- ELITE -->
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+                            <strong>Elite</strong>
+                        </td>
+
+                        <td>
+                            $100
+                        </td>
+
+                        <td>
+                            Plan personalizado, entrenamiento avanzado y seguimiento.
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activa
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- MODAL NUEVA / EDITAR MEMBRESÍA -->
+
+<div class="modal fade"
+     id="membresiaModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Membresía
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre del plan
+                    </label>
+
+                    <input type="text"
+                           id="nombreMembresia"
+                           class="form-control"
+                           placeholder="Ej. Gold">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Precio
+                    </label>
+
+                    <input type="number"
+                           id="precioMembresia"
+                           class="form-control"
+                           placeholder="Ej. 75">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea id="descripcionMembresia"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Descripción del plan"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="guardarMembresia()">
+                    Guardar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        // Abrir modal para nueva membresía
+        function abrirModal() {
+
+            document.getElementById("nombreMembresia").value = "";
+            document.getElementById("precioMembresia").value = "";
+            document.getElementById("descripcionMembresia").value = "";
+
+            new bootstrap.Modal(
+                document.getElementById("membresiaModal")
+            ).show();
+        }
+
+
+        // Editar membresía básica
+        function editarBasico() {
+
+            document.getElementById("nombreMembresia").value = "Básico";
+            document.getElementById("precioMembresia").value = "30";
+            document.getElementById("descripcionMembresia").value =
+                "Acceso gimnasio y clases grupales.";
+
+            new bootstrap.Modal(
+                document.getElementById("membresiaModal")
+            ).show();
+        }
+
+
+        // Guardar nueva membresía
+        function guardarMembresia() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Guardado!",
+                text: "La membresía se guardó correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+
+            document.getElementById("nombreMembresia").value = "";
+            document.getElementById("precioMembresia").value = "";
+            document.getElementById("descripcionMembresia").value = "";
+        }
+
+
+        // Ver membresía básica
+        function verBasico() {
+
+            Swal.fire({
+                icon: "info",
+                title: "Membresía Básico",
+                text: "Precio: $30 | Acceso al gimnasio y clases grupales.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+
+        // Eliminar membresía básica
+        function eliminarBasico() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Membresía eliminada!",
+                text: "La membresía Básico fue eliminada correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+
+        // Seleccionar plan básico
+        function seleccionarBasico() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Plan seleccionado!",
+                text: "Has seleccionado la membresía Básico.",
+                confirmButtonColor: "#f59e0b"
+            });
+        }
+
+    </script>
+
+}

@@ -1,0 +1,405 @@
+﻿@{
+    ViewData["Title"] = "Facturación";
+}
+
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+
+    <div>
+        <h2 class="fw-bold mb-1">
+            Facturación
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Actualiza las Facturas disponibles.
+        </p>
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+        ← Volver al Panel
+    </a>
+
+
+</div>
+
+<!-- GENERAR FACTURA -->
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+
+
+    <div>
+        <h3 class="mb-1">
+            Facturas
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta las transacciones y genera sus facturas.
+        </p>
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="generarFactura()">
+        + Generar Factura
+    </button>
+
+
+</div>
+
+<!-- TABLA DE FACTURAS -->
+
+<div class="card bg-black border-warning shadow">
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Membresía</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+
+                    <!-- TRANSACCIÓN 1 -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+                            <strong>Juan Pérez</strong>
+                        </td>
+
+                        <td>
+                            Premium
+                        </td>
+
+                        <td>
+                            10/08/2026
+                        </td>
+
+                        <td>
+                            $60
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Pagada
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verFactura()">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="generarFactura()">
+                                Generar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarFactura()">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TRANSACCIÓN 2 -->
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+                            <strong>María Rodríguez</strong>
+                        </td>
+
+                        <td>
+                            Básico
+                        </td>
+
+                        <td>
+                            09/08/2026
+                        </td>
+
+                        <td>
+                            $30
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Pagada
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Generar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- TRANSACCIÓN 3 -->
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+                            <strong>Carlos Gómez</strong>
+                        </td>
+
+                        <td>
+                            Elite
+                        </td>
+
+                        <td>
+                            08/08/2026
+                        </td>
+
+                        <td>
+                            $100
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Pagada
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Generar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="facturaModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Generar Factura
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cliente
+                    </label>
+
+                    <input type="text"
+                           id="clienteFactura"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Nombre del cliente">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Membresía
+                    </label>
+
+                    <input type="text"
+                           id="membresiaFactura"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Membresía">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Fecha
+                    </label>
+
+                    <input type="text"
+                           id="fechaFactura"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Fecha">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Total
+                    </label>
+
+                    <input type="text"
+                           id="totalFactura"
+                           class="form-control bg-black text-white border-secondary"
+                           placeholder="Total">
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="confirmarFactura()">
+                    Generar Factura
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        // Abrir modal para generar factura
+        function generarFactura() {
+
+            document.getElementById("clienteFactura").value = "Juan Pérez";
+            document.getElementById("membresiaFactura").value = "Premium";
+            document.getElementById("fechaFactura").value = "10/08/2026";
+            document.getElementById("totalFactura").value = "$60";
+
+            new bootstrap.Modal(
+                document.getElementById("facturaModal")
+            ).show();
+
+        }
+
+
+        // Confirmar generación de factura
+        function confirmarFactura() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Factura generada!",
+                text: "La factura de Juan Pérez fue generada correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+
+        }
+
+
+        // Ver factura
+        function verFactura() {
+
+            Swal.fire({
+                icon: "info",
+                title: "Factura #001",
+                text: "Cliente: Juan Pérez | Membresía: Premium | Total: $60",
+                confirmButtonColor: "#f59e0b"
+            });
+
+        }
+
+
+        // Eliminar factura
+        function eliminarFactura() {
+
+            Swal.fire({
+                icon: "success",
+                title: "¡Factura eliminada!",
+                text: "La factura de Juan Pérez fue eliminada correctamente.",
+                confirmButtonColor: "#f59e0b"
+            });
+
+        }
+
+    </script>
+
+}

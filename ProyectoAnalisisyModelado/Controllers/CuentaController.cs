@@ -15,7 +15,15 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return RedirectToAction("Index", "Cliente");
         }
-
+        public IActionResult RegistrarAdmin()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult RegistrarAdmin(string nombre, string correo, string telefono)
+        {
+            return RedirectToAction("Index", "Admin");
+        }
     }
 }
 

@@ -1,0 +1,499 @@
+﻿@{
+    ViewData["Title"] = "Mi Progreso";
+}
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100" style="padding-bottom:120px;">
+
+
+    <!-- HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Mi Progreso Físico
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Registra y consulta tu evolución física.
+            </p>
+
+        </div>
+
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+
+            ← Volver al Panel
+
+        </a>
+
+    </div>
+
+
+
+
+
+    <!-- RESUMEN ACTUAL -->
+
+
+    <div class="alert alert-warning text-dark shadow mb-5">
+
+
+        <h4 class="fw-bold">
+            Última evaluación
+        </h4>
+
+
+        <p class="mb-1">
+            Fecha:
+            <strong>
+                05/08/2026
+            </strong>
+        </p>
+
+
+        <p class="mb-0">
+
+            Estado:
+
+            <span class="badge bg-success">
+                En progreso
+            </span>
+
+        </p>
+
+
+    </div>
+
+
+
+
+
+    <!-- INDICADORES -->
+
+
+    <div class="row g-4 mb-5">
+
+
+        <div class="col-md-3">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-5">
+                        ⚖️
+                    </span>
+
+
+                    <h4 class="text-warning mt-3">
+                        Peso
+                    </h4>
+
+
+                    <h2>
+                        78 kg
+                    </h2>
+
+
+                    <p class="text-success">
+                        ↓ 2 kg
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-5">
+                        💪
+                    </span>
+
+
+                    <h4 class="text-warning mt-3">
+                        Masa muscular
+                    </h4>
+
+
+                    <h2>
+                        62 kg
+                    </h2>
+
+
+                    <p class="text-success">
+                        +3%
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-5">
+                        🔥
+                    </span>
+
+
+                    <h4 class="text-warning mt-3">
+                        Grasa corporal
+                    </h4>
+
+
+                    <h2>
+                        18%
+                    </h2>
+
+
+                    <p class="text-success">
+                        -2%
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <div class="col-md-3">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+
+                <div class="card-body text-center">
+
+
+                    <span class="display-5">
+                        📏
+                    </span>
+
+
+                    <h4 class="text-warning mt-3">
+                        Altura
+                    </h4>
+
+
+                    <h2>
+                        1.78 m
+                    </h2>
+
+
+                    <p>
+                        Registrada
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- REGISTRAR PROGRESO -->
+
+
+    <div class="row g-4">
+
+
+
+        <div class="col-lg-6">
+
+
+            <div class="card bg-black border-warning shadow">
+
+
+                <div class="card-header bg-warning text-dark">
+
+
+                    <h4 class="mb-0">
+                        Registrar nueva medición
+                    </h4>
+
+
+                </div>
+
+
+
+                <div class="card-body">
+
+
+                    <form>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Peso actual (kg)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   placeholder="Ej: 77">
+
+                        </div>
+
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Porcentaje de grasa
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   placeholder="Ej: 17">
+
+                        </div>
+
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Observaciones
+                            </label>
+
+                            <textarea class="form-control"
+                                      rows="3"
+                                      placeholder="Comentarios sobre tu progreso"></textarea>
+
+                        </div>
+
+
+
+                        <div class="text-end">
+
+
+                            <button type="button"
+                                    class="btn btn-warning"
+                                    onclick="guardarProgreso()">
+
+                                Guardar Progreso
+
+                            </button>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <!-- HISTORIAL -->
+
+
+        <div class="col-lg-6">
+
+
+            <div class="card bg-black border-warning shadow">
+
+
+                <div class="card-header bg-warning text-dark">
+
+
+                    <h4 class="mb-0">
+                        Historial de evolución
+                    </h4>
+
+
+                </div>
+
+
+
+                <div class="card-body">
+
+
+                    <table class="table table-dark table-hover">
+
+
+                        <thead>
+
+
+                            <tr class="text-warning">
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Peso
+                                </th>
+
+                                <th>
+                                    Grasa
+                                </th>
+
+                            </tr>
+
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                            <tr>
+
+                                <td>
+                                    05/08/2026
+                                </td>
+
+                                <td>
+                                    78 kg
+                                </td>
+
+                                <td>
+                                    18%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    05/07/2026
+                                </td>
+
+                                <td>
+                                    80 kg
+                                </td>
+
+                                <td>
+                                    20%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    05/06/2026
+                                </td>
+
+                                <td>
+                                    82 kg
+                                </td>
+
+                                <td>
+                                    22%
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+@section Scripts {
+
+    <script>
+
+        function guardarProgreso(){
+
+            Swal.fire({
+
+                icon:'success',
+                title:'¡Progreso registrado!',
+                text:'Tu nueva medición fue guardada correctamente.',
+                confirmButtonColor:'#f59e0b'
+
+            });
+
+        }
+
+    </script>
+
+}

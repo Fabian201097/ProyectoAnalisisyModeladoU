@@ -1,0 +1,331 @@
+﻿@{
+    ViewData["Title"] = "Facturación";
+}
+
+<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h2 class="fw-bold mb-1">
+                Mis Facturas
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Consulta y descarga el historial de tus pagos.
+            </p>
+        </div>
+
+        <a asp-controller="Cliente"
+           asp-action="Index"
+           class="btn btn-outline-warning">
+            ← Volver al Panel
+        </a>
+
+    </div>
+
+
+    <!-- RESUMEN DE FACTURACION -->
+
+    <div class="alert alert-warning text-dark shadow mb-5">
+
+        <h4 class="fw-bold">
+            Resumen de pagos
+        </h4>
+
+        <p class="mb-1">
+            Membresía actual:
+            <strong>Premium</strong>
+        </p>
+
+        <p class="mb-1">
+            Último pago:
+            <strong>$60</strong>
+        </p>
+
+        <p class="mb-0">
+            Estado:
+            <span class="badge bg-success">
+                Pagado
+            </span>
+        </p>
+
+    </div>
+
+
+
+    <!-- HISTORIAL DE FACTURAS -->
+
+    <h3 class="mb-4">
+        Historial de Facturas
+    </h3>
+
+
+    <div class="card bg-black border-warning shadow">
+
+        <div class="card-body">
+
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle">
+
+                    <thead>
+
+                        <tr class="text-warning">
+
+                            <th>
+                                Número
+                            </th>
+
+                            <th>
+                                Fecha
+                            </th>
+
+                            <th>
+                                Concepto
+                            </th>
+
+                            <th>
+                                Monto
+                            </th>
+
+                            <th>
+                                Estado
+                            </th>
+
+                            <th>
+                                Acción
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                #FAC-001
+                            </td>
+
+                            <td>
+                                30/07/2026
+                            </td>
+
+                            <td>
+                                Membresía Premium
+                            </td>
+
+                            <td>
+                                $60
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Pagada
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-outline-warning btn-sm"
+                                        onclick="descargarFactura()">
+
+                                    Descargar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                #FAC-002
+                            </td>
+
+                            <td>
+                                30/06/2026
+                            </td>
+
+                            <td>
+                                Membresía Premium
+                            </td>
+
+                            <td>
+                                $60
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Pagada
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-outline-warning btn-sm"
+                                        onclick="descargarFactura()">
+
+                                    Descargar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                #FAC-003
+                            </td>
+
+                            <td>
+                                30/05/2026
+                            </td>
+
+                            <td>
+                                Membresía Premium
+                            </td>
+
+                            <td>
+                                $60
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Pagada
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button class="btn btn-outline-warning btn-sm"
+                                        onclick="descargarFactura()">
+
+                                    Descargar
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- METODOS DE PAGO -->
+
+    <div class="row mt-5">
+
+
+        <div class="col-md-4">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+                <div class="card-body text-center">
+
+                    <h4 class="text-warning">
+                        Ultimo método de pago
+                    </h4>
+
+                    <p>
+                        💳 Tarjeta terminada en 4582
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="col-md-8">
+
+
+            <div class="card bg-black border-warning shadow h-100">
+
+                <div class="card-body">
+
+                    <h4 class="text-warning">
+                        Próximo cobro
+                    </h4>
+
+                    <p>
+                        Tu próxima renovación será el:
+                    </p>
+
+                    <h3>
+                        30/08/2026
+                    </h3>
+
+                    <span class="badge bg-success">
+                        Membresía activa
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function descargarFactura(){
+
+            Swal.fire({
+
+                icon: 'success',
+                title: 'Factura descargada',
+                text: 'La factura se generó correctamente.',
+                confirmButtonColor: '#f59e0b'
+
+            });
+
+        }
+
+    </script>
+
+}
