@@ -1,0 +1,563 @@
+﻿@{
+    ViewData["Title"] = "Colaboradores";
+} 
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Administración de Colaboradores
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Gestiona la información de los colaboradores del gimnasio.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="alert alert-warning text-dark shadow mb-5">
+
+    <h4 class="fw-bold">
+        Estado de los colaboradores
+    </h4>
+
+    <p class="mb-1">
+        Colaboradores registrados:
+        <strong>12</strong>
+    </p>
+
+    <p class="mb-0">
+        Colaboradores activos:
+        <strong>10</strong>
+    </p>
+
+</div>
+
+<!-- COLABORADORES -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="mb-1">
+            Personal del gimnasio
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta y administra la información del personal.
+        </p>
+
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+
+        + Agregar Colaborador
+
+    </button>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="card bg-black border-warning shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+
+                        <th>Nombre</th>
+
+                        <th>Cargo</th>
+
+                        <th>Correo</th>
+
+                        <th>Teléfono</th>
+
+                        <th>Estado</th>
+
+                        <th class="text-center">
+                            Acciones
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- COLABORADOR 1 -->
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+                            <strong>Juan Pérez</strong>
+                        </td>
+
+                        <td>
+                            Entrenador Personal
+                        </td>
+
+                        <td>
+                            juan@gym.com
+                        </td>
+
+                        <td>
+                            8888-1111
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activo
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verColaborador()">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarColaborador()">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarColaborador()">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- COLABORADOR 2 -->
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+                            <strong>Ana López</strong>
+                        </td>
+
+                        <td>
+                            Recepcionista
+                        </td>
+
+                        <td>
+                            ana@gym.com
+                        </td>
+
+                        <td>
+                            8888-2222
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activo
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- COLABORADOR 3 -->
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+                            <strong>María Rodríguez</strong>
+                        </td>
+
+                        <td>
+                            Nutricionista
+                        </td>
+
+                        <td>
+                            maria@gym.com
+                        </td>
+
+                        <td>
+                            8888-3333
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activo
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- COLABORADOR 4 -->
+
+                    <tr>
+
+                        <td>4</td>
+
+                        <td>
+                            <strong>Carlos Solís</strong>
+                        </td>
+
+                        <td>
+                            Instructor
+                        </td>
+
+                        <td>
+                            carlos@gym.com
+                        </td>
+
+                        <td>
+                            8888-4444
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                Inactivo
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1">
+                                Ver
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Eliminar
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="colaboradorModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Colaborador
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body"> 
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre
+                    </label>
+
+                    <input id="nombre"
+                           type="text"
+                           class="form-control"
+                           placeholder="Nombre del colaborador">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Apellidos
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Apellidos">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cargo
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>Entrenador Personal</option>
+
+                        <option>Instructor</option>
+
+                        <option>Nutricionista</option>
+
+                        <option>Recepcionista</option>
+
+                        <option>Administrador</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Correo Electrónico
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           placeholder="correo@correo.com">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Teléfono
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="8888-8888">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Estado
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>Activo</option>
+
+                        <option>Inactivo</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-warning">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-warning"
+                        onclick="guardarColaborador()">
+
+                    Guardar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        function abrirModal() {
+
+            document.getElementById("nombre").value = "";
+
+            new bootstrap.Modal(
+                document.getElementById("colaboradorModal")
+            ).show();
+
+        }
+
+        function editarColaborador() {
+
+            document.getElementById("nombre").value = "Juan Pérez";
+
+            new bootstrap.Modal(
+                document.getElementById("colaboradorModal")
+            ).show();
+
+        }
+
+        function guardarColaborador() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Colaborador guardado!",
+
+                text: "La información del colaborador fue registrada correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+        function verColaborador() {
+
+            Swal.fire({
+
+                icon: "info",
+
+                title: "Información del colaborador",
+
+                html: `
+
+                <div class="text-start">
+
+                    <p><strong>Nombre:</strong> Juan Pérez</p>
+
+                    <p><strong>Cargo:</strong> Entrenador Personal</p>
+
+                    <p><strong>Correo:</strong> juan@gym.com</p>
+
+                    <p><strong>Teléfono:</strong> 8888-1111</p>
+
+                    <p><strong>Estado:</strong> Activo</p>
+
+                </div>
+
+                `,
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+        function eliminarColaborador() {
+
+            Swal.fire({
+
+                title: "¿Eliminar colaborador?",
+
+                text: "Esta acción es únicamente demostrativa.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#dc3545",
+
+                cancelButtonColor: "#6c757d"
+
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+
+                        icon: "success",
+
+                        title: "¡Colaborador eliminado!",
+
+                        text: "El colaborador fue eliminado correctamente.",
+
+                        confirmButtonColor: "#f59e0b"
+
+                    });
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}

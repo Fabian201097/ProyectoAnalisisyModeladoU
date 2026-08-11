@@ -1,0 +1,672 @@
+﻿@{
+    ViewData["Title"] = "Promocionesadmin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Promociones y Descuentos
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Crea y administra promociones para incentivar la adquisición de membresías y servicios.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<!-- TARJETAS -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card border-warning shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+                    Promociones Activas
+                </h6>
+
+                <h2 class="fw-bold text-warning">
+                    8
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-success shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+                    Clientes Beneficiados
+                </h6>
+
+                <h2 class="fw-bold text-success">
+                    132
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-info shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+                    Descuento Promedio
+                </h6>
+
+                <h2 class="fw-bold text-info">
+                    20%
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-danger shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+                    Finalizadas
+                </h6>
+
+                <h2 class="fw-bold text-danger">
+                    4
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="mb-1">
+
+            Lista de Promociones
+
+        </h3>
+
+        <p class="text-secondary mb-0">
+
+            Consulta las promociones disponibles para los clientes.
+
+        </p>
+
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+
+        + Agregar Promoción
+
+    </button>
+
+</div>
+
+<div class="card bg-black border-warning shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+
+                        <th>Promoción</th>
+
+                        <th>Tipo</th>
+
+                        <th>Descuento</th>
+
+                        <th>Inicio</th>
+
+                        <th>Finaliza</th>
+
+                        <th>Estado</th>
+
+                        <th class="text-center">
+
+                            Acciones
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+
+                            Membresía Anual
+
+                        </td>
+
+                        <td>
+
+                            Membresías
+
+                        </td>
+
+                        <td>
+
+                            20%
+
+                        </td>
+
+                        <td>
+
+                            01/08/2026
+
+                        </td>
+
+                        <td>
+
+                            31/08/2026
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Activa
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verPromocion()">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarPromocion()">
+
+                                Editar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarPromocion()">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+
+                            Estudiantes
+
+                        </td>
+
+                        <td>
+
+                            Convenio
+
+                        </td>
+
+                        <td>
+
+                            15%
+
+                        </td>
+
+                        <td>
+
+                            10/08/2026
+
+                        </td>
+
+                        <td>
+
+                            30/09/2026
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Activa
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning">
+
+                                Editar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+
+                            Black Friday
+
+                        </td>
+
+                        <td>
+
+                            Temporal
+
+                        </td>
+
+                        <td>
+
+                            40%
+
+                        </td>
+
+                        <td>
+
+                            20/11/2026
+
+                        </td>
+
+                        <td>
+
+                            30/11/2026
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-secondary">
+
+                                Programada
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning">
+
+                                Editar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="promocionModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+
+                    Registrar Promoción
+
+                </h5>
+
+                <button class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body"> 
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombre de la promoción
+                    </label>
+
+                    <input id="promocion"
+                           class="form-control"
+                           placeholder="Nombre de la promoción">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tipo
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>Membresía</option>
+                        <option>Clases</option>
+                        <option>Nutrición</option>
+                        <option>Entrenamiento Personal</option>
+                        <option>Evento Especial</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descuento (%)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           placeholder="0">
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Fecha Inicio
+                            </label>
+
+                            <input type="date"
+                                   class="form-control">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Fecha Final
+                            </label>
+
+                            <input type="date"
+                                   class="form-control">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Descripción
+                    </label>
+
+                    <textarea class="form-control"
+                              rows="4"
+                              placeholder="Descripción de la promoción"></textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Estado
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>Activa</option>
+                        <option>Programada</option>
+                        <option>Finalizada</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-warning">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-warning"
+                        onclick="guardarPromocion()">
+
+                    Guardar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        function abrirModal() {
+
+            document.getElementById("promocion").value = "";
+
+            new bootstrap.Modal(
+                document.getElementById("promocionModal")
+            ).show();
+
+        }
+
+        function editarPromocion() {
+
+            document.getElementById("promocion").value = "Membresía Anual";
+
+            new bootstrap.Modal(
+                document.getElementById("promocionModal")
+            ).show();
+
+        }
+
+        function guardarPromocion() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Promoción registrada!",
+
+                text: "La promoción fue almacenada correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+        function verPromocion() {
+
+            Swal.fire({
+
+                icon: "info",
+
+                title: "Detalle de la Promoción",
+
+                html: `
+
+                <div class="text-start">
+
+                    <p><strong>Nombre:</strong> Membresía Anual</p>
+
+                    <p><strong>Tipo:</strong> Membresías</p>
+
+                    <p><strong>Descuento:</strong> 20%</p>
+
+                    <p><strong>Inicio:</strong> 01/08/2026</p>
+
+                    <p><strong>Finaliza:</strong> 31/08/2026</p>
+
+                    <p><strong>Estado:</strong> Activa</p>
+
+                </div>
+
+                `,
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+        function eliminarPromocion() {
+
+            Swal.fire({
+
+                title: "¿Eliminar promoción?",
+
+                text: "Esta acción es únicamente demostrativa.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#dc3545",
+
+                cancelButtonColor: "#6c757d"
+
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+
+                        icon: "success",
+
+                        title: "¡Promoción eliminada!",
+
+                        text: "La promoción fue eliminada correctamente.",
+
+                        confirmButtonColor: "#f59e0b"
+
+                    });
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}

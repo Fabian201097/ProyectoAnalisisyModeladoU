@@ -75,5 +75,21 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return View();
         }
+        public IActionResult Colaboradores()
+        {
+            return View();
+        }
+        public IActionResult Evaluaciones()
+        {
+            return View();
+        }
+        public IActionResult PlanesNutricionales()
+        {
+            return View();
+        }
+        public IActionResult Promocionesadmin()
+        {
+            return View();
+        }
     }
 }

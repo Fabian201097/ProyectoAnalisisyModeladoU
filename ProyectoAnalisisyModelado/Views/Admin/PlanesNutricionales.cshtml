@@ -1,0 +1,686 @@
+﻿@{
+    ViewData["Title"] = "Planes Nutricionales";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Planes Nutricionales
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Supervisa los planes nutricionales asignados a los clientes del gimnasio.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<!-- TARJETAS -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card border-warning shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+
+                    Planes Activos
+
+                </h6>
+
+                <h2 class="fw-bold text-warning">
+
+                    56
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-success shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+
+                    Nutricionistas
+
+                </h6>
+
+                <h2 class="fw-bold text-success">
+
+                    4
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-info shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+
+                    Clientes Asignados
+
+                </h6>
+
+                <h2 class="fw-bold text-info">
+
+                    73
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card border-danger shadow h-100">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-secondary">
+
+                    Pendientes
+
+                </h6>
+
+                <h2 class="fw-bold text-danger">
+
+                    6
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TABLA -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h3 class="mb-1">
+
+            Planes Nutricionales
+
+        </h3>
+
+        <p class="text-secondary mb-0">
+
+            Consulta y administra los planes registrados.
+
+        </p>
+
+    </div>
+
+    <button class="btn btn-warning"
+            onclick="abrirModal()">
+
+        + Agregar Plan
+
+    </button>
+
+</div>
+
+<div class="card bg-black border-warning shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+
+                        <th>Cliente</th>
+
+                        <th>Objetivo</th>
+
+                        <th>Nutricionista</th>
+
+                        <th>Fecha</th>
+
+                        <th>Estado</th>
+
+                        <th class="text-center">
+
+                            Acciones
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>
+
+                            Laura Gómez
+
+                        </td>
+
+                        <td>
+
+                            Pérdida de peso
+
+                        </td>
+
+                        <td>
+
+                            María Rodríguez
+
+                        </td>
+
+                        <td>
+
+                            15/08/2026
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Activo
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info me-1"
+                                    onclick="verPlan()">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning me-1"
+                                    onclick="editarPlan()">
+
+                                Editar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="eliminarPlan()">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>
+
+                            Carlos Pérez
+
+                        </td>
+
+                        <td>
+
+                            Ganancia muscular
+
+                        </td>
+
+                        <td>
+
+                            Ana Solís
+
+                        </td>
+
+                        <td>
+
+                            12/08/2026
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Activo
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning">
+
+                                Editar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>3</td>
+
+                        <td>
+
+                            Sofía Ramírez
+
+                        </td>
+
+                        <td>
+
+                            Mantenimiento
+
+                        </td>
+
+                        <td>
+
+                            María Rodríguez
+
+                        </td>
+
+                        <td>
+
+                            10/08/2026
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-secondary">
+
+                                Pendiente
+
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info">
+
+                                Ver
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-warning">
+
+                                Editar
+
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+
+                                Eliminar
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="planModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+
+                    Registrar Plan Nutricional
+
+                </h5>
+
+                <button class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body"> 
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cliente
+                    </label>
+
+                    <input id="cliente"
+                           class="form-control"
+                           placeholder="Nombre del cliente">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Objetivo
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>Pérdida de peso</option>
+                        <option>Ganancia muscular</option>
+                        <option>Mantenimiento</option>
+                        <option>Definición</option>
+                        <option>Aumento de rendimiento</option>
+
+                    </select>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Peso (kg)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   placeholder="70">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Altura (cm)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   placeholder="170">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nutricionista
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>María Rodríguez</option>
+                        <option>Ana Solís</option>
+                        <option>Juan Vargas</option>
+                        <option>Andrea Mora</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Fecha de Inicio
+                    </label>
+
+                    <input type="date"
+                           class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Observaciones
+                    </label>
+
+                    <textarea class="form-control"
+                              rows="4"
+                              placeholder="Observaciones del plan"></textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Estado
+                    </label>
+
+                    <select class="form-select">
+
+                        <option>Activo</option>
+                        <option>Pendiente</option>
+                        <option>Finalizado</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-warning">
+
+                <button class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-warning"
+                        onclick="guardarPlan()">
+
+                    Guardar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        function abrirModal() {
+
+            document.getElementById("cliente").value = "";
+
+            new bootstrap.Modal(
+                document.getElementById("planModal")
+            ).show();
+
+        }
+
+        function editarPlan() {
+
+            document.getElementById("cliente").value = "Laura Gómez";
+
+            new bootstrap.Modal(
+                document.getElementById("planModal")
+            ).show();
+
+        }
+
+        function guardarPlan() {
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Plan registrado!",
+
+                text: "El plan nutricional fue almacenado correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+        function verPlan() {
+
+            Swal.fire({
+
+                icon: "info",
+
+                title: "Detalle del Plan",
+
+                html: `
+
+                <div class="text-start">
+
+                    <p><strong>Cliente:</strong> Laura Gómez</p>
+
+                    <p><strong>Objetivo:</strong> Pérdida de peso</p>
+
+                    <p><strong>Peso:</strong> 72 kg</p>
+
+                    <p><strong>Altura:</strong> 168 cm</p>
+
+                    <p><strong>Nutricionista:</strong> María Rodríguez</p>
+
+                    <p><strong>Estado:</strong> Activo</p>
+
+                </div>
+
+                `,
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+        function eliminarPlan() {
+
+            Swal.fire({
+
+                title: "¿Eliminar plan nutricional?",
+
+                text: "Esta acción es únicamente demostrativa.",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonText: "Sí",
+
+                cancelButtonText: "Cancelar",
+
+                confirmButtonColor: "#dc3545",
+
+                cancelButtonColor: "#6c757d"
+
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    Swal.fire({
+
+                        icon: "success",
+
+                        title: "¡Plan eliminado!",
+
+                        text: "El plan nutricional fue eliminado correctamente.",
+
+                        confirmButtonColor: "#f59e0b"
+
+                    });
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}
