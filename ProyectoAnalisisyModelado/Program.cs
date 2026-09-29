@@ -1,4 +1,12 @@
+using Microsoft.EntityFrameworkCore;
+using ProyectoAnalisisyModelado.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<WellnessHubContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("WellnessHubConnection")
+    ));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

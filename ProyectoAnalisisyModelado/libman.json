@@ -1,0 +1,5 @@
+{
+  "ConnectionStrings": {
+    "WellnessHubConnection": "Server=64.236.186.35,1433;Database=WellnessHub_Dev;User Id=whsqladmin;Password=WellnessHub123*;TrustServerCertificate=True;"
+  }
+}
