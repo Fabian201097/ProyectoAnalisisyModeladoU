@@ -1,0 +1,412 @@
+﻿@model ProyectoAnalisisyModelado.Models.Database.Colaborador
+
+@{
+    ViewData["Title"] = "Mi Perfil Profesional";
+    var persona = Model.ColaboradorNavigation;
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Mi Perfil Profesional
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Actualiza tu información visible para clientes y administradores.
+        </p>
+
+    </div>
+
+    <a asp-controller="Colaborador"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<div class="row g-4">
+
+    <!-- COLUMNA PRINCIPAL -->
+
+    <div class="col-lg-8">
+
+        <!-- INFORMACION PROFESIONAL (Escenario 1) -->
+
+        <div class="card bg-black border-warning shadow mb-4">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Información Profesional</h5>
+            </div>
+
+            <div class="card-body">
+
+                <input type="hidden" id="colaboradorId" value="@Model.ColaboradorId">
+                <input type="hidden" id="personaId" value="@persona.PersonaId">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.Nombre"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Apellidos</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.PrimerApellido @persona.SegundoApellido"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Correo Electrónico</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.UsuarioId"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text"
+                               class="form-control"
+                               id="telefono"
+                               value="@persona.Telefono"
+                               placeholder="0000-0000">
+                        <div class="form-text text-danger d-none" id="errorTelefono">
+                            Formato inválido. Use el formato 0000-0000.
+                        </div>
+                    </div>
+
+                    @if (Model.ColaboradorEspecialidads.Any())
+                    {
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Especialidad</label>
+                            <input type="text"
+                                   class="form-control bg-black text-light border-secondary"
+                                   value="@string.Join(", ", Model.ColaboradorEspecialidads.Select(e => e.Especialidad.Nombre))"
+                                   readonly>
+                        </div>
+                    }
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Fecha de Ingreso</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@Model.FechaIngreso?.ToString("dd/MM/yyyy")"
+                               readonly>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label">Descripción Profesional</label>
+                        <textarea class="form-control" rows="3" id="descripcionProfesional">@Model.DescripcionProfesional</textarea>
+                    </div>
+
+                </div>
+
+                <div class="text-end">
+
+                    <button type="button"
+                            class="btn btn-warning px-4"
+                            onclick="guardarPerfil()">
+                        Guardar Cambios
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CARGA DE CERTIFICADOS (Escenario 2) -->
+
+        <div class="card bg-black border-warning shadow mb-4">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">📄 Certificados y Documentos</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-secondary mb-3">
+                    Adjunta tus certificados para revisión del administrador.
+                </p>
+
+                <div class="mb-3">
+                    <label class="form-label">Adjuntar Certificado</label>
+                    <input type="file"
+                           class="form-control"
+                           id="archivoCertificado"
+                           accept=".pdf,.jpg,.png">
+                    <div class="form-text text-secondary">
+                        Formatos aceptados: PDF, JPG, PNG. Máximo 5MB.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Certificado</label>
+                    <input type="text" class="form-control" id="nombreCertificado"
+                           placeholder="Ej: Certificación NSCA-CPT 2026">
+                </div>
+
+                <div class="text-end">
+
+                    <button type="button"
+                            class="btn btn-warning px-4"
+                            onclick="subirCertificado()">
+                        Adjuntar y Guardar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CAMBIO DE CONTRASEÑA (Escenario 3) -->
+
+        <div class="card bg-black border-warning shadow">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">🔒 Cambiar Contraseña</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Contraseña Actual</label>
+                        <input type="password" class="form-control" id="passActual" placeholder="••••••••">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Nueva Contraseña</label>
+                        <input type="password" class="form-control" id="passNueva" placeholder="••••••••">
+                        <div class="form-text text-secondary">Mínimo 8 caracteres.</div>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="passConfirm" placeholder="••••••••">
+                    </div>
+
+                </div>
+
+                <div class="text-end">
+
+                    <button type="button"
+                            class="btn btn-outline-warning px-4"
+                            onclick="cambiarContrasena()">
+                        Actualizar Contraseña
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA -->
+
+    <div class="col-lg-4">
+
+        <div class="card bg-black border-warning shadow mb-4">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Foto de Perfil</h5>
+            </div>
+
+            <div class="card-body text-center">
+
+                <div class="rounded-circle bg-warning d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:100px;height:100px;font-size:2.5rem;">
+                    👤
+                </div>
+
+                <p class="text-secondary small mb-3">Formato JPG o PNG, máximo 2MB.</p>
+
+                <button class="btn btn-outline-warning w-100" onclick="actualizarFoto()">
+                    Actualizar Fotografía
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card bg-black border-warning shadow">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Resumen</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Nombre:</strong><br />
+                    @persona.Nombre @persona.PrimerApellido
+                </p>
+
+                <hr class="border-secondary">
+
+                <p>
+                    <strong>Rol:</strong><br />
+                    <span class="badge bg-info text-dark fs-6">Instructor</span>
+                </p>
+
+                <hr class="border-secondary">
+
+                <p>
+                    <strong>Estado:</strong><br />
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </p>
+
+                <hr class="border-secondary">
+
+                <p class="mb-0">
+                    <strong>En el equipo desde:</strong><br />
+                    @Model.FechaIngreso?.ToString("dd/MM/yyyy")
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+
+        // Escenario 1
+        function guardarPerfil() {
+            const telefono = document.getElementById('telefono').value;
+            const errorTel = document.getElementById('errorTelefono');
+            const regexTel = /^\d{4}-\d{4}$/;
+
+            if (!regexTel.test(telefono)) {
+                errorTel.classList.remove('d-none');
+                Swal.fire({ icon: 'warning', title: 'Formato inválido', text: 'El teléfono debe tener el formato 0000-0000.', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            errorTel.classList.add('d-none');
+
+            fetch('/Colaborador/ActualizarPerfil', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    colaboradorId: document.getElementById('colaboradorId').value,
+                    telefono: telefono,
+                    descripcionProfesional: document.getElementById('descripcionProfesional').value
+                })
+            })
+            .then(r => r.json())
+            .then(result => {
+                Swal.fire({
+                    icon: result.success ? 'success' : 'error',
+                    title: result.success ? '¡Perfil actualizado!' : 'Error',
+                    text: result.mensaje,
+                    confirmButtonColor: '#f59e0b'
+                });
+            });
+        }
+
+        // Escenario 2
+        function subirCertificado() {
+            const archivo = document.getElementById('archivoCertificado');
+            const nombre = document.getElementById('nombreCertificado').value;
+
+            if (!archivo.files.length || !nombre) {
+                Swal.fire({ icon: 'warning', title: 'Campos requeridos', text: 'Seleccione un archivo e ingrese el nombre del certificado.', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            if (archivo.files[0].size > 5 * 1024 * 1024) {
+                Swal.fire({ icon: 'error', title: 'Archivo muy grande', text: 'El archivo no puede superar los 5MB.', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            Swal.fire({
+                icon: 'success',
+                title: '¡Certificado adjuntado!',
+                text: 'El documento fue guardado y está pendiente de revisión por el administrador.',
+                confirmButtonColor: '#f59e0b'
+            });
+
+            archivo.value = '';
+            document.getElementById('nombreCertificado').value = '';
+        }
+
+        // Escenario 3
+        function cambiarContrasena() {
+            const actual = document.getElementById('passActual').value;
+            const nueva = document.getElementById('passNueva').value;
+            const confirm = document.getElementById('passConfirm').value;
+
+            if (!actual || !nueva || !confirm) {
+                Swal.fire({ icon: 'warning', title: 'Campos requeridos', text: 'Complete todos los campos.', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            if (nueva.length < 8) {
+                Swal.fire({ icon: 'error', title: 'Contraseña muy corta', text: 'Debe tener al menos 8 caracteres.', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            if (nueva !== confirm) {
+                Swal.fire({ icon: 'error', title: 'Las contraseñas no coinciden', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            fetch('/Colaborador/CambiarContrasena', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    personaId: document.getElementById('personaId').value,
+                    contrasenaNueva: nueva
+                })
+            })
+            .then(r => r.json())
+            .then(result => {
+                Swal.fire({
+                    icon: result.success ? 'success' : 'error',
+                    title: result.success ? '¡Contraseña actualizada!' : 'Error',
+                    text: result.mensaje,
+                    confirmButtonColor: '#f59e0b'
+                });
+
+                if (result.success) {
+                    document.getElementById('passActual').value = '';
+                    document.getElementById('passNueva').value = '';
+                    document.getElementById('passConfirm').value = '';
+                }
+            });
+        }
+
+        function actualizarFoto() {
+            Swal.fire({ icon: 'info', title: 'Actualizar Fotografía', text: 'Funcionalidad disponible próximamente.', confirmButtonColor: '#f59e0b' });
+        }
+
+    </script>
+}

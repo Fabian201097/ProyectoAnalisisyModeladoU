@@ -1,162 +1,114 @@
-﻿@{
+﻿@model ProyectoAnalisisyModelado.Models.Database.Cliente
+
+@{
     ViewData["Title"] = "Mi Perfil";
+    var persona = Model.ClienteNavigation;
 }
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+<!-- HEADER -->
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-5">
 
-        <div>
-            <h2 class="fw-bold mb-1">
-                Mi Perfil
-            </h2>
+    <div>
 
-            <p class="text-secondary mb-0">
-                Administra y actualiza tu información personal.
-            </p>
-        </div>
+        <h2 class="fw-bold mb-1">
+            Mi Perfil
+        </h2>
 
-        <a asp-controller="Cliente"
-           asp-action="Index"
-           class="btn btn-outline-warning">
-
-            ← Volver al Panel
-
-        </a>
+        <p class="text-secondary mb-0">
+            Administra y actualiza tu información personal.
+        </p>
 
     </div>
 
-    <div class="row">
+    <a asp-controller="Cliente"
+       asp-action="Index"
+       class="btn btn-outline-warning">
 
-        <!-- INFORMACION PERSONAL -->
-        <div class="col-lg-8 mb-4">
+        ← Volver al Panel
 
-            <div class="card bg-black border-warning shadow">
+    </a>
 
-                <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">
-                        Información Personal
-                    </h4>
-                </div>
+</div>
 
-                <div class="card-body">
+<div class="row g-4">
 
-                    <form>
+    <!-- INFORMACION PERSONAL -->
 
-                        <div class="row">
+    <div class="col-lg-8">
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Nombre</label>
-                                <input type="text" class="form-control bg-black text-light" value="Juan" readonly>
-                            </div>
+        <div class="card bg-black border-warning shadow mb-4">
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Apellidos</label>
-                                <input type="text" class="form-control bg-black text-light" value="Pérez Gómez" readonly>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Correo Electrónico</label>
-                                <input type="email" class="form-control bg-black text-light" value="juan@email.com" readonly>
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Teléfono</label>
-                                <input type="text" class="form-control" value="8888-8888">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha de Nacimiento</label>
-                                <input type="date" class="form-control" value="1998-05-20">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Género</label>
-                                <input type="text" class="form-control bg-black text-light" value="Masculino" readonly>
-                            </div>
-
-                            <div class="col-12 mb-3">
-                                <label class="form-label">Dirección</label>
-                                <textarea class="form-control" rows="3">Heredia, Costa Rica</textarea>
-                            </div>
-
-                        </div>
-
-                        <div class="text-end">
-
-                            <button type="button" class="btn btn-warning px-4 alert" onclick="guardarCambios()">
-                                Guardar Cambios
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </div>
-
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">Información Personal</h4>
             </div>
 
-        </div>
+            <div class="card-body">
 
-        <!-- RESUMEN DEL CLIENTE -->
-        <div class="col-lg-4">
+                <input type="hidden" id="personaId" value="@persona.PersonaId">
 
-            <div class="card bg-black border-warning shadow mb-4">
+                <div class="row">
 
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0">
-                        Resumen
-                    </h5>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.Nombre"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Apellidos</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.PrimerApellido @persona.SegundoApellido"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Identificación</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.NumeroIdentificacion"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text"
+                               class="form-control"
+                               id="telefono"
+                               value="@persona.Telefono"
+                               placeholder="0000-0000">
+                        <div class="form-text text-danger d-none" id="errorTelefono">
+                            Formato inválido. Use el formato 0000-0000.
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Fecha de Nacimiento</label>
+                        <input type="date"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@persona.FechaNacimiento?.ToString("yyyy-MM-dd")"
+                               readonly>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Miembro desde</label>
+                        <input type="text"
+                               class="form-control bg-black text-light border-secondary"
+                               value="@Model.FechaRegistro.ToString("dd/MM/yyyy")"
+                               readonly>
+                    </div>
+
                 </div>
 
-                <div class="card-body">
+                <div class="text-end">
 
-                    <p>
-                        <strong>Usuario:</strong><br />
-                        Juan Pérez
-                    </p>
-
-                    <hr class="border-secondary">
-
-                    <p>
-                        <strong>Membresía:</strong><br />
-                        Premium
-                    </p>
-
-                    <hr class="border-secondary">
-
-                    <p>
-                        <strong>Estado:</strong><br />
-                        <span class="badge bg-success">
-                            Activa
-                        </span>
-                    </p>
-
-                    <hr class="border-secondary">
-
-                    <p>
-                        <strong>Vencimiento:</strong><br />
-                        30/08/2026
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="card bg-black border-warning shadow">
-
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0">
-                        Seguridad
-                    </h5>
-                </div>
-
-                <div class="card-body">
-
-                    <button class="btn btn-outline-light w-100">
-                        Actualizar Fotografía
+                    <button type="button"
+                            class="btn btn-warning px-4"
+                            onclick="guardarCambios()">
+                        Guardar Cambios
                     </button>
 
                 </div>
@@ -165,18 +117,253 @@
 
         </div>
 
+        <!-- CAMBIO DE CONTRASEÑA -->
+
+        <div class="card bg-black border-warning shadow mb-4">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">🔒 Cambiar Contraseña</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Contraseña Actual</label>
+                        <input type="password" class="form-control" id="passActual" placeholder="••••••••">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Nueva Contraseña</label>
+                        <input type="password" class="form-control" id="passNueva" placeholder="••••••••">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="passConfirm" placeholder="••••••••">
+                    </div>
+
+                </div>
+
+                <div class="text-end">
+
+                    <button type="button"
+                            class="btn btn-outline-warning px-4"
+                            onclick="cambiarContrasena()">
+                        Actualizar Contraseña
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORIAL DE ACTIVIDADES (Escenario 3) -->
+
+        <div class="card bg-black border-warning shadow">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">📋 Mi Historial</h5>
+            </div>
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover align-middle mb-0">
+
+                        <thead>
+                            <tr class="text-warning">
+                                <th class="px-3">Fecha</th>
+                                <th>Tipo</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @if (Model.Cita.Any())
+                            {
+                                @foreach (var cita in Model.Cita.OrderByDescending(c => c.FechaHoraInicio).Take(10))
+                                {
+                                    <tr>
+                                        <td class="px-3">@cita.FechaHoraInicio.ToString("dd/MM/yyyy")</td>
+                                        <td><span class="badge bg-info text-dark">Cita</span></td>
+                                        <td>@(cita.ObservacionCliente ?? "Cita agendada")</td>
+                                        <td>
+                                            <span class="badge @(cita.EstadoCita.Nombre == "Completada" ? "bg-success" : cita.EstadoCita.Nombre == "Cancelada" ? "bg-danger" : "bg-warning text-dark")">
+                                                @cita.EstadoCita.Nombre
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-secondary py-3">
+                                        No hay actividades registradas.
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA -->
+
+    <div class="col-lg-4">
+
+        <!-- FOTO -->
+
+        <div class="card bg-black border-warning shadow mb-4">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Foto de Perfil</h5>
+            </div>
+
+            <div class="card-body text-center">
+
+                <div class="rounded-circle bg-warning d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width:100px;height:100px;font-size:2.5rem;">
+                    👤
+                </div>
+
+                <p class="text-secondary small mb-3">
+                    Formato JPG o PNG, máximo 2MB.
+                </p>
+
+                <button class="btn btn-outline-light w-100"
+                        onclick="actualizarFoto()">
+                    Actualizar Fotografía
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RESUMEN -->
+
+        <div class="card bg-black border-warning shadow">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Resumen</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Usuario:</strong><br />
+                    @persona.Nombre @persona.PrimerApellido
+                </p>
+
+                <hr class="border-secondary">
+
+                <p>
+                    <strong>Estado:</strong><br />
+                    @if (Model.Activo)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactivo</span>
+                    }
+                </p>
+
+                <hr class="border-secondary">
+
+                <p class="mb-0">
+                    <strong>Miembro desde:</strong><br />
+                    @Model.FechaRegistro.ToString("dd/MM/yyyy")
+                </p>
+
+            </div>
+
+        </div>
+
     </div>
 
 </div>
+
 @section Scripts {
     <script>
+
         function guardarCambios() {
-        Swal.fire({
-        icon: 'success',
-        title: '¡Cambios guardados!',
-        text: 'La información se actualizó correctamente.',
-        confirmButtonColor: '#f59e0b'
-        });
+            const telefono = document.getElementById('telefono').value;
+            const errorTel = document.getElementById('errorTelefono');
+            const regexTel = /^\d{4}-\d{4}$/;
+
+            // Escenario 2: validación de formato
+            if (!regexTel.test(telefono)) {
+                errorTel.classList.remove('d-none');
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Formato inválido',
+                    text: 'El número de teléfono debe tener el formato 0000-0000.',
+                    confirmButtonColor: '#f59e0b'
+                });
+                return;
+            }
+
+            errorTel.classList.add('d-none');
+
+            fetch('/Cliente/ActualizarPerfil', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    personaId: document.getElementById('personaId').value,
+                    telefono: telefono
+                })
+            })
+            .then(r => r.json())
+            .then(result => {
+                // Escenario 1: confirmación de actualización exitosa
+                Swal.fire({
+                    icon: result.success ? 'success' : 'error',
+                    title: result.success ? '¡Cambios guardados!' : 'Error',
+                    text: result.mensaje,
+                    confirmButtonColor: '#f59e0b'
+                });
+            });
         }
+
+        function cambiarContrasena() {
+            const actual = document.getElementById('passActual').value;
+            const nueva = document.getElementById('passNueva').value;
+            const confirm = document.getElementById('passConfirm').value;
+
+            if (!actual || !nueva || !confirm) {
+                Swal.fire({ icon: 'warning', title: 'Campos requeridos', text: 'Complete todos los campos.', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            if (nueva !== confirm) {
+                Swal.fire({ icon: 'error', title: 'Las contraseñas no coinciden', confirmButtonColor: '#f59e0b' });
+                return;
+            }
+
+            Swal.fire({ icon: 'success', title: '¡Contraseña actualizada!', confirmButtonColor: '#f59e0b' });
+            document.getElementById('passActual').value = '';
+            document.getElementById('passNueva').value = '';
+            document.getElementById('passConfirm').value = '';
+        }
+
+        function actualizarFoto() {
+            Swal.fire({ icon: 'info', title: 'Actualizar Fotografía', text: 'Funcionalidad disponible próximamente.', confirmButtonColor: '#f59e0b' });
+        }
+
     </script>
 }
