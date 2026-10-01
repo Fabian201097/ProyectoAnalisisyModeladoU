@@ -1,0 +1,302 @@
+﻿@model IEnumerable<ProyectoAnalisisyModelado.Models.Database.Persona>
+
+@{
+    ViewData["Title"] = "Roles y Permisos";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Gestión de Roles y Permisos
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Controla el acceso al sistema. El rol se determina según el tipo de cuenta del usuario.
+        </p>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+</div>
+
+<!-- RESUMEN -->
+
+<div class="alert alert-warning text-dark shadow mb-5">
+
+    <h4 class="fw-bold">Estado del sistema de acceso</h4>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <p class="mb-0">Total usuarios: <strong>@Model.Count()</strong></p>
+        </div>
+
+        <div class="col-md-4">
+            <p class="mb-0">Clientes: <strong>@Model.Count(p => p.Cliente != null)</strong></p>
+        </div>
+
+        <div class="col-md-4">
+            <p class="mb-0">Colaboradores: <strong>@Model.Count(p => p.Colaborador != null)</strong></p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <!-- COLUMNA IZQUIERDA: Tabla de usuarios y roles -->
+
+    <div class="col-lg-7">
+
+        <div class="card bg-black border-warning shadow">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">👥 Usuarios y Roles del Sistema</h5>
+            </div>
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover align-middle mb-0">
+
+                        <thead>
+                            <tr class="text-warning">
+                                <th class="px-3">Nombre</th>
+                                <th>Identificación</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acceso</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var persona in Model)
+                            {
+                                var rol = persona.Cliente != null ? "Cliente"
+                                        : persona.Colaborador != null ? "Colaborador"
+                                        : "Administrador";
+
+                                var badgeColor = rol == "Cliente" ? "bg-success"
+                                               : rol == "Colaborador" ? "bg-info text-dark"
+                                               : "bg-danger";
+
+                                <tr>
+                                    <td class="px-3"><strong>@persona.Nombre @persona.PrimerApellido</strong></td>
+                                    <td>@persona.NumeroIdentificacion</td>
+                                    <td><span class="badge @badgeColor">@rol</span></td>
+                                    <td>
+                                        @if (persona.Activo)
+                                        {
+                                            <span class="badge bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Inactivo</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (persona.Activo)
+                                        {
+                                            <span class="badge bg-success">Permitido</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Bloqueado</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA: Permisos por Rol -->
+
+    <div class="col-lg-5">
+
+        <div class="card bg-black border-warning shadow mb-4">
+
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">🛡️ Permisos por Rol</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label class="form-label">Seleccionar Rol</label>
+                    <select class="form-select bg-black text-light border-secondary"
+                            id="selectRol"
+                            onchange="cargarPermisos(this.value)">
+                        <option value="">-- Seleccione un rol --</option>
+                        <option value="admin">Administrador</option>
+                        <option value="colaborador">Colaborador</option>
+                        <option value="cliente">Cliente</option>
+                    </select>
+                </div>
+
+                <div id="permisosContainer" class="d-none">
+
+                    <p class="text-warning fw-bold mt-3 mb-2">Módulos accesibles:</p>
+
+                    <div class="row g-2" id="listaPermisos"></div>
+
+                    <div class="text-end mt-3">
+                        <button type="button"
+                                class="btn btn-warning px-4"
+                                onclick="guardarPermisos()">
+                            Guardar Cambios
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Accesos denegados recientes -->
+
+        <div class="card bg-black border-secondary shadow">
+
+            <div class="card-header bg-secondary text-dark">
+                <h6 class="mb-0">⚠️ Accesos Bloqueados</h6>
+            </div>
+
+            <div class="card-body p-0">
+
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover align-middle mb-0">
+
+                        <thead>
+                            <tr class="text-warning">
+                                <th class="px-3">Usuario</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var persona in Model.Where(p => !p.Activo))
+                            {
+                                <tr>
+                                    <td class="px-3">@persona.Nombre @persona.PrimerApellido</td>
+                                    <td><span class="badge bg-danger">Sin acceso</span></td>
+                                </tr>
+                            }
+
+                            @if (!Model.Any(p => !p.Activo))
+                            {
+                                <tr>
+                                    <td colspan="2" class="text-center text-secondary py-3">
+                                        No hay accesos bloqueados.
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+
+        const permisosRol = {
+            admin: [
+                { nombre: "Dashboard", activo: true },
+                { nombre: "Usuarios", activo: true },
+                { nombre: "Roles y Permisos", activo: true },
+                { nombre: "Facturación", activo: true },
+                { nombre: "Inventario", activo: true },
+                { nombre: "Colaboradores", activo: true },
+                { nombre: "Membresías", activo: true },
+                { nombre: "Reportes", activo: true }
+            ],
+            colaborador: [
+                { nombre: "Dashboard", activo: true },
+                { nombre: "Usuarios", activo: false },
+                { nombre: "Roles y Permisos", activo: false },
+                { nombre: "Facturación", activo: false },
+                { nombre: "Inventario", activo: true },
+                { nombre: "Colaboradores", activo: false },
+                { nombre: "Membresías", activo: false },
+                { nombre: "Reportes", activo: true }
+            ],
+            cliente: [
+                { nombre: "Dashboard", activo: true },
+                { nombre: "Usuarios", activo: false },
+                { nombre: "Roles y Permisos", activo: false },
+                { nombre: "Facturación", activo: true },
+                { nombre: "Inventario", activo: false },
+                { nombre: "Colaboradores", activo: false },
+                { nombre: "Membresías", activo: true },
+                { nombre: "Reportes", activo: false }
+            ]
+        };
+
+        function cargarPermisos(rol) {
+            const container = document.getElementById('permisosContainer');
+            const lista = document.getElementById('listaPermisos');
+
+            if (!rol) { container.classList.add('d-none'); return; }
+
+            container.classList.remove('d-none');
+            lista.innerHTML = '';
+
+            permisosRol[rol].forEach(function (p, i) {
+                lista.innerHTML += `
+                    <div class="col-md-6">
+                        <div class="form-check form-switch bg-secondary bg-opacity-25 rounded p-2 ps-5">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   id="perm_${i}" ${p.activo ? 'checked' : ''}>
+                            <label class="form-check-label text-light" for="perm_${i}">${p.nombre}</label>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function guardarPermisos() {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Permisos actualizados!',
+                text: 'Los nuevos permisos han sido aplicados a todos los usuarios con ese rol.',
+                confirmButtonColor: '#f59e0b'
+            });
+        }
+
+    </script>
+}

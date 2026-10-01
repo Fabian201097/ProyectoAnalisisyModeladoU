@@ -1,389 +1,346 @@
-﻿@{
-    ViewData["Title"] = "Mi Perfil";
+﻿@model IEnumerable<ProyectoAnalisisyModelado.Models.Database.Persona>
+
+@{
+    ViewData["Title"] = "Gestión de Perfiles";
 }
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<div class="container-fluid py-4 bg-dark text-light min-vh-100">
+<!-- HEADER -->
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-5">
 
-        <div>
-            <h2 class="fw-bold mb-1">
-                Perfil de Juan Perez
-            </h2>
+    <div>
 
-            <p class="text-secondary mb-0">
-                Administra y actualiza la información personal de los Clientes.
-            </p>
-        </div>
+        <h2 class="fw-bold mb-1">
+            Gestión de Perfiles de Usuario
+        </h2>
 
-        <a asp-controller="Admin"
-           asp-action="Index"
-           class="btn btn-outline-warning">
-
-            ← Volver al Panel
-
-        </a>
+        <p class="text-secondary mb-0">
+            Visualiza, edita y administra los perfiles de los usuarios del sistema.
+        </p>
 
     </div>
 
-    <div class="row">
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
 
-        <!-- INFORMACION PERSONAL -->
-        <div class="col-lg-8 mb-4">
+        ← Volver al Panel
 
-            <div class="card bg-black border-warning shadow">
-
-                <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">
-                        Cliente
-                    </h4>
-                </div>
-
-                <div class="card-body">
-
-                    <form>
-
-                        <div class="row">
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Nombre</label>
-                                <input type="text" class="form-control" value="Juan">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Apellidos</label>
-                                <input type="text" class="form-control" value="Pérez Gómez">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Correo Electrónico</label>
-                                <input type="email" class="form-control" value="juan@email.com">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Teléfono</label>
-                                <input type="text" class="form-control" value="8888-8888">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha de Nacimiento</label>
-                                <input type="date" class="form-control" value="1998-05-20">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Género</label>
-                                <select class="form-select">
-                                    <option>Masculino</option>
-                                    <option>Femenino</option>
-                                    <option>Prefiero no indicar</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 mb-3">
-                                <label class="form-label">Dirección</label>
-                                <textarea class="form-control" rows="3">Heredia, Costa Rica</textarea>
-                            </div>
-
-                        </div>
-
-                        <div class="text-end">
-
-                            <button type="button" class="btn btn-warning px-4 alert" onclick="guardarCambios()">
-                                Guardar Cambios
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- RESUMEN DEL CLIENTE -->
-        <div class="col-lg-4">
-
-            <div class="card bg-black border-warning shadow mb-4">
-
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0">
-                        Resumen
-                    </h5>
-                </div>
-
-                <div class="card-body">
-
-                    <p>
-                        <strong>Usuario:</strong><br />
-                        Juan Pérez
-                    </p>
-
-                    <hr class="border-secondary">
-
-                    <p>
-                        <strong>Membresía:</strong><br />
-                        Premium
-                    </p>
-
-                    <hr class="border-secondary">
-
-                    <p>
-                        <strong>Estado:</strong><br />
-                        <span class="badge bg-success">
-                            Activa
-                        </span>
-                    </p>
-
-                    <hr class="border-secondary">
-
-                    <p>
-                        <strong>Vencimiento:</strong><br />
-                        30/08/2026
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="card bg-black border-warning shadow">
-
-                <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0">
-                        Seguridad
-                    </h5>
-                </div>
-
-                <div class="card-body">
-
-                    <button class="btn btn-outline-warning w-100 mb-3">
-                        Cambiar Contraseña
-                    </button>
-
-                    <button class="btn btn-outline-light w-100">
-                        Actualizar Fotografía
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-    <h3 class="mb-4">
-        Listado de Clientes
-    </h3>
-
-
-    <div class="card bg-black border-warning shadow">
-
-        <div class="card-body">
-
-
-            <div class="table-responsive">
-
-                <table class="table table-dark table-hover align-middle">
-
-                    <thead>
-
-                        <tr class="text-warning">
-
-                            <th>
-                                ID
-                            </th>
-
-                            <th>
-                                Nombre Cliente
-                            </th>
-
-                            <th>
-                                Fecha de Ingreso
-                            </th>
-
-                            <th>
-                                Concepto
-                            </th>
-
-                            <th>
-                                Monto
-                            </th>
-
-                            <th>
-                                Estado
-                            </th>
-
-                            <th>
-                                Acción
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-
-                        <tr>
-
-                            <td>
-                                #CLI-001
-                            </td>
-                            <td>
-                                Carlos Morales
-                            </td>
-                            <td>
-                                30/07/2026
-                            </td>
-
-                            <td>
-                                Membresía Premium
-                            </td>
-
-                            <td>
-                                $60
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-warning">
-                                    Pendiente
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <button class="btn btn-outline-warning btn-sm"
-                                        onclick="modificarCliente()">
-
-                                    Modificar Cliente
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-
-                        <tr>
-
-                            <td>
-                                #CLI-002
-                            </td>
-                            <td>
-                                Juan Perez
-                            </td>
-                            <td>
-                                30/06/2026
-                            </td>
-
-                            <td>
-                                Membresía Premium
-                            </td>
-
-                            <td>
-                                $60
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-success">
-                                    Pagada
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <button class="btn btn-outline-warning btn-sm"
-                                        onclick="modificarCliente()">
-
-                                    Modificar Cliente
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-
-                        <tr>
-
-                            <td>
-                                #CLI-003
-                            </td>
-                            <td>
-                                Maria Rodriguez
-                            </td>
-                            <td>
-                                30/05/2026
-                            </td>
-
-                            <td>
-                                Membresía Premium
-                            </td>
-
-                            <td>
-                                $60
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-danger">
-                                    Inactiva
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <button class="btn btn-outline-warning btn-sm"
-                                        onclick="modificarCliente()">
-
-                                    Modificar Cliente
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-                    </tbody>
-
-
-                </table>
+    </a>
 
 </div>
 
+<!-- RESUMEN -->
+
+<div class="alert alert-warning text-dark shadow mb-5">
+
+    <h4 class="fw-bold">Estado de los usuarios</h4>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <p class="mb-0">Usuarios registrados: <strong>@Model.Count()</strong></p>
+        </div>
+
+        <div class="col-md-4">
+            <p class="mb-0">Clientes: <strong>@Model.Count(p => p.Cliente != null)</strong></p>
+        </div>
+
+        <div class="col-md-4">
+            <p class="mb-0">Colaboradores: <strong>@Model.Count(p => p.Colaborador != null)</strong></p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TABLA DE USUARIOS -->
+
+<div class="card bg-black border-warning shadow mb-5">
+
+    <div class="card-header bg-warning text-dark">
+        <h5 class="mb-0">👥 Listado de Usuarios</h5>
+    </div>
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle mb-0">
+
+                <thead>
+                    <tr class="text-warning">
+                        <th class="px-3">ID</th>
+                        <th>Nombre</th>
+                        <th>Identificación</th>
+                        <th>Teléfono</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var persona in Model)
+                    {
+                        var rol = persona.Cliente != null ? "Cliente"
+                                : persona.Colaborador != null ? "Colaborador"
+                                : "Administrador";
+
+                        var badgeColor = rol == "Cliente" ? "bg-success"
+                                       : rol == "Colaborador" ? "bg-info text-dark"
+                                       : "bg-danger";
+
+                        <tr>
+                            <td class="px-3">#@persona.PersonaId</td>
+                            <td><strong>@persona.Nombre @persona.PrimerApellido</strong></td>
+                            <td>@persona.NumeroIdentificacion</td>
+                            <td>@(persona.Telefono ?? "—")</td>
+                            <td><span class="badge @badgeColor">@rol</span></td>
+                            <td>
+                                @if (persona.Activo)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactivo</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-warning me-1"
+                                        onclick="editarUsuario(@persona.PersonaId, '@persona.Nombre', '@persona.PrimerApellido', '@persona.SegundoApellido', '@persona.Telefono')">
+                                    Editar
+                                </button>
+                                @if (persona.Activo)
+                                {
+                                    <button class="btn btn-sm btn-outline-secondary me-1"
+                                            onclick="desactivarUsuario(@persona.PersonaId, '@persona.Nombre @persona.PrimerApellido')">
+                                        Desactivar
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-sm btn-outline-success me-1"
+                                            onclick="reactivarUsuario(@persona.PersonaId, '@persona.Nombre @persona.PrimerApellido')">
+                                        Reactivar
+                                    </button>
+                                }
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="eliminarUsuario(@persona.PersonaId, '@persona.Nombre @persona.PrimerApellido')">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL EDITAR USUARIO -->
+
+<div class="modal fade" id="modalEditarUsuario" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+            <div class="modal-header border-warning">
+                <h5 class="modal-title text-warning">Editar Perfil de Usuario</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="modalPersonaId">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="modalNombre">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Primer Apellido</label>
+                    <input type="text" class="form-control" id="modalApellido1">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Segundo Apellido</label>
+                    <input type="text" class="form-control" id="modalApellido2">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="modalTelefono" placeholder="0000-0000">
+                    <div class="form-text text-danger d-none" id="errorModalTelefono">
+                        Formato inválido. Use el formato 0000-0000.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer border-warning">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button class="btn btn-warning" onclick="guardarEdicionUsuario()">Guardar Cambios</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 @section Scripts {
     <script>
-        function guardarCambios() {
-        Swal.fire({
-        icon: 'success',
-        title: '¡Cambios guardados!',
-        text: 'La información se actualizó correctamente.',
-        confirmButtonColor: '#f59e0b'
-        });
+
+        function editarUsuario(personaId, nombre, apellido1, apellido2, telefono) {
+            document.getElementById('modalPersonaId').value = personaId;
+            document.getElementById('modalNombre').value = nombre;
+            document.getElementById('modalApellido1').value = apellido1;
+            document.getElementById('modalApellido2').value = apellido2 || '';
+            document.getElementById('modalTelefono').value = telefono || '';
+            document.getElementById('errorModalTelefono').classList.add('d-none');
+            new bootstrap.Modal(document.getElementById('modalEditarUsuario')).show();
         }
-    </script>
-                <script>
-                    function modificarCliente() {
-                    Swal.fire({
-                    icon: 'success',
-                    title: '¡Nuevo Cliente Seleccionado!',
-                    text: 'Modifique la informacion del cliente.',
+
+        function guardarEdicionUsuario() {
+            const telefono = document.getElementById('modalTelefono').value;
+            const errorTel = document.getElementById('errorModalTelefono');
+            const regexTel = /^\d{4}-\d{4}$/;
+
+            if (!regexTel.test(telefono)) {
+                errorTel.classList.remove('d-none');
+                return;
+            }
+
+            errorTel.classList.add('d-none');
+
+            const data = {
+                personaId: document.getElementById('modalPersonaId').value,
+                nombre: document.getElementById('modalNombre').value,
+                primerApellido: document.getElementById('modalApellido1').value,
+                segundoApellido: document.getElementById('modalApellido2').value,
+                telefono: telefono
+            };
+
+            fetch('/Admin/EditarPerfilUsuario', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(result => {
+                bootstrap.Modal.getInstance(document.getElementById('modalEditarUsuario')).hide();
+                Swal.fire({
+                    icon: result.success ? 'success' : 'error',
+                    title: result.success ? '¡Perfil actualizado!' : 'Error',
+                    html: result.success
+                        ? `${result.mensaje}<br><small class="text-muted">Cambio registrado en auditoría.</small>`
+                        : result.mensaje,
                     confirmButtonColor: '#f59e0b'
+                }).then(() => { if (result.success) location.reload(); });
+            });
+        }
+
+        // Escenario 2: desactivar
+        function desactivarUsuario(personaId, nombre) {
+            Swal.fire({
+                title: `¿Desactivar a ${nombre}?`,
+                text: 'El usuario no podrá acceder al sistema. Su información se conservará para reactivación futura.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, desactivar',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#6c757d',
+                cancelButtonColor: '#f59e0b'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    fetch('/Admin/DesactivarUsuario', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ personaId })
+                    })
+                    .then(r => r.json())
+                    .then(res => {
+                        Swal.fire({
+                            icon: res.success ? 'success' : 'error',
+                            title: res.success ? '¡Usuario desactivado!' : 'Error',
+                            text: res.mensaje,
+                            confirmButtonColor: '#f59e0b'
+                        }).then(() => { if (res.success) location.reload(); });
                     });
-                    }
-                </script>
+                }
+            });
+        }
+
+        function reactivarUsuario(personaId, nombre) {
+            Swal.fire({
+                title: `¿Reactivar a ${nombre}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, reactivar',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#f59e0b',
+                cancelButtonColor: '#6c757d'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    // Reutiliza el mismo endpoint con Activo = true
+                    fetch('/Admin/DesactivarUsuario', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ personaId, reactivar: true })
+                    })
+                    .then(r => r.json())
+                    .then(res => {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Usuario reactivado!',
+                            text: `${nombre} puede acceder nuevamente al sistema.`,
+                            confirmButtonColor: '#f59e0b'
+                        }).then(() => location.reload());
+                    });
+                }
+            });
+        }
+
+        // Escenario 3: eliminación definitiva
+        function eliminarUsuario(personaId, nombre) {
+            Swal.fire({
+                title: `¿Eliminar definitivamente a ${nombre}?`,
+                text: 'Esta acción eliminará la cuenta permanentemente. Los datos serán archivados en auditoría.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar',
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    fetch('/Admin/EliminarUsuario', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ personaId })
+                    })
+                    .then(r => r.json())
+                    .then(res => {
+                        Swal.fire({
+                            icon: res.success ? 'success' : 'error',
+                            title: res.success ? '¡Usuario eliminado!' : 'Error',
+                            text: res.mensaje,
+                            confirmButtonColor: '#f59e0b'
+                        }).then(() => { if (res.success) location.reload(); });
+                    });
+                }
+            });
+        }
+
+    </script>
 }
-         
