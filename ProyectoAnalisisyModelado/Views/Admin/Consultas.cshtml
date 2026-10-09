@@ -1,0 +1,505 @@
+﻿@{
+    ViewData["Title"] = "Consultas";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Consultas
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Supervisa y responde las consultas de los usuarios.
+        </p>
+
+    </div>
+
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+        ← Volver al Panel
+    </a>
+
+
+</div>
+
+<!-- GESTIÓN DE CONSULTAS -->
+
+<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+
+
+    <div>
+
+        <h3 class="mb-1">
+            Consultas recibidas
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Supervisa las consultas y garantiza tiempos de respuesta adecuados.
+        </p>
+
+    </div>
+
+
+</div>
+
+<!-- TABLA DE CONSULTAS -->
+
+<div class="card bg-black border-warning shadow">
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Tipo</th>
+                        <th>Asunto</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- CONSULTA 1 -->
+
+                    <tr>
+
+                        <td>
+                            1
+                        </td>
+
+
+                        <td>
+                            <strong>Juan Pérez</strong>
+                        </td>
+
+
+                        <td>
+                            🏋️ Entrenamiento
+                        </td>
+
+
+                        <td>
+                            Consulta sobre mi rutina
+                        </td>
+
+
+                        <td>
+                            10/08/2026
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark">
+                                Pendiente
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="responderConsulta(
+                                'Juan Pérez',
+                                'Consulta sobre mi rutina',
+                                '¿Podrían indicarme si debo aumentar el peso en los ejercicios de pierna?')">
+
+                                Responder
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CONSULTA 2 -->
+
+                    <tr>
+
+                        <td>
+                            2
+                        </td>
+
+
+                        <td>
+                            <strong>María González</strong>
+                        </td>
+
+
+                        <td>
+                            🥗 Nutrición
+                        </td>
+
+
+                        <td>
+                            Plan nutricional
+                        </td>
+
+
+                        <td>
+                            09/08/2026
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark">
+                                Pendiente
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="responderConsulta(
+                                'María González',
+                                'Plan nutricional',
+                                '¿Es posible realizar algún cambio en mi plan nutricional?')">
+
+                                Responder
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CONSULTA 3 -->
+
+                    <tr>
+
+                        <td>
+                            3
+                        </td>
+
+
+                        <td>
+                            <strong>Carlos Rodríguez</strong>
+                        </td>
+
+
+                        <td>
+                            ⚙️ Administración
+                        </td>
+
+
+                        <td>
+                            Consulta sobre membresía
+                        </td>
+
+
+                        <td>
+                            08/08/2026
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Respondida
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="responderConsulta(
+                                'Carlos Rodríguez',
+                                'Consulta sobre membresía',
+                                'Quisiera conocer las condiciones para cambiar mi membresía actual.')">
+
+                                Responder
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CONSULTA 4 -->
+
+                    <tr>
+
+                        <td>
+                            4
+                        </td>
+
+
+                        <td>
+                            <strong>Ana Martínez</strong>
+                        </td>
+
+
+                        <td>
+                            🏋️ Entrenamiento
+                        </td>
+
+
+                        <td>
+                            Horario de entrenamiento
+                        </td>
+
+
+                        <td>
+                            07/08/2026
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark">
+                                Pendiente
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="responderConsulta(
+                                'Ana Martínez',
+                                'Horario de entrenamiento',
+                                '¿Cuál es el horario disponible para las sesiones de entrenamiento personal?')">
+
+                                Responder
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- MODAL RESPONDER CONSULTA -->
+
+<div class="modal fade"
+     id="consultaModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Responder Consulta
+                </h5>
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <!-- USUARIO -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Usuario
+                    </label>
+
+                    <input type="text"
+                           id="usuarioConsulta"
+                           class="form-control bg-black"
+                           readonly>
+
+                </div>
+
+
+                <!-- ASUNTO -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Asunto
+                    </label>
+
+                    <input type="text"
+                           id="asuntoConsulta"
+                           class="form-control bg-black"
+                           readonly>
+
+                </div>
+
+
+                <!-- CONSULTA -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Consulta
+                    </label>
+
+                    <textarea id="mensajeConsulta"
+                              class="form-control bg-black"
+                              rows="4"
+                              readonly></textarea>
+
+                </div>
+
+
+                <!-- RESPUESTA -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Respuesta
+                    </label>
+
+                    <textarea id="respuestaConsulta"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Escribe la respuesta para el usuario..."></textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-warning"
+                        onclick="enviarRespuesta()">
+
+                    Enviar Respuesta
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+
+    <script>
+
+
+        // Abrir modal para responder consulta
+
+        function responderConsulta(usuario, asunto, mensaje) {
+
+
+            document.getElementById("usuarioConsulta").value =
+                usuario;
+
+
+            document.getElementById("asuntoConsulta").value =
+                asunto;
+
+
+            document.getElementById("mensajeConsulta").value =
+                mensaje;
+
+
+            document.getElementById("respuestaConsulta").value =
+                "";
+
+
+            new bootstrap.Modal(
+                document.getElementById("consultaModal")
+            ).show();
+
+        }
+
+
+
+        // Simula envio de respuesta
+
+        function enviarRespuesta() {
+
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Respuesta enviada!",
+
+                text: "La respuesta fue enviada correctamente al usuario.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("consultaModal")
+            ).hide();
+
+        }
+
+
+    </script>
+
+
+}

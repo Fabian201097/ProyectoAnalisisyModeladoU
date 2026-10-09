@@ -1,0 +1,564 @@
+﻿@{
+    ViewData["Title"] = "Reportes Operativos";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Reportes Operativos
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Genera reportes para apoyar la supervisión del negocio.
+        </p>
+
+    </div>
+
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+
+</div>
+
+<!-- GENERAR REPORTE -->
+
+<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+
+
+    <div>
+
+        <h3 class="mb-1">
+            Generar reporte
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Selecciona el tipo y período del reporte.
+        </p>
+
+    </div>
+
+
+</div>
+
+<div class="card bg-black border-warning shadow mb-5">
+
+
+    <div class="card-body">
+
+        <div class="row g-3 align-items-end">
+
+
+            <div class="col-md-5">
+
+                <label class="form-label">
+                    Tipo de reporte
+                </label>
+
+                <select id="tipoReporte"
+                        class="form-select">
+
+                    <option>
+                        Seleccione un reporte
+                    </option>
+
+                    <option value="Clientes">
+                        👥 Clientes
+                    </option>
+
+                    <option value="Membresías">
+                        💳 Membresías
+                    </option>
+
+                    <option value="Consultas">
+                        💬 Consultas
+                    </option>
+
+                    <option value="Progreso físico">
+                        📈 Progreso físico
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Período
+                </label>
+
+                <select id="periodoReporte"
+                        class="form-select">
+
+                    <option>
+                        Seleccione un período
+                    </option>
+
+                    <option>
+                        Agosto 2026
+                    </option>
+
+                    <option>
+                        Julio 2026
+                    </option>
+
+                    <option>
+                        Junio 2026
+                    </option>
+
+                    <option>
+                        Últimos 3 meses
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <button type="button"
+                        class="btn btn-warning w-100"
+                        onclick="generarReporte()">
+
+                    Generar Reporte
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- REPORTES DISPONIBLES -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+
+    <div>
+
+        <h3 class="mb-1">
+            Reportes disponibles
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta los reportes generados recientemente.
+        </p>
+
+    </div>
+
+
+</div>
+
+<!-- TABLA DE REPORTES -->
+
+<div class="card bg-black border-warning shadow">
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+                        <th>Tipo</th>
+                        <th>Período</th>
+                        <th>Generado</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- REPORTE 1 -->
+
+                    <tr>
+
+                        <td>
+                            1
+                        </td>
+
+                        <td>
+                            <strong>Clientes</strong>
+                        </td>
+
+                        <td>
+                            Agosto 2026
+                        </td>
+
+                        <td>
+                            10/08/2026
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verReporte(
+                                'Clientes',
+                                'Agosto 2026',
+                                '45 clientes registrados, 38 clientes activos y 7 clientes con membresía próxima a vencer.'
+                                )">
+
+                                Ver reporte
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- REPORTE 2 -->
+
+                    <tr>
+
+                        <td>
+                            2
+                        </td>
+
+                        <td>
+                            <strong>Membresías</strong>
+                        </td>
+
+                        <td>
+                            Agosto 2026
+                        </td>
+
+                        <td>
+                            10/08/2026
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verReporte(
+                                'Membresías',
+                                'Agosto 2026',
+                                '28 membresías Básicas, 35 Premium y 12 Elite se encuentran activas actualmente.'
+                                )">
+
+                                Ver reporte
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- REPORTE 3 -->
+
+                    <tr>
+
+                        <td>
+                            3
+                        </td>
+
+                        <td>
+                            <strong>Consultas</strong>
+                        </td>
+
+                        <td>
+                            Agosto 2026
+                        </td>
+
+                        <td>
+                            09/08/2026
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verReporte(
+                                'Consultas',
+                                'Agosto 2026',
+                                '24 consultas recibidas, 19 respondidas y 5 consultas pendientes de atención.'
+                                )">
+
+                                Ver reporte
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- REPORTE 4 -->
+
+                    <tr>
+
+                        <td>
+                            4
+                        </td>
+
+                        <td>
+                            <strong>Progreso físico</strong>
+                        </td>
+
+                        <td>
+                            Últimos 3 meses
+                        </td>
+
+                        <td>
+                            08/08/2026
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                Disponible
+                            </span>
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verReporte(
+                                'Progreso físico',
+                                'Últimos 3 meses',
+                                '32 clientes presentan evolución positiva y 6 clientes requieren seguimiento.'
+                                )">
+
+                                Ver reporte
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- MODAL VER REPORTE -->
+
+<div class="modal fade"
+     id="reporteModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered">
+
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Reporte Operativo
+                </h5>
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tipo de reporte
+                    </label>
+
+                    <input type="text"
+                           id="tipoReporteModal"
+                           class="form-control bg-black"
+                           readonly>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Período
+                    </label>
+
+                    <input type="text"
+                           id="periodoReporteModal"
+                           class="form-control bg-black"
+                           readonly>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Resumen
+                    </label>
+
+                    <textarea id="resumenReporteModal"
+                              class="form-control bg-black"
+                              rows="4"
+                              readonly></textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+
+    <script>
+
+        function generarReporte() {
+
+            const tipo =
+                document.getElementById("tipoReporte").value;
+
+            const periodo =
+                document.getElementById("periodoReporte").value;
+
+
+            if (
+                tipo === "Seleccione un reporte" ||
+                periodo === "Seleccione un período"
+            ) {
+
+                Swal.fire({
+
+                    icon: "warning",
+
+                    title: "Datos incompletos",
+
+                    text: "Selecciona el tipo y período del reporte.",
+
+                    confirmButtonColor: "#f59e0b"
+
+                });
+
+                return;
+
+            }
+
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "¡Reporte generado!",
+
+                text: "El reporte fue generado correctamente.",
+
+                confirmButtonColor: "#f59e0b"
+
+            });
+
+        }
+
+
+        function verReporte(tipo, periodo, resumen) {
+
+            document.getElementById("tipoReporteModal").value =
+                tipo;
+
+            document.getElementById("periodoReporteModal").value =
+                periodo;
+
+            document.getElementById("resumenReporteModal").value =
+                resumen;
+
+
+            new bootstrap.Modal(
+                document.getElementById("reporteModal")
+            ).show();
+
+        }
+
+    </script>
+
+
+}

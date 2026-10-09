@@ -1,6 +1,9 @@
-﻿@{
+﻿@model ProyectoAnalisisyModelado.ViewModel.PerfilViewModel
+
+@{
     ViewData["Title"] = "Mi Perfil";
 }
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <div class="container-fluid py-4 bg-dark text-light min-vh-100">
@@ -28,6 +31,7 @@
 
     </div>
 
+
     <div class="row">
 
         <!-- INFORMACION PERSONAL -->
@@ -47,47 +51,117 @@
 
                         <div class="row">
 
+                            <!-- NOMBRE -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Nombre</label>
-                                <input type="text" class="form-control bg-black text-light" value="Juan" readonly>
+
+                                <label class="form-label">
+                                    Nombre
+                                </label>
+
+                                <input type="text"
+                                       class="form-control bg-black text-light"
+                                       value="@Model.NombreCliente"
+                                       readonly>
+
                             </div>
 
+
+                            <!-- APELLIDOS -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Apellidos</label>
-                                <input type="text" class="form-control bg-black text-light" value="Pérez Gómez" readonly>
+
+                                <label class="form-label">
+                                    Apellidos
+                                </label>
+
+                                <input type="text"
+                                       class="form-control bg-black text-light"
+                                       value="@Model.ApellidosCliente"
+                                       readonly>
+
                             </div>
 
+
+                            <!-- CORREO -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Correo Electrónico</label>
-                                <input type="email" class="form-control bg-black text-light" value="juan@email.com" readonly>
+
+                                <label class="form-label">
+                                    Correo Electrónico
+                                </label>
+
+                                <input type="email"
+                                       class="form-control bg-black text-light"
+                                       value="@Model.CorreoCliente"
+                                       readonly>
+
                             </div>
 
+
+                            <!-- TELEFONO -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Teléfono</label>
-                                <input type="text" class="form-control" value="8888-8888">
+
+                                <label class="form-label">
+                                    Teléfono
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       value="@Model.TelefonoCliente">
+
                             </div>
 
+
+                            <!-- FECHA NACIMIENTO -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Fecha de Nacimiento</label>
-                                <input type="date" class="form-control" value="1998-05-20">
+
+                                <label class="form-label">
+                                    Fecha de Nacimiento
+                                </label>
+
+                                <input type="date"
+                                       class="form-control"
+                                       value="@(Model.FechaNacimientoCliente?.ToString("yyyy-MM-dd"))">
+
                             </div>
 
+
+                            <!-- GENERO -->
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Género</label>
-                                <input type="text" class="form-control bg-black text-light" value="Masculino" readonly>
+
+                                <label class="form-label">
+                                    Género
+                                </label>
+
+                                <input type="text"
+                                       class="form-control bg-black text-light"
+                                       value="@Model.GeneroCliente"
+                                       readonly>
+
                             </div>
 
+
+                            <!-- DIRECCION -->
                             <div class="col-12 mb-3">
-                                <label class="form-label">Dirección</label>
-                                <textarea class="form-control" rows="3">Heredia, Costa Rica</textarea>
+
+                                <label class="form-label">
+                                    Dirección
+                                </label>
+
+                                <textarea class="form-control"
+                                          rows="3">@Model.DireccionCliente</textarea>
+
                             </div>
 
                         </div>
 
+
                         <div class="text-end">
 
-                            <button type="button" class="btn btn-warning px-4 alert" onclick="guardarCambios()">
+                            <button type="button"
+                                    class="btn btn-warning px-4"
+                                    onclick="guardarCambios()">
+
                                 Guardar Cambios
+
                             </button>
 
                         </div>
@@ -100,57 +174,136 @@
 
         </div>
 
+
         <!-- RESUMEN DEL CLIENTE -->
         <div class="col-lg-4">
 
             <div class="card bg-black border-warning shadow mb-4">
 
                 <div class="card-header bg-warning text-dark">
+
                     <h5 class="mb-0">
                         Resumen
                     </h5>
+
                 </div>
+
 
                 <div class="card-body">
 
+                    <!-- USUARIO -->
                     <p>
-                        <strong>Usuario:</strong><br />
-                        Juan Pérez
+
+                        <strong>
+                            Usuario:
+                        </strong>
+
+                        <br />
+
+                        @Model.NombreCliente @Model.ApellidosCliente
+
                     </p>
+
 
                     <hr class="border-secondary">
 
+
+                    <!-- MEMBRESIA -->
                     <p>
-                        <strong>Membresía:</strong><br />
-                        Premium
+
+                        <strong>
+                            Membresía:
+                        </strong>
+
+                        <br />
+
+                        @if (!string.IsNullOrEmpty(Model.NombreMembresia))
+                        {
+                            @Model.NombreMembresia
+                        }
+                        else
+                        {
+                            <span class="text-secondary">
+                                Sin membresía
+                            </span>
+                        }
+
                     </p>
+
 
                     <hr class="border-secondary">
 
+
+                    <!-- ESTADO -->
                     <p>
-                        <strong>Estado:</strong><br />
-                        <span class="badge bg-success">
-                            Activa
-                        </span>
+
+                        <strong>
+                            Estado:
+                        </strong>
+
+                        <br />
+
+                        @if (Model.EstadoMembresia == "Activa")
+                        {
+                            <span class="badge bg-success">
+                                Activa
+                            </span>
+                        }
+                        else if (!string.IsNullOrEmpty(Model.EstadoMembresia))
+                        {
+                            <span class="badge bg-danger">
+                                @Model.EstadoMembresia
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                Sin membresía
+                            </span>
+                        }
+
                     </p>
+
 
                     <hr class="border-secondary">
 
+
+                    <!-- FECHA VENCIMIENTO -->
                     <p>
-                        <strong>Vencimiento:</strong><br />
-                        30/08/2026
+
+                        <strong>
+                            Vencimiento:
+                        </strong>
+
+                        <br />
+
+                        @if (Model.FechaVencimientoMembresia.HasValue)
+                        {
+                            @Model.FechaVencimientoMembresia.Value.ToString("dd/MM/yyyy")
+                        }
+                        else
+                        {
+                            <span class="text-secondary">
+                                No disponible
+                            </span>
+                        }
+
                     </p>
 
                 </div>
 
             </div>
 
+
+            <!-- SEGURIDAD -->
             <div class="card bg-black border-warning shadow">
 
                 <div class="card-header bg-warning text-dark">
+
                     <h5 class="mb-0">
                         Seguridad
                     </h5>
+
                 </div>
 
                 <div class="card-body">
@@ -168,15 +321,23 @@
     </div>
 
 </div>
+
+
 @section Scripts {
+
     <script>
+
         function guardarCambios() {
+
         Swal.fire({
         icon: 'success',
         title: '¡Cambios guardados!',
         text: 'La información se actualizó correctamente.',
         confirmButtonColor: '#f59e0b'
         });
+
         }
+
     </script>
+
 }

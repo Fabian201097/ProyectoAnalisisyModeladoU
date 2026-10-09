@@ -1,0 +1,141 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.RegistroViewModel
+
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <div class="card bg-black text-light border-warning shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="mb-0">Crear cuenta de cliente</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-controller="Cuenta"
+                          asp-action="Registro"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="NombreCliente"
+                                       class="form-label">Nombre</label>
+                                <input asp-for="NombreCliente"
+                                       class="form-control" />
+                                <span asp-validation-for="NombreCliente"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ApellidosCliente"
+                                       class="form-label">Apellidos</label>
+                                <input asp-for="ApellidosCliente"
+                                       class="form-control" />
+                                <span asp-validation-for="ApellidosCliente"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label asp-for="CorreoCliente"
+                                       class="form-label">Correo electrónico</label>
+                                <input asp-for="CorreoCliente"
+                                       class="form-control"
+                                       type="email" />
+                                <span asp-validation-for="CorreoCliente"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TelefonoCliente"
+                                       class="form-label">Teléfono</label>
+                                <input asp-for="TelefonoCliente"
+                                       class="form-control" />
+                                <span asp-validation-for="TelefonoCliente"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaNacimientoCliente"
+                                       class="form-label">Fecha de nacimiento</label>
+                                <input asp-for="FechaNacimientoCliente"
+                                       class="form-control"
+                                       type="date" />
+                                <span asp-validation-for="FechaNacimientoCliente"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="GeneroCliente"
+                                       class="form-label">Género</label>
+                                <select asp-for="GeneroCliente"
+                                        class="form-select">
+                                    <option value="">Seleccionar</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                    <option value="Otro">Otro</option>
+                                    <option value="Prefiero no decirlo">
+                                        Prefiero no decirlo
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 mb-3">
+                                <label asp-for="DireccionCliente"
+                                       class="form-label">Dirección</label>
+                                <textarea asp-for="DireccionCliente"
+                                          class="form-control"
+                                          rows="3"></textarea>
+                                <span asp-validation-for="DireccionCliente"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Password"
+                                       class="form-label">Contraseña</label>
+                                <input asp-for="Password"
+                                       class="form-control" />
+                                <span asp-validation-for="Password"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ConfirmarPassword"
+                                       class="form-label">Confirmar contraseña</label>
+                                <input asp-for="ConfirmarPassword"
+                                       class="form-control" />
+                                <span asp-validation-for="ConfirmarPassword"
+                                      class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-warning w-100 mt-3">
+                            Crear cuenta
+                        </button>
+
+                        <p class="text-center mt-3 mb-0">
+                            ¿Ya tienes una cuenta?
+                            <a asp-controller="Cuenta"
+                               asp-action="Login"
+                               class="link-warning">
+                                Inicia sesión
+                            </a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

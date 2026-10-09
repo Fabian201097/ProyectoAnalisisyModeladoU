@@ -1,0 +1,702 @@
+﻿@{
+    ViewData["Title"] = "Seguimiento de Progreso";
+}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-5">
+
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Seguimiento de Progreso
+        </h2>
+
+        <p class="text-secondary mb-0">
+            Supervisa el progreso físico de los clientes.
+        </p>
+
+    </div>
+
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-outline-warning">
+
+        ← Volver al Panel
+
+    </a>
+
+
+</div>
+
+<!-- SEGUIMIENTO DE CLIENTES -->
+
+<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
+
+
+    <div>
+
+        <h3 class="mb-1">
+            Progreso de clientes
+        </h3>
+
+        <p class="text-secondary mb-0">
+            Consulta la evolución física y el estado de cada cliente.
+        </p>
+
+    </div>
+
+
+</div>
+
+<!-- TABLA DE PROGRESO -->
+
+<div class="card bg-black border-warning shadow">
+
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-hover align-middle">
+
+
+                <thead>
+
+                    <tr class="text-warning">
+
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Última evaluación</th>
+                        <th>Peso</th>
+                        <th>Grasa corporal</th>
+                        <th>Evolución</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <!-- CLIENTE 1 -->
+
+                    <tr>
+
+                        <td>
+                            1
+                        </td>
+
+
+                        <td>
+                            <strong>Juan Pérez</strong>
+                        </td>
+
+
+                        <td>
+                            05/08/2026
+                        </td>
+
+
+                        <td>
+                            78 kg
+                        </td>
+
+
+                        <td>
+                            18%
+                        </td>
+
+
+                        <td>
+
+                            <span class="text-success">
+                                ↓ 2 kg
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                En progreso
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verProgreso(
+                                'Juan Pérez',
+                                '05/08/2026',
+                                '78 kg',
+                                '18%',
+                                '62 kg',
+                                '↓ 2 kg',
+                                'El cliente presenta una evolución positiva durante las últimas evaluaciones.'
+                                )">
+
+                                Ver progreso
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CLIENTE 2 -->
+
+                    <tr>
+
+                        <td>
+                            2
+                        </td>
+
+
+                        <td>
+                            <strong>María González</strong>
+                        </td>
+
+
+                        <td>
+                            04/08/2026
+                        </td>
+
+
+                        <td>
+                            65 kg
+                        </td>
+
+
+                        <td>
+                            21%
+                        </td>
+
+
+                        <td>
+
+                            <span class="text-success">
+                                ↓ 1.5 kg
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                En progreso
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verProgreso(
+                                'María González',
+                                '04/08/2026',
+                                '65 kg',
+                                '21%',
+                                '48 kg',
+                                '↓ 1.5 kg',
+                                'La cliente mantiene una evolución estable y favorable.'
+                                )">
+
+                                Ver progreso
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CLIENTE 3 -->
+
+                    <tr>
+
+                        <td>
+                            3
+                        </td>
+
+
+                        <td>
+                            <strong>Carlos Rodríguez</strong>
+                        </td>
+
+
+                        <td>
+                            03/08/2026
+                        </td>
+
+
+                        <td>
+                            91 kg
+                        </td>
+
+
+                        <td>
+                            27%
+                        </td>
+
+
+                        <td>
+
+                            <span class="text-warning">
+                                Sin cambios
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark">
+                                Requiere seguimiento
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verProgreso(
+                                'Carlos Rodríguez',
+                                '03/08/2026',
+                                '91 kg',
+                                '27%',
+                                '66 kg',
+                                'Sin cambios',
+                                'Se recomienda revisar la evolución del cliente y realizar seguimiento de sus objetivos.'
+                                )">
+
+                                Ver progreso
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- CLIENTE 4 -->
+
+                    <tr>
+
+                        <td>
+                            4
+                        </td>
+
+
+                        <td>
+                            <strong>Ana Martínez</strong>
+                        </td>
+
+
+                        <td>
+                            01/08/2026
+                        </td>
+
+
+                        <td>
+                            70 kg
+                        </td>
+
+
+                        <td>
+                            19%
+                        </td>
+
+
+                        <td>
+
+                            <span class="text-success">
+                                ↓ 3 kg
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="badge bg-success">
+                                En progreso
+                            </span>
+
+                        </td>
+
+
+                        <td class="text-center">
+
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="verProgreso(
+                                'Ana Martínez',
+                                '01/08/2026',
+                                '70 kg',
+                                '19%',
+                                '55 kg',
+                                '↓ 3 kg',
+                                'La cliente presenta una mejora constante en sus indicadores físicos.'
+                                )">
+
+                                Ver progreso
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!-- MODAL VER PROGRESO -->
+
+<div class="modal fade"
+     id="progresoModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+
+        <div class="modal-content bg-dark text-white border-warning">
+
+
+            <div class="modal-header border-warning">
+
+                <h5 class="modal-title text-warning">
+                    Seguimiento de Progreso
+                </h5>
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <!-- CLIENTE -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Cliente
+                    </label>
+
+                    <input type="text"
+                           id="clienteProgreso"
+                           class="form-control bg-black"
+                           readonly>
+
+                </div>
+
+
+                <!-- INDICADORES -->
+
+                <div class="row g-3 mb-4">
+
+
+                    <div class="col-md-4">
+
+                        <div class="card bg-black border-warning">
+
+                            <div class="card-body text-center">
+
+                                <span class="display-6">
+                                    ⚖️
+                                </span>
+
+                                <h6 class="text-warning mt-2">
+                                    Peso actual
+                                </h6>
+
+                                <h4 id="pesoProgreso">
+                                    -
+                                </h4>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="card bg-black border-warning">
+
+                            <div class="card-body text-center">
+
+                                <span class="display-6">
+                                    🔥
+                                </span>
+
+                                <h6 class="text-warning mt-2">
+                                    Grasa corporal
+                                </h6>
+
+                                <h4 id="grasaProgreso">
+                                    -
+                                </h4>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="card bg-black border-warning">
+
+                            <div class="card-body text-center">
+
+                                <span class="display-6">
+                                    📈
+                                </span>
+
+                                <h6 class="text-warning mt-2">
+                                    Evolución
+                                </h6>
+
+                                <h4 id="evolucionProgreso">
+                                    -
+                                </h4>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ÚLTIMA EVALUACIÓN -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Última evaluación
+                    </label>
+
+                    <input type="text"
+                           id="fechaProgreso"
+                           class="form-control bg-black"
+                           readonly>
+
+                </div>
+
+
+                <!-- HISTORIAL -->
+
+                <div class="mb-4">
+
+                    <h5 class="text-warning">
+                        Historial de evolución
+                    </h5>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-dark table-hover align-middle">
+
+
+                            <thead>
+
+                                <tr class="text-warning">
+
+                                    <th>Fecha</th>
+                                    <th>Peso</th>
+                                    <th>Grasa</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>
+                                        05/08/2026
+                                    </td>
+
+                                    <td>
+                                        78 kg
+                                    </td>
+
+                                    <td>
+                                        18%
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                        05/07/2026
+                                    </td>
+
+                                    <td>
+                                        80 kg
+                                    </td>
+
+                                    <td>
+                                        20%
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                        05/06/2026
+                                    </td>
+
+                                    <td>
+                                        82 kg
+                                    </td>
+
+                                    <td>
+                                        22%
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OBSERVACIONES -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Observaciones
+                    </label>
+
+                    <textarea id="observacionesProgreso"
+                              class="form-control bg-black"
+                              rows="3"
+                              readonly></textarea>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer border-warning">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+
+
+    <script>
+
+
+        // Ver progreso del cliente
+
+        function verProgreso(
+            cliente,
+            fecha,
+            peso,
+            grasa,
+            masaMuscular,
+            evolucion,
+            observaciones
+        ) {
+
+
+            document.getElementById("clienteProgreso").value =
+                cliente;
+
+
+            document.getElementById("fechaProgreso").value =
+                fecha;
+
+
+            document.getElementById("pesoProgreso").innerText =
+                peso;
+
+
+            document.getElementById("grasaProgreso").innerText =
+                grasa;
+
+
+            document.getElementById("evolucionProgreso").innerText =
+                evolucion;
+
+
+            document.getElementById("observacionesProgreso").value =
+                observaciones;
+
+
+            new bootstrap.Modal(
+                document.getElementById("progresoModal")
+            ).show();
+
+        }
+
+
+    </script>
+
+
+}

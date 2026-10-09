@@ -1,0 +1,196 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="container-fluid bg-dark text-light min-vh-100 d-flex
+    align-items-center justify-content-center py-5">
+
+    <div class="card bg-black border-warning shadow-lg w-100"
+         style="max-width: 460px;">
+
+        <!-- ENCABEZADO -->
+        <div class="card-header bg-warning text-dark text-center py-4">
+
+            <div class="mb-2">
+                <span style="font-size: 3rem;">🏋️</span>
+            </div>
+
+            <h2 class="fw-bold mb-1">
+                Wellness Hub
+            </h2>
+
+            <p class="mb-0">
+                Tu bienestar comienza aquí
+            </p>
+
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="card-body p-4 p-md-5">
+
+            <h3 class="fw-bold text-center mb-2">
+                ¡Bienvenido de nuevo!
+            </h3>
+
+            <p class="text-secondary text-center mb-4">
+                Ingresa tus credenciales para continuar.
+            </p>
+
+            <form asp-controller="Cuenta"
+                  asp-action="Login"
+                  asp-route-returnUrl="@ViewData["ReturnUrl"]"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- ERRORES GENERALES -->
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- CORREO -->
+                <div class="mb-4">
+
+                    <label asp-for="Correo" class="form-label fw-semibold">
+                        Correo electrónico
+                    </label>
+
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-warning border-secondary">
+                            ✉
+                        </span>
+
+                        <input asp-for="Correo"
+                               class="form-control bg-dark text-light border-secondary"
+                               type="email"
+                               placeholder="correo@ejemplo.com"
+                               autocomplete="username" />
+                    </div>
+
+                    <span asp-validation-for="Correo"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- CONTRASEÑA -->
+                <div class="mb-3">
+
+                    <label asp-for="Password"
+                           class="form-label fw-semibold">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Password"
+                           class="form-control bg-dark text-light border-secondary"
+                           placeholder="Ingresa tu contraseña"
+                           autocomplete="current-password" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- RECORDAR SESIÓN -->
+                <div class="form-check mb-4">
+
+                    <input asp-for="Recordarme"
+                           class="form-check-input"
+                           style="accent-color: #ffc107;" />
+
+                    <label asp-for="Recordarme"
+                           class="form-check-label text-secondary">
+                        Recordarme
+                    </label>
+
+                </div>
+
+                <!-- BOTÓN INGRESAR -->
+                <button type="submit"
+                        class="btn btn-warning w-100 fw-bold py-2">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <hr class="border-secondary my-4" />
+
+            <!-- REGISTRO -->
+            <div class="text-center">
+
+                <p class="text-secondary mb-2">
+                    ¿Todavía no tienes una cuenta?
+                </p>
+
+                <a asp-controller="Cuenta"
+                   asp-action="Registro"
+                   class="btn btn-outline-warning w-100">
+                    Crear una cuenta
+                </a>
+
+            </div>
+
+            <!-- REGRESAR -->
+            <div class="text-center mt-4">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="text-secondary text-decoration-none small">
+                    ← Volver al inicio
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- PIE -->
+        <div class="card-footer border-secondary text-center py-3">
+
+            <small class="text-secondary">
+                © @DateTime.Now.Year Wellness Hub
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .form-control:focus {
+        background-color: #212529;
+        color: #fff;
+        border-color: #ffc107;
+        box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.20);
+    }
+
+    .form-control::placeholder {
+        color: #888;
+    }
+
+    .form-check-input:checked {
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+    .btn-warning {
+        transition: all 0.2s ease;
+    }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+    .btn-outline-warning:hover {
+        color: #000;
+    }
+</style>
