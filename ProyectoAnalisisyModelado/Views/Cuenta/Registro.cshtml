@@ -42,6 +42,20 @@
                                       class="text-danger"></span>
                             </div>
 
+                            <!-- Campos nuevos mínimos para Azure; se conserva Bootstrap original -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TipoIdentificacionId" class="form-label">Tipo de identificación</label>
+                                <select asp-for="TipoIdentificacionId" asp-items="ViewBag.TiposIdentificacion" class="form-select">
+                                    <option value="0">Seleccionar</option>
+                                </select>
+                                <span asp-validation-for="TipoIdentificacionId" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="NumeroIdentificacion" class="form-label">Número de identificación</label>
+                                <input asp-for="NumeroIdentificacion" class="form-control" />
+                                <span asp-validation-for="NumeroIdentificacion" class="text-danger"></span>
+                            </div>
+
                             <div class="col-md-12 mb-3">
                                 <label asp-for="CorreoCliente"
                                        class="form-label">Correo electrónico</label>

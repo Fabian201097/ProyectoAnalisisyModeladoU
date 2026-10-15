@@ -4,6 +4,15 @@ namespace ProyectoAnalisisyModelado.ViewModels
 {
     public class RegistroViewModel
     {
+        // Campos requeridos por WellnessHub_Dev.Persona.
+        [Required(ErrorMessage = "Seleccioná un tipo de identificación.")]
+        [Range(1, 255, ErrorMessage = "Seleccioná un tipo de identificación válido.")]
+        public byte TipoIdentificacionId { get; set; }
+
+        [Required(ErrorMessage = "El número de identificación es obligatorio.")]
+        [StringLength(30)]
+        public string NumeroIdentificacion { get; set; } = string.Empty;
+
         [Required(ErrorMessage = "El nombre es obligatorio.")]
         [StringLength(50)]
         public string NombreCliente { get; set; } = string.Empty;

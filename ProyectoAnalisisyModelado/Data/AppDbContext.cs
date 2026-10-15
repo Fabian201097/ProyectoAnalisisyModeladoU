@@ -1,178 +1,62 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using ProyectoAnalisisyModelado.Models;
+namespace ProyectoAnalisisyModelado.Data;
 
-namespace ProyectoAnalisisyModelado.Data
+public class AppDbContext : DbContext
 {
-    public partial class AppDbContext : IdentityDbContext
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    public DbSet<Persona> Personas => Set<Persona>();
+    public DbSet<Cliente> Clientes => Set<Cliente>();
+    public DbSet<TipoMembresia> TiposMembresia => Set<TipoMembresia>();
+    public DbSet<EstadoMembresia> EstadosMembresia => Set<EstadoMembresia>();
+    public DbSet<ClienteMembresia> ClienteMembresias => Set<ClienteMembresia>();
+    protected override void OnModelCreating(ModelBuilder b)
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options)
-            : base(options)
-        {
-        }
-
-
-        public DbSet<Cliente> Clientes { get; set; }
-
-        public DbSet<TipoMembresia> TiposMembresia { get; set; }
-
-        public DbSet<EstadoMembresia> EstadosMembresia { get; set; }
-
-        public DbSet<ClienteMembresia> ClienteMembresias { get; set; }
-
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            base.OnModelCreating(modelBuilder);
-
-
-            // Configuración de Cliente
-            modelBuilder.Entity<Cliente>(entity =>
-            {
-                entity.ToTable("Clientes");
-
-                entity.HasKey(e => e.IdCliente);
-
-                entity.Property(e => e.IdCliente)
-                    .HasColumnName("idCliente");
-
-                entity.Property(e => e.NombreCliente)
-                    .HasColumnName("nombreCliente")
-                    .HasMaxLength(50)
-                    .IsRequired();
-
-                entity.Property(e => e.ApellidosCliente)
-                    .HasColumnName("apellidosCliente")
-                    .HasMaxLength(100)
-                    .IsRequired();
-
-                entity.Property(e => e.CorreoCliente)
-                    .HasColumnName("correoCliente")
-                    .HasMaxLength(100)
-                    .IsRequired();
-
-                entity.Property(e => e.TelefonoCliente)
-                    .HasColumnName("telefonoCliente")
-                    .HasMaxLength(20);
-
-                entity.Property(e => e.FechaNacimientoCliente)
-                    .HasColumnName("fechaNacimientoCliente");
-
-                entity.Property(e => e.GeneroCliente)
-                    .HasColumnName("generoCliente")
-                    .HasMaxLength(20);
-
-                entity.Property(e => e.DireccionCliente)
-                    .HasColumnName("direccionCliente")
-                    .HasMaxLength(200);
-
-                entity.Property(e => e.CuentaActiva)
-                    .HasColumnName("cuentaActiva")
-                    .HasDefaultValue(true);
-
-                entity.Property(e => e.IdUsuario)
-                    .HasColumnName("IdUsuario")
-                    .HasMaxLength(450)
-                    .IsRequired();
-
-                entity.HasOne(e => e.Usuario)
-                    .WithOne()
-                    .HasForeignKey<Cliente>(e => e.IdUsuario)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasIndex(e => e.IdUsuario)
-                    .IsUnique();
-            });
-
-
-            // Configuración de TipoMembresia
-            modelBuilder.Entity<TipoMembresia>(entity =>
-            {
-                entity.ToTable("TiposMembresia");
-
-                entity.HasKey(e => e.IdTipoMembresia);
-
-                entity.Property(e => e.IdTipoMembresia)
-                    .HasColumnName("idTipoMembresia");
-
-                entity.Property(e => e.NombreMembresia)
-                    .HasColumnName("nombreMembresia")
-                    .HasMaxLength(25)
-                    .IsRequired();
-
-                entity.Property(e => e.DescripcionMembresia)
-                    .HasColumnName("descripcionMembresia")
-                    .HasMaxLength(200);
-
-                entity.Property(e => e.Precio)
-                    .HasColumnName("precio")
-                    .HasColumnType("decimal(10,2)");
-            });
-
-
-            // Configuración de EstadoMembresia
-            modelBuilder.Entity<EstadoMembresia>(entity =>
-            {
-                entity.ToTable("EstadosMembresia");
-
-                entity.HasKey(e => e.IdEstadoMembresia);
-
-                entity.Property(e => e.IdEstadoMembresia)
-                    .HasColumnName("idEstadoMembresia");
-
-                entity.Property(e => e.NombreEstado)
-                    .HasColumnName("nombreEstado")
-                    .HasMaxLength(30)
-                    .IsRequired();
-            });
-
-
-            // Configuración de ClienteMembresia
-            modelBuilder.Entity<ClienteMembresia>(entity =>
-            {
-                entity.ToTable("ClienteMembresia");
-
-                entity.HasKey(e => e.IdClienteMembresia);
-
-                entity.Property(e => e.IdClienteMembresia)
-                    .HasColumnName("idClienteMembresia");
-
-                entity.Property(e => e.IdCliente)
-                    .HasColumnName("idCliente");
-
-                entity.Property(e => e.IdTipoMembresia)
-                    .HasColumnName("idTipoMembresia");
-
-                entity.Property(e => e.IdEstadoMembresia)
-                    .HasColumnName("idEstadoMembresia");
-
-                entity.Property(e => e.FechaInicio)
-                    .HasColumnName("fechaInicio");
-
-                entity.Property(e => e.FechaVencimiento)
-                    .HasColumnName("fechaVencimiento");
-
-
-                // Cliente -> ClienteMembresia
-                entity.HasOne(e => e.Cliente)
-                    .WithMany(e => e.ClienteMembresias)
-                    .HasForeignKey(e => e.IdCliente)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-
-                // TipoMembresia -> ClienteMembresia
-                entity.HasOne(e => e.TipoMembresia)
-                    .WithMany(e => e.ClienteMembresias)
-                    .HasForeignKey(e => e.IdTipoMembresia)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-
-                // EstadoMembresia -> ClienteMembresia
-                entity.HasOne(e => e.EstadoMembresia)
-                    .WithMany(e => e.ClienteMembresias)
-                    .HasForeignKey(e => e.IdEstadoMembresia)
-                    .OnDelete(DeleteBehavior.Restrict);
-            });
-        }
+        b.Entity<Persona>(e => {
+            e.ToTable("Persona"); e.HasKey(x => x.PersonaId);
+            e.Property(x => x.UsuarioId).HasMaxLength(450);
+            e.Property(x => x.NumeroIdentificacion).HasMaxLength(30);
+            e.Property(x => x.Nombre).HasMaxLength(80);
+            e.Property(x => x.PrimerApellido).HasMaxLength(80);
+            e.Property(x => x.SegundoApellido).HasMaxLength(80);
+            e.Property(x => x.Telefono).HasMaxLength(25);
+            e.Property(x => x.FechaNacimiento).HasColumnType("date");
+        });
+        b.Entity<Cliente>(e => {
+            e.ToTable("Cliente"); e.HasKey(x => x.IdCliente);
+            e.Property(x => x.IdCliente).HasColumnName("ClienteId").ValueGeneratedNever();
+            e.Property(x => x.CuentaActiva).HasColumnName("Activo");
+            e.Property<DateTime>("FechaRegistro").HasColumnType("date");
+            e.Ignore(x => x.IdUsuario); e.Ignore(x => x.NombreCliente);
+            e.Ignore(x => x.ApellidosCliente); e.Ignore(x => x.CorreoCliente);
+            e.Ignore(x => x.TelefonoCliente); e.Ignore(x => x.FechaNacimientoCliente);
+            e.Ignore(x => x.GeneroCliente); e.Ignore(x => x.DireccionCliente);
+            e.HasOne<Persona>().WithOne().HasForeignKey<Cliente>(x => x.IdCliente).OnDelete(DeleteBehavior.Restrict);
+        });
+        b.Entity<TipoMembresia>(e => {
+            e.ToTable("PlanMembresia"); e.HasKey(x => x.IdTipoMembresia);
+            e.Property(x => x.IdTipoMembresia).HasColumnName("PlanMembresiaId");
+            e.Property(x => x.NombreMembresia).HasColumnName("Nombre");
+            e.Property(x => x.DescripcionMembresia).HasColumnName("Descripcion");
+            e.Ignore(x => x.ClienteMembresias);
+        });
+        b.Entity<EstadoMembresia>(e => {
+            e.ToTable("EstadoMembresia"); e.HasKey(x => x.IdEstadoMembresia);
+            e.Property(x => x.IdEstadoMembresia).HasColumnName("EstadoMembresiaId");
+            e.Property(x => x.NombreEstado).HasColumnName("Nombre");
+            e.Ignore(x => x.ClienteMembresias);
+        });
+        b.Entity<ClienteMembresia>(e => {
+            e.ToTable("MembresiaCliente"); e.HasKey(x => x.IdClienteMembresia);
+            e.Property(x => x.IdClienteMembresia).HasColumnName("MembresiaClienteId");
+            e.Property(x => x.IdCliente).HasColumnName("ClienteId");
+            e.Property(x => x.IdTipoMembresia).HasColumnName("PlanMembresiaId");
+            e.Property(x => x.IdEstadoMembresia).HasColumnName("EstadoMembresiaId");
+            e.Property(x => x.FechaInicio).HasColumnType("date");
+            e.Property(x => x.FechaVencimiento).HasColumnType("date");
+            e.HasOne(x => x.Cliente).WithMany(x => x.ClienteMembresias).HasForeignKey(x => x.IdCliente);
+            e.HasOne(x => x.TipoMembresia).WithMany().HasForeignKey(x => x.IdTipoMembresia);
+            e.HasOne(x => x.EstadoMembresia).WithMany().HasForeignKey(x => x.IdEstadoMembresia);
+        });
     }
 }

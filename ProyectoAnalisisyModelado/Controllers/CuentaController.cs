@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProyectoAnalisisyModelado.Data;
@@ -13,33 +14,100 @@ namespace ProyectoAnalisisyModelado.Controllers
         private readonly AppDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly ILogger<CuentaController> _logger;
 
         public CuentaController(
-        AppDbContext context,
-        UserManager<IdentityUser> userManager,
-        SignInManager<IdentityUser> signInManager)
+            AppDbContext context,
+            UserManager<IdentityUser> userManager,
+            SignInManager<IdentityUser> signInManager,
+            ILogger<CuentaController> logger)
         {
             _context = context;
             _userManager = userManager;
             _signInManager = signInManager;
+            _logger = logger;
         }
 
-        [HttpGet]
-        public IActionResult Registro()
+        private async Task CargarTiposIdentificacionAsync()
         {
+            var tipos = await _context.Database
+                .SqlQueryRaw<TipoIdentificacionOpcion>(
+                    @"SELECT
+                        CAST(TipoIdentificacionId AS int) AS Value,
+                        Nombre AS Text
+                      FROM dbo.TipoIdentificacion
+                      WHERE Activo = 1")
+                .ToListAsync();
+
+            ViewBag.TiposIdentificacion = tipos.Select(t =>
+                new SelectListItem(t.Text, t.Value.ToString()));
+        }
+
+        private sealed class TipoIdentificacionOpcion
+        {
+            public int Value { get; set; }
+            public string Text { get; set; } = string.Empty;
+        }
+
+        // ==========================================
+        // REGISTRO - GET
+        // ==========================================
+
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> Registro()
+        {
+            await CargarTiposIdentificacionAsync();
             return View(new RegistroViewModel());
         }
 
+        // ==========================================
+        // REGISTRO - POST
+        // ==========================================
+
+        [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Registro(
             RegistroViewModel modelo)
         {
+            await CargarTiposIdentificacionAsync();
+
             if (!ModelState.IsValid)
                 return View(modelo);
 
             var correo = modelo.CorreoCliente.Trim();
+            var identificacion = modelo.NumeroIdentificacion.Trim();
 
+            // Verificar identificación duplicada
+            var identificacionExiste = await _context.Personas
+                .AnyAsync(x =>
+                    x.TipoIdentificacionId == modelo.TipoIdentificacionId &&
+                    x.NumeroIdentificacion == identificacion);
+
+            if (identificacionExiste)
+            {
+                ModelState.AddModelError(
+                    nameof(modelo.NumeroIdentificacion),
+                    "Esta identificación ya está registrada.");
+
+                return View(modelo);
+            }
+
+            // Separar apellidos
+            var apellidos = modelo.ApellidosCliente.Trim()
+                .Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+
+            if (apellidos.Length == 0)
+            {
+                ModelState.AddModelError(
+                    nameof(modelo.ApellidosCliente),
+                    "Ingresá al menos un apellido.");
+
+                return View(modelo);
+            }
+
+            // Verificar correo duplicado
             var usuarioExistente =
                 await _userManager.FindByEmailAsync(correo);
 
@@ -52,13 +120,13 @@ namespace ProyectoAnalisisyModelado.Controllers
                 return View(modelo);
             }
 
-            await using var transaccion =
-                await _context.Database.BeginTransactionAsync();
-
             IdentityUser? usuario = null;
+            bool usuarioCreado = false;
+            bool registroConfirmado = false;
 
             try
             {
+                // Crear usuario de ASP.NET Identity
                 usuario = new IdentityUser
                 {
                     UserName = correo,
@@ -82,44 +150,96 @@ namespace ProyectoAnalisisyModelado.Controllers
                     return View(modelo);
                 }
 
-                var cliente = new Cliente
+                usuarioCreado = true;
+
+                // Transacción para Persona y Cliente
+                await using (var transaccion =
+                    await _context.Database.BeginTransactionAsync())
                 {
-                    IdUsuario = usuario.Id,
-                    NombreCliente = modelo.NombreCliente.Trim(),
-                    ApellidosCliente = modelo.ApellidosCliente.Trim(),
-                    CorreoCliente = correo,
-                    TelefonoCliente = modelo.TelefonoCliente,
-                    FechaNacimientoCliente =
-                        modelo.FechaNacimientoCliente,
-                    GeneroCliente = modelo.GeneroCliente,
-                    DireccionCliente = modelo.DireccionCliente,
-                    CuentaActiva = true
-                };
+                    var persona = new Persona
+                    {
+                        UsuarioId = usuario.Id,
+                        TipoIdentificacionId = modelo.TipoIdentificacionId,
+                        NumeroIdentificacion = identificacion,
+                        Nombre = modelo.NombreCliente.Trim(),
+                        PrimerApellido = apellidos[0],
+                        SegundoApellido = apellidos.Length > 1
+                            ? apellidos[1]
+                            : null,
+                        FechaNacimiento = modelo.FechaNacimientoCliente,
+                        Telefono = modelo.TelefonoCliente,
+                        FechaCreacion = DateTime.UtcNow,
+                        Activo = true
+                    };
 
-                _context.Clientes.Add(cliente);
+                    _context.Personas.Add(persona);
+                    await _context.SaveChangesAsync();
 
-                await _context.SaveChangesAsync();
-                await transaccion.CommitAsync();
+                    var cliente = new Cliente
+                    {
+                        IdCliente = persona.PersonaId,
+                        CuentaActiva = true
+                    };
+
+                    _context.Clientes.Add(cliente);
+
+                    _context.Entry(cliente)
+                        .Property("FechaRegistro")
+                        .CurrentValue = DateTime.UtcNow.Date;
+
+                    await _context.SaveChangesAsync();
+
+                    // Confirmar ambas inserciones
+                    await transaccion.CommitAsync();
+                }
+
+                registroConfirmado = true;
+
+                _logger.LogInformation(
+                    "Registro completado para el usuario {UserId}",
+                    usuario.Id);
 
                 // Iniciar sesión automáticamente
                 await _signInManager.SignInAsync(
                     usuario,
                     isPersistent: false);
 
-                // Mensaje para mostrar en el Dashboard
                 TempData["MensajeRegistro"] =
-                    $"¡Bienvenido/a, {cliente.NombreCliente}! Tu cuenta se creó correctamente.";
+                    $"¡Bienvenido/a, {modelo.NombreCliente.Trim()}! " +
+                    "Tu cuenta se creó correctamente.";
 
-                // Ir al Dashboard del cliente
                 return RedirectToAction("Index", "Cliente");
             }
-            catch
+            catch (Exception ex)
             {
-                await transaccion.RollbackAsync();
+                _logger.LogError(
+                    ex,
+                    "Error al registrar el usuario.");
 
-                if (usuario != null)
+                // Eliminar el usuario Identity solamente
+                // si la información del cliente no se guardó.
+                if (usuarioCreado &&
+                    !registroConfirmado &&
+                    usuario != null)
                 {
-                    await _userManager.DeleteAsync(usuario);
+                    try
+                    {
+                        var resultadoEliminar =
+                            await _userManager.DeleteAsync(usuario);
+
+                        if (!resultadoEliminar.Succeeded)
+                        {
+                            _logger.LogWarning(
+                                "No se pudo limpiar el usuario Identity {UserId}",
+                                usuario.Id);
+                        }
+                    }
+                    catch (Exception errorEliminar)
+                    {
+                        _logger.LogError(
+                            errorEliminar,
+                            "Error al limpiar el usuario Identity.");
+                    }
                 }
 
                 ModelState.AddModelError(
@@ -130,14 +250,21 @@ namespace ProyectoAnalisisyModelado.Controllers
             }
         }
 
+        // ==========================================
+        // LOGIN - GET
+        // ==========================================
+
         [AllowAnonymous]
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
-
             return View(new LoginViewModel());
         }
+
+        // ==========================================
+        // LOGIN - POST
+        // ==========================================
 
         [AllowAnonymous]
         [HttpPost]
@@ -153,9 +280,11 @@ namespace ProyectoAnalisisyModelado.Controllers
 
             var correo = modelo.Correo.Trim();
 
-            var usuario = await _userManager.FindByEmailAsync(correo);
+            var usuario =
+                await _userManager.FindByEmailAsync(correo);
 
-            if (usuario == null || string.IsNullOrEmpty(usuario.UserName))
+            if (usuario == null ||
+                string.IsNullOrEmpty(usuario.UserName))
             {
                 ModelState.AddModelError(
                     string.Empty,
@@ -164,20 +293,34 @@ namespace ProyectoAnalisisyModelado.Controllers
                 return View(modelo);
             }
 
-            // Comprobar que el usuario tenga un cliente asociado y activo
-            var cliente = await _context.Clientes
+            // Verificar que exista Persona
+            var persona = await _context.Personas
                 .AsNoTracking()
-                .FirstOrDefaultAsync(c => c.IdUsuario == usuario.Id);
+                .FirstOrDefaultAsync(
+                    p => p.UsuarioId == usuario.Id);
 
-            if (cliente == null || !cliente.CuentaActiva)
+            // Verificar que exista Cliente
+            var cliente = persona == null
+                ? null
+                : await _context.Clientes
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(
+                        c => c.IdCliente == persona.PersonaId);
+
+            if (persona == null ||
+                !persona.Activo ||
+                cliente == null ||
+                !cliente.CuentaActiva)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "No se puede acceder con esta cuenta. Contacta con el administrador.");
+                    "No se puede acceder con esta cuenta. " +
+                    "Contacta con el administrador.");
 
                 return View(modelo);
             }
 
+            // Validar las credenciales con ASP.NET Identity
             var resultado = await _signInManager.PasswordSignInAsync(
                 usuario.UserName,
                 modelo.Password,
@@ -192,21 +335,43 @@ namespace ProyectoAnalisisyModelado.Controllers
                     return Redirect(returnUrl);
                 }
 
-                return RedirectToAction("Index", "Cliente");
+                return RedirectToAction(
+                    "Index",
+                    "Cliente");
+            }
+
+            if (resultado.IsNotAllowed)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "El inicio de sesión no está permitido. " +
+                    "Revisá la configuración de la cuenta.");
+
+                return View(modelo);
             }
 
             if (resultado.IsLockedOut)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "La cuenta está temporalmente bloqueada. Inténtalo más tarde.");
+                    "La cuenta está temporalmente bloqueada. " +
+                    "Inténtalo más tarde.");
+
+                return View(modelo);
             }
-            else
+
+            if (resultado.RequiresTwoFactor)
             {
                 ModelState.AddModelError(
                     string.Empty,
-                    "Correo o contraseña incorrectos.");
+                    "La cuenta requiere verificación adicional.");
+
+                return View(modelo);
             }
+
+            ModelState.AddModelError(
+                string.Empty,
+                "Correo o contraseña incorrectos.");
 
             return View(modelo);
         }
