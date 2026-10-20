@@ -82,6 +82,16 @@ namespace ProyectoAnalisisyModelado.Controllers
                     return View(modelo);
                 }
 
+                // Todo registro público conserva el rol Cliente; nunca se acepta un rol desde el formulario.
+                var resultadoRol = await _userManager.AddToRoleAsync(usuario, "Cliente");
+                if (!resultadoRol.Succeeded)
+                {
+                    foreach (var error in resultadoRol.Errors)
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    await _userManager.DeleteAsync(usuario);
+                    return View(modelo);
+                }
+
                 var cliente = new Cliente
                 {
                     IdUsuario = usuario.Id,
@@ -164,18 +174,76 @@ namespace ProyectoAnalisisyModelado.Controllers
                 return View(modelo);
             }
 
-            // Comprobar que el usuario tenga un cliente asociado y activo
-            var cliente = await _context.Clientes
-                .AsNoTracking()
-                .FirstOrDefaultAsync(c => c.IdUsuario == usuario.Id);
+            //// Comprobar que el usuario tenga un cliente asociado y activo
+            //var cliente = await _context.Clientes
+            //    .AsNoTracking()
+            //    .FirstOrDefaultAsync(c => c.IdUsuario == usuario.Id);
 
-            if (cliente == null || !cliente.CuentaActiva)
+            //if (cliente == null || !cliente.CuentaActiva)
+            //{
+            //    ModelState.AddModelError(
+            //        string.Empty,
+            //        "No se puede acceder con esta cuenta. Contacta con el administrador.");
+
+            //    return View(modelo);
+            //}
+
+            //var resultado = await _signInManager.PasswordSignInAsync(
+            //    usuario.UserName,
+            //    modelo.Password,
+            //    modelo.Recordarme,
+            //    lockoutOnFailure: true);
+
+            //if (resultado.Succeeded)
+            //{
+            //    if (!string.IsNullOrEmpty(returnUrl) &&
+            //        Url.IsLocalUrl(returnUrl))
+            //    {
+            //        return Redirect(returnUrl);
+            //    }
+
+            //    return RedirectToAction("Index", "Cliente");
+            //}
+
+            //if (resultado.IsLockedOut)
+            //{
+            //    ModelState.AddModelError(
+            //        string.Empty,
+            //        "La cuenta está temporalmente bloqueada. Inténtalo más tarde.");
+            //}
+            //else
+            //{
+            //    ModelState.AddModelError(
+            //        string.Empty,
+            //        "Correo o contraseña incorrectos.");
+            //}
+
+            //return View(modelo); 
+
+            // Los clientes deben tener su ficha activa; administrador e instructor no la necesitan.
+            var esCliente = await _userManager.IsInRoleAsync(usuario, "Cliente");
+            var esAdministrador = await _userManager.IsInRoleAsync(usuario, "Administrador");
+            var esColaborador = await _userManager.IsInRoleAsync(usuario, "Colaborador");
+
+            if (!esCliente && !esAdministrador && !esColaborador)
             {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "No se puede acceder con esta cuenta. Contacta con el administrador.");
-
+                ModelState.AddModelError(string.Empty,
+                    "Esta cuenta no tiene un rol asignado. Contacta con el administrador.");
                 return View(modelo);
+            }
+
+            if (esCliente)
+            {
+                var cliente = await _context.Clientes
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(c => c.IdUsuario == usuario.Id);
+
+                if (cliente == null || !cliente.CuentaActiva)
+                {
+                    ModelState.AddModelError(string.Empty,
+                        "No se puede acceder con esta cuenta. Contacta con el administrador.");
+                    return View(modelo);
+                }
             }
 
             var resultado = await _signInManager.PasswordSignInAsync(
@@ -192,6 +260,10 @@ namespace ProyectoAnalisisyModelado.Controllers
                     return Redirect(returnUrl);
                 }
 
+                if (esAdministrador)
+                    return RedirectToAction("Index", "Admin");
+                if (esColaborador)
+                    return RedirectToAction("Index", "Colaborador");
                 return RedirectToAction("Index", "Cliente");
             }
 

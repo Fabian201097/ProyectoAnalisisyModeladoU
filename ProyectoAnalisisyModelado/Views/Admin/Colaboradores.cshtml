@@ -1,6 +1,7 @@
-﻿@{
+﻿@model ProyectoAnalisisyModelado.ViewModels.CrearColaboradorViewModel
+@{
     ViewData["Title"] = "Colaboradores";
-} 
+}
 
 <!-- HEADER -->
 
@@ -27,6 +28,16 @@
     </a>
 
 </div>
+
+@if (TempData["MensajeColaborador"] is string mensajeColaborador)
+{
+    <div class="alert alert-success" role="alert">@mensajeColaborador</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+}
 
 <!-- RESUMEN -->
 
@@ -306,258 +317,73 @@
 
 </div>
 
-<!-- MODAL -->
-
-<div class="modal fade"
-     id="colaboradorModal"
-     tabindex="-1"
-     aria-hidden="true">
-
+<!-- MODAL: creación de cuenta de colaborador -->
+<div class="modal fade" id="colaboradorModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-
         <div class="modal-content bg-dark text-white border-warning">
-
             <div class="modal-header border-warning">
-
-                <h5 class="modal-title text-warning">
-                    Colaborador
-                </h5>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
+                <h5 class="modal-title text-warning">Crear cuenta de colaborador</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
-
-            <div class="modal-body"> 
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Nombre
-                    </label>
-
-                    <input id="nombre"
-                           type="text"
-                           class="form-control"
-                           placeholder="Nombre del colaborador">
-
+            <form asp-controller="Admin" asp-action="CrearColaborador" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <p class="text-secondary">La cuenta creada tendrá únicamente el rol Instructor.</p>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label">Nombre</label>
+                        <input asp-for="Nombre" id="nombre" class="form-control" placeholder="Nombre del colaborador" autocomplete="given-name" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Apellidos" class="form-label">Apellidos</label>
+                        <input asp-for="Apellidos" class="form-control" placeholder="Apellidos" autocomplete="family-name" />
+                        <span asp-validation-for="Apellidos" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Correo" class="form-label">Correo electrónico (usuario de inicio de sesión)</label>
+                        <input asp-for="Correo" class="form-control" placeholder="colaborador@correo.com" autocomplete="email" />
+                        <span asp-validation-for="Correo" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Telefono" class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" placeholder="8888-8888" autocomplete="tel" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Contraseña temporal</label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <small class="text-secondary">Mínimo 6 caracteres, con mayúscula, minúscula y número.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ConfirmarPassword" class="form-label">Confirmar contraseña</label>
+                        <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
+                    </div>
                 </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Apellidos
-                    </label>
-
-                    <input type="text"
-                           class="form-control"
-                           placeholder="Apellidos">
-
+                <div class="modal-footer border-warning">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-warning">Crear colaborador</button>
                 </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Cargo
-                    </label>
-
-                    <select class="form-select">
-
-                        <option>Entrenador Personal</option>
-
-                        <option>Instructor</option>
-
-                        <option>Nutricionista</option>
-
-                        <option>Recepcionista</option>
-
-                        <option>Administrador</option>
-
-                    </select>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Correo Electrónico
-                    </label>
-
-                    <input type="email"
-                           class="form-control"
-                           placeholder="correo@correo.com">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Teléfono
-                    </label>
-
-                    <input type="text"
-                           class="form-control"
-                           placeholder="8888-8888">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Estado
-                    </label>
-
-                    <select class="form-select">
-
-                        <option>Activo</option>
-
-                        <option>Inactivo</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-            <div class="modal-footer border-warning">
-
-                <button class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                    Cancelar
-
-                </button>
-
-                <button class="btn btn-warning"
-                        onclick="guardarColaborador()">
-
-                    Guardar
-
-                </button>
-
-            </div>
-
+            </form>
         </div>
-
     </div>
-
 </div>
 
 @section Scripts {
-
+    <partial name="_ValidationScriptsPartial" />
     <script>
-
         function abrirModal() {
-
-            document.getElementById("nombre").value = "";
-
-            new bootstrap.Modal(
-                document.getElementById("colaboradorModal")
-            ).show();
-
+            const modal = new bootstrap.Modal(document.getElementById("colaboradorModal"));
+            modal.show();
         }
 
-        function editarColaborador() {
-
-            document.getElementById("nombre").value = "Juan Pérez";
-
-            new bootstrap.Modal(
-                document.getElementById("colaboradorModal")
-            ).show();
-
-        }
-
-        function guardarColaborador() {
-
-            Swal.fire({
-
-                icon: "success",
-
-                title: "¡Colaborador guardado!",
-
-                text: "La información del colaborador fue registrada correctamente.",
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-        function verColaborador() {
-
-            Swal.fire({
-
-                icon: "info",
-
-                title: "Información del colaborador",
-
-                html: `
-
-                <div class="text-start">
-
-                    <p><strong>Nombre:</strong> Juan Pérez</p>
-
-                    <p><strong>Cargo:</strong> Entrenador Personal</p>
-
-                    <p><strong>Correo:</strong> juan@gym.com</p>
-
-                    <p><strong>Teléfono:</strong> 8888-1111</p>
-
-                    <p><strong>Estado:</strong> Activo</p>
-
-                </div>
-
-                `,
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-        function eliminarColaborador() {
-
-            Swal.fire({
-
-                title: "¿Eliminar colaborador?",
-
-                text: "Esta acción es únicamente demostrativa.",
-
-                icon: "warning",
-
-                showCancelButton: true,
-
-                confirmButtonText: "Sí",
-
-                cancelButtonText: "Cancelar",
-
-                confirmButtonColor: "#dc3545",
-
-                cancelButtonColor: "#6c757d"
-
-            }).then((result) => {
-
-                if (result.isConfirmed) {
-
-                    Swal.fire({
-
-                        icon: "success",
-
-                        title: "¡Colaborador eliminado!",
-
-                        text: "El colaborador fue eliminado correctamente.",
-
-                        confirmButtonColor: "#f59e0b"
-
-                    });
-
-                }
-
-            });
-
-        }
-
+        // Si el servidor devuelve errores de validación, vuelve a abrir el formulario.
+        document.addEventListener("DOMContentLoaded", function () {
+            const tieneErrores = document.querySelectorAll(".field-validation-error").length > 0 ||
+                document.querySelectorAll("[data-valmsg-summary=true] li").length > 0;
+            if (tieneErrores) abrirModal();
+        });
     </script>
-
 }
