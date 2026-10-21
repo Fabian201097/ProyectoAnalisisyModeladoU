@@ -1,0 +1,28 @@
+@model ProyectoAnalisisyModelado.ViewModels.InstructorDetalleViewModel
+@{
+    ViewData["Title"] = "Perfil del instructor";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container py-5" style="max-width:850px">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="row g-4 align-items-start">
+                @if (Model.TieneFoto)
+                {
+                    <div class="col-md-4">
+                        <img src="@Url.Action("Foto", "PerfilInstructor", new { id = Model.UsuarioId })"
+                             alt="Foto de @Model.Nombre" class="img-fluid rounded" />
+                    </div>
+                }
+                <div class="@(Model.TieneFoto ? "col-md-8" : "col-12")">
+                    <h1 class="h3">@Model.Nombre</h1>
+                    <h2 class="h5 mt-3">Especialidad</h2>
+                    <p>@Model.Especialidad</p>
+                    <h2 class="h5 mt-3">Certificaciones y formación</h2>
+                    <p style="white-space:pre-line">@(Model.Certificaciones ?? "No se han registrado certificaciones.")</p>
+                    <a asp-controller="PerfilInstructor" asp-action="Lista" class="btn btn-outline-secondary">Ver instructores</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

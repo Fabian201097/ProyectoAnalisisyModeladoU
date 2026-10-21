@@ -1,0 +1,40 @@
+@model List<ProyectoAnalisisyModelado.ViewModels.InstructorListadoViewModel>
+@{
+    ViewData["Title"] = "Instructores";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container py-5">
+    <h1 class="h3 mb-3">Instructores de WellnessHub</h1>
+    <p class="text-muted">Consultá su especialidad y formación profesional.</p>
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">Aún no hay colaboradores registrados.</div>
+    }
+    <div class="row g-3">
+        @foreach (var instructor in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+                    @if (instructor.TieneFoto)
+                    {
+                        <img src="@Url.Action("Foto", "PerfilInstructor", new { id = instructor.UsuarioId })"
+                             alt="Foto de @instructor.Nombre" class="card-img-top" style="height:200px;object-fit:cover" />
+                    }
+                    <div class="card-body">
+                        <h2 class="h5">@instructor.Nombre</h2>
+                        <p>@(instructor.Especialidad ?? "Perfil profesional pendiente")</p>
+                        @if (!string.IsNullOrWhiteSpace(instructor.Especialidad))
+                        {
+                            <a class="btn btn-outline-primary" asp-controller="PerfilInstructor" asp-action="Detalle"
+                               asp-route-id="@instructor.UsuarioId">Ver perfil</a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Pendiente de completar</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

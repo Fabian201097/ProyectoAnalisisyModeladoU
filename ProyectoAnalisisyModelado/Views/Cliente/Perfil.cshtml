@@ -1,343 +1,112 @@
-﻿@model ProyectoAnalisisyModelado.ViewModel.PerfilViewModel
-
+@model ProyectoAnalisisyModelado.ViewModel.PerfilViewModel
 @{
     ViewData["Title"] = "Mi Perfil";
 }
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <div class="container-fluid py-4 bg-dark text-light min-vh-100">
-
-    <!-- HEADER -->
     <div class="d-flex justify-content-between align-items-center mb-4">
-
         <div>
-            <h2 class="fw-bold mb-1">
-                Mi Perfil
-            </h2>
-
-            <p class="text-secondary mb-0">
-                Administra y actualiza tu información personal.
-            </p>
+            <h2 class="fw-bold mb-1">Mi Perfil</h2>
+            <p class="text-secondary mb-0">Consultá y actualizá tu información personal.</p>
         </div>
-
-        <a asp-controller="Cliente"
-           asp-action="Index"
-           class="btn btn-outline-warning">
-
-            ← Volver al Panel
-
-        </a>
-
+        <a asp-controller="Cliente" asp-action="Index" class="btn btn-outline-warning">← Volver al Panel</a>
     </div>
 
+    @if (TempData["PerfilActualizado"] is string mensaje)
+    {
+        <div class="alert alert-success" role="status">@mensaje</div>
+    }
 
     <div class="row">
-
-        <!-- INFORMACION PERSONAL -->
         <div class="col-lg-8 mb-4">
-
             <div class="card bg-black border-warning shadow">
-
                 <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">
-                        Información Personal
-                    </h4>
+                    <h4 class="mb-0">Información Personal</h4>
                 </div>
-
-                <div class="card-body">
-
-                    <form>
-
+                <div class="card-body text-light">
+                    <form asp-controller="Cliente" asp-action="Perfil" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
                         <div class="row">
-
-                            <!-- NOMBRE -->
                             <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Nombre
-                                </label>
-
-                                <input type="text"
-                                       class="form-control bg-black text-light"
-                                       value="@Model.NombreCliente"
-                                       readonly>
-
+                                <label asp-for="NombreCliente" class="form-label"></label>
+                                <input asp-for="NombreCliente" class="form-control" maxlength="80" autocomplete="given-name" />
+                                <span asp-validation-for="NombreCliente" class="text-danger"></span>
                             </div>
-
-
-                            <!-- APELLIDOS -->
                             <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Apellidos
-                                </label>
-
-                                <input type="text"
-                                       class="form-control bg-black text-light"
-                                       value="@Model.ApellidosCliente"
-                                       readonly>
-
+                                <label asp-for="PrimerApellido" class="form-label"></label>
+                                <input asp-for="PrimerApellido" class="form-control" maxlength="80" />
+                                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
                             </div>
-
-
-                            <!-- CORREO -->
                             <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Correo Electrónico
-                                </label>
-
-                                <input type="email"
-                                       class="form-control bg-black text-light"
-                                       value="@Model.CorreoCliente"
-                                       readonly>
-
+                                <label asp-for="SegundoApellido" class="form-label"></label>
+                                <input asp-for="SegundoApellido" class="form-control" maxlength="80" />
+                                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
                             </div>
-
-
-                            <!-- TELEFONO -->
                             <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Teléfono
-                                </label>
-
-                                <input type="text"
-                                       class="form-control"
-                                       value="@Model.TelefonoCliente">
-
+                                <label for="CorreoLectura" class="form-label">Correo electrónico</label>
+                                <input id="CorreoLectura" type="email" class="form-control" value="@Model.CorreoCliente" readonly />
+                                <div class="form-text text-secondary">El correo de acceso no se cambia desde este formulario.</div>
                             </div>
-
-
-                            <!-- FECHA NACIMIENTO -->
                             <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Fecha de Nacimiento
-                                </label>
-
-                                <input type="date"
-                                       class="form-control"
-                                       value="@(Model.FechaNacimientoCliente?.ToString("yyyy-MM-dd"))">
-
+                                <label asp-for="TelefonoCliente" class="form-label"></label>
+                                <input asp-for="TelefonoCliente" class="form-control" maxlength="25" autocomplete="tel" />
+                                <span asp-validation-for="TelefonoCliente" class="text-danger"></span>
                             </div>
-
-
-                            <!-- GENERO -->
                             <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Género
-                                </label>
-
-                                <input type="text"
-                                       class="form-control bg-black text-light"
-                                       value="@Model.GeneroCliente"
-                                       readonly>
-
+                                <label asp-for="FechaNacimientoCliente" class="form-label"></label>
+                                <input asp-for="FechaNacimientoCliente" type="date" class="form-control" />
+                                <span asp-validation-for="FechaNacimientoCliente" class="text-danger"></span>
                             </div>
-
-
-                            <!-- DIRECCION -->
-                            <div class="col-12 mb-3">
-
-                                <label class="form-label">
-                                    Dirección
-                                </label>
-
-                                <textarea class="form-control"
-                                          rows="3">@Model.DireccionCliente</textarea>
-
-                            </div>
-
                         </div>
-
-
                         <div class="text-end">
-
-                            <button type="button"
-                                    class="btn btn-warning px-4"
-                                    onclick="guardarCambios()">
-
-                                Guardar Cambios
-
-                            </button>
-
+                            <button type="submit" class="btn btn-warning px-4">Guardar cambios</button>
                         </div>
-
                     </form>
-
                 </div>
-
             </div>
-
         </div>
-
-
-        <!-- RESUMEN DEL CLIENTE -->
         <div class="col-lg-4">
-
             <div class="card bg-black border-warning shadow mb-4">
-
-                <div class="card-header bg-warning text-dark">
-
-                    <h5 class="mb-0">
-                        Resumen
-                    </h5>
-
-                </div>
-
-
+                <div class="card-header bg-warning text-dark"><h5 class="mb-0">Resumen</h5></div>
                 <div class="card-body">
-
-                    <!-- USUARIO -->
-                    <p>
-
-                        <strong>
-                            Usuario:
-                        </strong>
-
-                        <br />
-
-                        @Model.NombreCliente @Model.ApellidosCliente
-
-                    </p>
-
-
-                    <hr class="border-secondary">
-
-
-                    <!-- MEMBRESIA -->
-                    <p>
-
-                        <strong>
-                            Membresía:
-                        </strong>
-
-                        <br />
-
+                    <p><strong>Usuario:</strong><br />@Model.NombreCliente @Model.ApellidosCliente</p>
+                    <hr class="border-secondary" />
+                    <p><strong>Membresía:</strong><br />
                         @if (!string.IsNullOrEmpty(Model.NombreMembresia))
                         {
                             @Model.NombreMembresia
                         }
                         else
                         {
-                            <span class="text-secondary">
-                                Sin membresía
-                            </span>
+                            <span class="text-secondary">Sin membresía</span>
                         }
-
                     </p>
-
-
-                    <hr class="border-secondary">
-
-
-                    <!-- ESTADO -->
-                    <p>
-
-                        <strong>
-                            Estado:
-                        </strong>
-
-                        <br />
-
+                    <hr class="border-secondary" />
+                    <p><strong>Estado:</strong><br />
                         @if (Model.EstadoMembresia == "Activa")
                         {
-                            <span class="badge bg-success">
-                                Activa
-                            </span>
+                            <span class="badge bg-success">Activa</span>
                         }
                         else if (!string.IsNullOrEmpty(Model.EstadoMembresia))
                         {
-                            <span class="badge bg-danger">
-                                @Model.EstadoMembresia
-                            </span>
+                            <span class="badge bg-danger">@Model.EstadoMembresia</span>
                         }
                         else
                         {
-                            <span class="badge bg-secondary">
-                                Sin membresía
-                            </span>
+                            <span class="badge bg-secondary">Sin membresía</span>
                         }
-
                     </p>
-
-
-                    <hr class="border-secondary">
-
-
-                    <!-- FECHA VENCIMIENTO -->
-                    <p>
-
-                        <strong>
-                            Vencimiento:
-                        </strong>
-
-                        <br />
-
-                        @if (Model.FechaVencimientoMembresia.HasValue)
-                        {
-                            @Model.FechaVencimientoMembresia.Value.ToString("dd/MM/yyyy")
-                        }
-                        else
-                        {
-                            <span class="text-secondary">
-                                No disponible
-                            </span>
-                        }
-
+                    <hr class="border-secondary" />
+                    <p><strong>Vencimiento:</strong><br />
+                        @(Model.FechaVencimientoMembresia?.ToString("dd/MM/yyyy") ?? "No disponible")
                     </p>
-
                 </div>
-
             </div>
-
-
-            <!-- SEGURIDAD -->
-            <div class="card bg-black border-warning shadow">
-
-                <div class="card-header bg-warning text-dark">
-
-                    <h5 class="mb-0">
-                        Seguridad
-                    </h5>
-
-                </div>
-
-                <div class="card-body">
-
-                    <button class="btn btn-outline-light w-100">
-                        Actualizar Fotografía
-                    </button>
-
-                </div>
-
-            </div>
-
         </div>
-
     </div>
-
 </div>
 
-
 @section Scripts {
-
-    <script>
-
-        function guardarCambios() {
-
-        Swal.fire({
-        icon: 'success',
-        title: '¡Cambios guardados!',
-        text: 'La información se actualizó correctamente.',
-        confirmButtonColor: '#f59e0b'
-        });
-
-        }
-
-    </script>
-
+    <partial name="_ValidationScriptsPartial" />
 }

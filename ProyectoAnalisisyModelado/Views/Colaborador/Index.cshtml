@@ -1,13 +1,86 @@
-﻿@{
+@{
     ViewData["Title"] = "Panel del colaborador";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_ColaboradorLayout.cshtml";
 }
 
-<div class="container py-5">
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <h1 class="h3">Panel del colaborador</h1>
-            <p class="mb-0">Has iniciado sesión con el rol Colaborador. Desde aquí se podrán incorporar las funciones específicas del instructor sin modificar las pantallas existentes.</p>
-        </div>
+<style>
+    .colaborador-home {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 54px 16px 76px;
+        color: #f8f8f8;
+    }
+
+    .colaborador-home .welcome-card {
+        background: #181a20;
+        border: 1px solid #343741;
+        border-radius: 16px;
+        padding: clamp(24px, 4vw, 42px);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, .3);
+    }
+
+    .colaborador-home h1 {
+        color: #fff;
+        font-weight: 750;
+        font-size: clamp(1.65rem, 3vw, 2.2rem);
+        margin-bottom: 12px;
+    }
+
+    .colaborador-home .intro-text {
+        color: #bdc5d0;
+        margin-bottom: 28px;
+    }
+
+    .colaborador-home .section-label {
+        color: #ffae38;
+        letter-spacing: .05em;
+        font-size: .85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .colaborador-home .profile-action {
+        display: block;
+        border-radius: 12px;
+        padding: 22px;
+        max-width: 520px;
+        color: #fff;
+        background: #242730;
+        border: 1px solid #454b55;
+        text-decoration: none;
+        transition: border-color .15s, background .15s;
+    }
+
+    .colaborador-home .profile-action:hover,
+    .colaborador-home .profile-action:focus {
+        background: #2c303b;
+        border-color: #ff9500;
+        color: #fff;
+    }
+
+    .colaborador-home .profile-action-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #ffaf3b;
+        margin-bottom: 6px;
+    }
+
+    .colaborador-home .profile-action p {
+        color: #c6cbd5;
+        margin: 0;
+    }
+</style>
+
+<div class="colaborador-home">
+    <div class="welcome-card">
+        <p class="section-label">Wellness Hub · Colaboradores</p>
+        <h1>Panel del colaborador</h1>
+        <p class="intro-text">Bienvenido a tu espacio de trabajo. Administrá tu información profesional desde aquí.</p>
+
+        <a asp-controller="PerfilInstructor" asp-action="Editar" class="profile-action">
+            <div class="profile-action-title">👤 Mi perfil profesional →</div>
+            <p>Actualizá tu especialidad, certificaciones y fotografía para que puedan conocerte mejor.</p>
+        </a>
     </div>
 </div>

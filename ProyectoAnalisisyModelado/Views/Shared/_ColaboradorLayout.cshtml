@@ -1,0 +1,91 @@
+@{
+    var titulo = ViewData["Title"]?.ToString() ?? "Colaborador";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@titulo - Wellness Hub</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body.wh-colaborador {
+            min-height: 100vh;
+            background: #080808;
+            color: #f8f8f8;
+        }
+        .wh-colaborador .wh-nav {
+            background: #000;
+            border-bottom: 1px solid #dba600;
+        }
+        .wh-colaborador .wh-brand {
+            color: #eac117;
+            font-size: 1.35rem;
+            font-weight: 750;
+            text-decoration: none;
+        }
+        .wh-colaborador .wh-brand:hover { color: #ffe071; }
+        .wh-colaborador .wh-nav-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 8px 15px;
+            color: #f0c52b;
+            background: transparent;
+            border: 1px solid #c79a00;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: .94rem;
+        }
+        .wh-colaborador .wh-nav-link:hover,
+        .wh-colaborador .wh-nav-link:focus {
+            color: #000;
+            background: #e9ba16;
+        }
+        .wh-colaborador .wh-logout {
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 8px 15px;
+            color: #ff5b67;
+            background: transparent;
+            border: 1px solid #dc3545;
+            border-radius: 5px;
+            font-size: .94rem;
+        }
+        .wh-colaborador .wh-logout:hover,
+        .wh-colaborador .wh-logout:focus {
+            color: white;
+            background: #bd2635;
+        }
+        .wh-colaborador .wh-content {
+            width: 100%;
+            min-height: calc(100vh - 72px);
+        }
+    </style>
+</head>
+<body class="wh-colaborador">
+    <header>
+        <nav class="navbar wh-nav py-3" aria-label="Navegación del colaborador">
+            <div class="container-fluid px-3 px-md-4 d-flex align-items-center gap-3 flex-wrap">
+                <a class="wh-brand" asp-controller="Colaborador" asp-action="Index">Wellness Hub</a>
+                <div class="ms-auto d-flex flex-wrap gap-2 align-items-center">
+                    <a class="wh-nav-link" asp-controller="Colaborador" asp-action="Index">Inicio</a>
+                    <a class="wh-nav-link" asp-controller="PerfilInstructor" asp-action="Editar">Mi perfil profesional</a>
+                    <form asp-controller="Colaborador" asp-action="CerrarSesion" method="post" asp-antiforgery="true" class="m-0">
+                        <button class="wh-logout" type="submit">Cerrar sesión</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="wh-content" role="main">
+        @RenderBody()
+    </main>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
