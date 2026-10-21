@@ -152,6 +152,17 @@ namespace ProyectoAnalisisyModelado.Controllers
 
                 usuarioCreado = true;
 
+                // Todo registro público recibe únicamente el rol Cliente.
+                // No aceptar roles provenientes del formulario.
+                var resultadoRol = await _userManager.AddToRoleAsync(usuario, "Cliente");
+                if (!resultadoRol.Succeeded)
+                {
+                    var erroresRol = string.Join("; ",
+                        resultadoRol.Errors.Select(e => e.Description));
+                    throw new InvalidOperationException(
+                        $"No se pudo asignar el rol Cliente: {erroresRol}");
+                }
+
                 // Transacción para Persona y Cliente
                 await using (var transaccion =
                     await _context.Database.BeginTransactionAsync())
@@ -293,31 +304,34 @@ namespace ProyectoAnalisisyModelado.Controllers
                 return View(modelo);
             }
 
-            // Verificar que exista Persona
-            var persona = await _context.Personas
-                .AsNoTracking()
-                .FirstOrDefaultAsync(
-                    p => p.UsuarioId == usuario.Id);
+            // Personal administrativo: su autorización depende del rol de Identity.
+            // Los clientes siguen necesitando Persona y Cliente activos.
+            var esAdministrador = await _userManager.IsInRoleAsync(usuario, "Administrador");
+            var esColaborador = await _userManager.IsInRoleAsync(usuario, "Colaborador");
 
-            // Verificar que exista Cliente
-            var cliente = persona == null
-                ? null
-                : await _context.Clientes
-                    .AsNoTracking()
-                    .FirstOrDefaultAsync(
-                        c => c.IdCliente == persona.PersonaId);
-
-            if (persona == null ||
-                !persona.Activo ||
-                cliente == null ||
-                !cliente.CuentaActiva)
+            if (!esAdministrador && !esColaborador)
             {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "No se puede acceder con esta cuenta. " +
-                    "Contacta con el administrador.");
+                // Compatibilidad con clientes existentes en Azure SQL.
+                var persona = await _context.Personas
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.UsuarioId == usuario.Id);
 
-                return View(modelo);
+                var cliente = persona == null
+                    ? null
+                    : await _context.Clientes
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(c => c.IdCliente == persona.PersonaId);
+
+                if (persona == null || !persona.Activo ||
+                    cliente == null || !cliente.CuentaActiva)
+                {
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "No se puede acceder con esta cuenta. " +
+                        "Contacta con el administrador.");
+
+                    return View(modelo);
+                }
             }
 
             // Validar las credenciales con ASP.NET Identity
@@ -329,15 +343,40 @@ namespace ProyectoAnalisisyModelado.Controllers
 
             if (resultado.Succeeded)
             {
+                // Los clientes antiguos no tenían rol; asignarlo únicamente
+                // después de validar contraseña y su ficha activa en la BD.
+                if (!esAdministrador && !esColaborador &&
+                    !await _userManager.IsInRoleAsync(usuario, "Cliente"))
+                {
+                    var asignacion = await _userManager.AddToRoleAsync(usuario, "Cliente");
+                    if (!asignacion.Succeeded)
+                    {
+                        await _signInManager.SignOutAsync();
+                        _logger.LogWarning(
+                            "No se pudo asignar el rol Cliente a {UserId}", usuario.Id);
+                        ModelState.AddModelError(
+                            string.Empty,
+                            "No se pudo completar el acceso. Inténtalo nuevamente.");
+                        return View(modelo);
+                    }
+
+                    // Renovar la sesión para incluir el rol recién asignado.
+                    await _signInManager.RefreshSignInAsync(usuario);
+                }
+
                 if (!string.IsNullOrEmpty(returnUrl) &&
                     Url.IsLocalUrl(returnUrl))
                 {
                     return Redirect(returnUrl);
                 }
 
-                return RedirectToAction(
-                    "Index",
-                    "Cliente");
+                if (esAdministrador)
+                    return RedirectToAction("Index", "Admin");
+
+                if (esColaborador)
+                    return RedirectToAction("Index", "Colaborador");
+
+                return RedirectToAction("Index", "Cliente");
             }
 
             if (resultado.IsNotAllowed)

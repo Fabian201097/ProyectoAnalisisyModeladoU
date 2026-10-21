@@ -1,6 +1,10 @@
-﻿@{
+﻿@model ProyectoAnalisisyModelado.ViewModels.CrearColaboradorViewModel
+@using Microsoft.AspNetCore.Identity
+@{
     ViewData["Title"] = "Colaboradores";
-} 
+    var colaboradores = ViewBag.Colaboradores as IList<IdentityUser> ?? new List<IdentityUser>();
+    var nombres = ViewBag.NombresColaboradores as IDictionary<string, string> ?? new Dictionary<string, string>();
+}
 
 <!-- HEADER -->
 
@@ -28,536 +32,127 @@
 
 </div>
 
-<!-- RESUMEN -->
+@if (TempData["MensajeColaborador"] is string mensajeColaborador)
+{
+    <div class="alert alert-success" role="alert">@mensajeColaborador</div>
+}
 
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+}
+
+<!-- RESUMEN REAL -->
 <div class="alert alert-warning text-dark shadow mb-5">
-
-    <h4 class="fw-bold">
-        Estado de los colaboradores
-    </h4>
-
-    <p class="mb-1">
-        Colaboradores registrados:
-        <strong>12</strong>
-    </p>
-
-    <p class="mb-0">
-        Colaboradores activos:
-        <strong>10</strong>
-    </p>
-
+    <h4 class="fw-bold">Estado de los colaboradores</h4>
+    <p class="mb-0">Colaboradores registrados: <strong>@colaboradores.Count</strong></p>
 </div>
-
-<!-- COLABORADORES -->
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-
     <div>
-
-        <h3 class="mb-1">
-            Personal del gimnasio
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Consulta y administra la información del personal.
-        </p>
-
+        <h3 class="mb-1">Personal del gimnasio</h3>
+        <p class="text-secondary mb-0">Cuentas con el rol Colaborador guardadas en la base de datos.</p>
     </div>
-
-    <button class="btn btn-warning"
-            onclick="abrirModal()">
-
-        + Agregar Colaborador
-
-    </button>
-
+    <button type="button" class="btn btn-warning" onclick="abrirModal()">+ Agregar Colaborador</button>
 </div>
-
-<!-- TABLA -->
 
 <div class="card bg-black border-warning shadow">
-
     <div class="card-body">
-
         <div class="table-responsive">
-
             <table class="table table-dark table-hover align-middle">
-
-                <thead>
-
-                    <tr class="text-warning">
-
-                        <th>ID</th>
-
-                        <th>Nombre</th>
-
-                        <th>Cargo</th>
-
-                        <th>Correo</th>
-
-                        <th>Teléfono</th>
-
-                        <th>Estado</th>
-
-                        <th class="text-center">
-                            Acciones
-                        </th>
-
-                    </tr>
-
-                </thead>
-
+                <thead><tr class="text-warning">
+                    <th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th>
+                </tr></thead>
                 <tbody>
-
-                    <!-- COLABORADOR 1 -->
-
-                    <tr>
-
-                        <td>1</td>
-
-                        <td>
-                            <strong>Juan Pérez</strong>
-                        </td>
-
-                        <td>
-                            Entrenador Personal
-                        </td>
-
-                        <td>
-                            juan@gym.com
-                        </td>
-
-                        <td>
-                            8888-1111
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Activo
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1"
-                                    onclick="verColaborador()">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1"
-                                    onclick="editarColaborador()">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger"
-                                    onclick="eliminarColaborador()">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- COLABORADOR 2 -->
-
-                    <tr>
-
-                        <td>2</td>
-
-                        <td>
-                            <strong>Ana López</strong>
-                        </td>
-
-                        <td>
-                            Recepcionista
-                        </td>
-
-                        <td>
-                            ana@gym.com
-                        </td>
-
-                        <td>
-                            8888-2222
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Activo
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- COLABORADOR 3 -->
-
-                    <tr>
-
-                        <td>3</td>
-
-                        <td>
-                            <strong>María Rodríguez</strong>
-                        </td>
-
-                        <td>
-                            Nutricionista
-                        </td>
-
-                        <td>
-                            maria@gym.com
-                        </td>
-
-                        <td>
-                            8888-3333
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Activo
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- COLABORADOR 4 -->
-
-                    <tr>
-
-                        <td>4</td>
-
-                        <td>
-                            <strong>Carlos Solís</strong>
-                        </td>
-
-                        <td>
-                            Instructor
-                        </td>
-
-                        <td>
-                            carlos@gym.com
-                        </td>
-
-                        <td>
-                            8888-4444
-                        </td>
-
-                        <td>
-                            <span class="badge bg-secondary">
-                                Inactivo
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
+                    @if (colaboradores.Count == 0)
+                    {
+                        <tr><td colspan="4" class="text-center text-secondary">Todavía no hay colaboradores registrados.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var colaborador in colaboradores)
+                        {
+                            <tr>
+                                <td>@(nombres.TryGetValue(colaborador.Id, out var nombre) ? nombre : "Sin nombre registrado")</td>
+                                <td>@colaborador.Email</td>
+                                <td>@(colaborador.PhoneNumber ?? "—")</td>
+                                <td>Colaborador</td>
+                            </tr>
+                        }
+                    }
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
-
 </div>
 
-<!-- MODAL -->
-
-<div class="modal fade"
-     id="colaboradorModal"
-     tabindex="-1"
-     aria-hidden="true">
-
+<!-- MODAL: creación de cuenta de colaborador -->
+<div class="modal fade" id="colaboradorModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-
         <div class="modal-content bg-dark text-white border-warning">
-
             <div class="modal-header border-warning">
-
-                <h5 class="modal-title text-warning">
-                    Colaborador
-                </h5>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
+                <h5 class="modal-title text-warning">Crear cuenta de colaborador</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
-
-            <div class="modal-body"> 
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Nombre
-                    </label>
-
-                    <input id="nombre"
-                           type="text"
-                           class="form-control"
-                           placeholder="Nombre del colaborador">
-
+            <form asp-controller="Admin" asp-action="CrearColaborador" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <p class="text-secondary">La cuenta creada tendrá únicamente el rol Colaborador.</p>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label">Nombre</label>
+                        <input asp-for="Nombre" id="nombre" class="form-control" placeholder="Nombre del colaborador" autocomplete="given-name" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Apellidos" class="form-label">Apellidos</label>
+                        <input asp-for="Apellidos" class="form-control" placeholder="Apellidos" autocomplete="family-name" />
+                        <span asp-validation-for="Apellidos" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Correo" class="form-label">Correo electrónico (usuario de inicio de sesión)</label>
+                        <input asp-for="Correo" class="form-control" placeholder="colaborador@correo.com" autocomplete="email" />
+                        <span asp-validation-for="Correo" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Telefono" class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" placeholder="8888-8888" autocomplete="tel" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Contraseña temporal</label>
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                        <small class="text-secondary">Mínimo 6 caracteres, con mayúscula, minúscula y número.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ConfirmarPassword" class="form-label">Confirmar contraseña</label>
+                        <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmarPassword" class="text-danger"></span>
+                    </div>
                 </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Apellidos
-                    </label>
-
-                    <input type="text"
-                           class="form-control"
-                           placeholder="Apellidos">
-
+                <div class="modal-footer border-warning">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-warning">Crear colaborador</button>
                 </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Cargo
-                    </label>
-
-                    <select class="form-select">
-
-                        <option>Entrenador Personal</option>
-
-                        <option>Instructor</option>
-
-                        <option>Nutricionista</option>
-
-                        <option>Recepcionista</option>
-
-                        <option>Administrador</option>
-
-                    </select>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Correo Electrónico
-                    </label>
-
-                    <input type="email"
-                           class="form-control"
-                           placeholder="correo@correo.com">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Teléfono
-                    </label>
-
-                    <input type="text"
-                           class="form-control"
-                           placeholder="8888-8888">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Estado
-                    </label>
-
-                    <select class="form-select">
-
-                        <option>Activo</option>
-
-                        <option>Inactivo</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-            <div class="modal-footer border-warning">
-
-                <button class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                    Cancelar
-
-                </button>
-
-                <button class="btn btn-warning"
-                        onclick="guardarColaborador()">
-
-                    Guardar
-
-                </button>
-
-            </div>
-
+            </form>
         </div>
-
     </div>
-
 </div>
 
 @section Scripts {
-
+    <partial name="_ValidationScriptsPartial" />
     <script>
-
         function abrirModal() {
-
-            document.getElementById("nombre").value = "";
-
-            new bootstrap.Modal(
-                document.getElementById("colaboradorModal")
-            ).show();
-
+            const modal = new bootstrap.Modal(document.getElementById("colaboradorModal"));
+            modal.show();
         }
 
-        function editarColaborador() {
-
-            document.getElementById("nombre").value = "Juan Pérez";
-
-            new bootstrap.Modal(
-                document.getElementById("colaboradorModal")
-            ).show();
-
-        }
-
-        function guardarColaborador() {
-
-            Swal.fire({
-
-                icon: "success",
-
-                title: "¡Colaborador guardado!",
-
-                text: "La información del colaborador fue registrada correctamente.",
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-        function verColaborador() {
-
-            Swal.fire({
-
-                icon: "info",
-
-                title: "Información del colaborador",
-
-                html: `
-
-                <div class="text-start">
-
-                    <p><strong>Nombre:</strong> Juan Pérez</p>
-
-                    <p><strong>Cargo:</strong> Entrenador Personal</p>
-
-                    <p><strong>Correo:</strong> juan@gym.com</p>
-
-                    <p><strong>Teléfono:</strong> 8888-1111</p>
-
-                    <p><strong>Estado:</strong> Activo</p>
-
-                </div>
-
-                `,
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-        function eliminarColaborador() {
-
-            Swal.fire({
-
-                title: "¿Eliminar colaborador?",
-
-                text: "Esta acción es únicamente demostrativa.",
-
-                icon: "warning",
-
-                showCancelButton: true,
-
-                confirmButtonText: "Sí",
-
-                cancelButtonText: "Cancelar",
-
-                confirmButtonColor: "#dc3545",
-
-                cancelButtonColor: "#6c757d"
-
-            }).then((result) => {
-
-                if (result.isConfirmed) {
-
-                    Swal.fire({
-
-                        icon: "success",
-
-                        title: "¡Colaborador eliminado!",
-
-                        text: "El colaborador fue eliminado correctamente.",
-
-                        confirmButtonColor: "#f59e0b"
-
-                    });
-
-                }
-
-            });
-
-        }
-
+        // Si el servidor devuelve errores de validación, vuelve a abrir el formulario.
+        document.addEventListener("DOMContentLoaded", function () {
+            const tieneErrores = document.querySelectorAll(".field-validation-error").length > 0 ||
+                document.querySelectorAll("[data-valmsg-summary=true] li").length > 0;
+            if (tieneErrores) abrirModal();
+        });
     </script>
-
 }
