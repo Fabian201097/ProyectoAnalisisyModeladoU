@@ -1,10 +1,10 @@
-﻿@model ProyectoAnalisisyModelado.ViewModels.CitaDetalleAdminViewModel
+@model ProyectoAnalisisyModelado.ViewModels.CitaDetalleAdminViewModel
 @{
     ViewData["Title"] = "Detalle de cita";
     var puedeReasignar = !Model.EsEstadoFinal && Model.Inicio > DateTime.Now;
 }
 
-<div class="container py-4" style="max-width: 900px">
+<div class="container py-4 escath-view" style="max-width: 900px">
 
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <h2 class="fw-bold mb-0">Cita #@Model.CitaId</h2>

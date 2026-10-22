@@ -3,10 +3,12 @@
     ViewData["Title"] = "Mi Perfil";
 }
 
-<div class="container-fluid py-4 bg-dark text-light min-vh-100">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="esc-profile-page escath-view">
+    <div class="esc-profile-wrap">
+    <div class="esc-profile-hero d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="fw-bold mb-1">Mi Perfil</h2>
+            <span class="esc-profile-kicker">TU ESPACIO PERSONAL</span>
+            <h2 class="fw-bold mb-1">Mi <span>Perfil</span></h2>
             <p class="text-secondary mb-0">Consultá y actualizá tu información personal.</p>
         </div>
         <a asp-controller="Cliente" asp-action="Index" class="btn btn-outline-warning">← Volver al Panel</a>
@@ -17,11 +19,11 @@
         <div class="alert alert-success" role="status">@mensaje</div>
     }
 
-    <div class="row">
+    <div class="row esc-profile-content">
         <div class="col-lg-8 mb-4">
-            <div class="card bg-black border-warning shadow">
+            <div class="card bg-black border-warning shadow esc-profile-card">
                 <div class="card-header bg-warning text-dark">
-                    <h4 class="mb-0">Información Personal</h4>
+                    <h4 class="mb-0">◉ &nbsp; Información Personal</h4>
                 </div>
                 <div class="card-body text-light">
                     <form asp-controller="Cliente" asp-action="Perfil" method="post">
@@ -67,8 +69,8 @@
             </div>
         </div>
         <div class="col-lg-4">
-            <div class="card bg-black border-warning shadow mb-4">
-                <div class="card-header bg-warning text-dark"><h5 class="mb-0">Resumen</h5></div>
+            <div class="card bg-black border-warning shadow mb-4 esc-profile-card esc-profile-summary">
+                <div class="card-header bg-warning text-dark"><h5 class="mb-0">▤ &nbsp; Resumen</h5></div>
                 <div class="card-body">
                     <p><strong>Usuario:</strong><br />@Model.NombreCliente @Model.ApellidosCliente</p>
                     <hr class="border-secondary" />
@@ -104,6 +106,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="esc-profile-footer">TU BIENESTAR, <strong>SIEMPRE CONTIGO.</strong><span>ENTRENAMIENTO &nbsp; • &nbsp; SALUD &nbsp; • &nbsp; COMUNIDAD &nbsp; • &nbsp; RESULTADOS</span></div>
     </div>
 </div>
 

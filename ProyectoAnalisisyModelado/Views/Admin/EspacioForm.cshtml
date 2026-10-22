@@ -1,10 +1,10 @@
-﻿@model ProyectoAnalisisyModelado.ViewModels.EspacioFormViewModel
+@model ProyectoAnalisisyModelado.ViewModels.EspacioFormViewModel
 @{
     var esNuevo = Model.EspacioId == 0;
     ViewData["Title"] = esNuevo ? "Nuevo espacio" : "Editar espacio";
 }
 
-<div class="container py-4" style="max-width: 720px">
+<div class="container py-4 escath-view" style="max-width: 720px">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>

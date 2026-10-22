@@ -1,10 +1,10 @@
-﻿@model ProyectoAnalisisyModelado.ViewModels.InscritosSesionViewModel
+@model ProyectoAnalisisyModelado.ViewModels.InscritosSesionViewModel
 @{
     ViewData["Title"] = "Inscritos";
     var confirmados = Model.Inscritos.Count(i => i.CuentaCupo);
 }
 
-<div class="container py-4" style="max-width: 900px">
+<div class="container py-4 escath-view" style="max-width: 900px">
 
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
         <div>

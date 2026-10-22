@@ -1,10 +1,10 @@
-﻿@model ProyectoAnalisisyModelado.ViewModels.HorarioFormViewModel
+@model ProyectoAnalisisyModelado.ViewModels.HorarioFormViewModel
 @{
     var esNuevo = Model.HorarioColaboradorId == 0;
     ViewData["Title"] = esNuevo ? "Nuevo horario" : "Editar horario";
 }
 
-<div class="container py-4" style="max-width: 720px">
+<div class="container py-4 escath-view" style="max-width: 720px">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>

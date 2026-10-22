@@ -1,249 +1,70 @@
-﻿@{
+@{
     ViewData["Title"] = "Panel Cliente";
 }
 
+<div class="esc-client-page escath-view">
+    <div class="esc-client-shell">
+        <header class="esc-client-intro">
+            <div>
+                <span class="esc-eyebrow"><span class="esc-pulse"></span> TU ESPACIO PERSONAL</span>
+                <h1>Hola, <span>Juan Pérez</span><span class="esc-greeting"> 👋</span></h1>
+                <p>Bienvenido a tu espacio personal Wellness Hub</p>
+            </div>
+            <div class="esc-intro-ornament" aria-hidden="true">W<span>H</span></div>
+        </header>
 
-<div class="client-panel">
+        <section class="esc-client-summary" aria-label="Resumen personal">
+            <div class="esc-summary-card">
+                <div class="esc-summary-top"><span>Membresía</span><span class="esc-summary-icon" aria-hidden="true">✦</span></div>
+                <strong>Premium</strong>
+                <p>Vence: 30/08/2026</p>
+            </div>
+            <div class="esc-summary-card">
+                <div class="esc-summary-top"><span>Entrenamientos</span><span class="esc-summary-icon" aria-hidden="true">↗</span></div>
+                <strong>12</strong>
+                <p>Este mes</p>
+            </div>
+            <div class="esc-summary-card">
+                <div class="esc-summary-top"><span>Progreso</span><span class="esc-summary-icon" aria-hidden="true">⌁</span></div>
+                <strong>+15%</strong>
+                <p>Evolución física</p>
+            </div>
+        </section>
 
-
-    <!-- HEADER -->
-
-    <div class="client-header">
-
-        <div>
-            <h1>
-                Hola, <span>Juan Pérez</span>
-            </h1>
-
-            <p>
-                Bienvenido a tu espacio personal Wellness Hub
-            </p>
-        </div>
+        <section class="esc-client-menu" aria-labelledby="esc-menu-heading">
+            <div class="esc-section-heading">
+                <div>
+                    <span class="esc-eyebrow">TODO EN UN SOLO LUGAR</span>
+                    <h2 id="esc-menu-heading">Mi espacio</h2>
+                </div>
+                <span class="esc-count">8 accesos</span>
+            </div>
+            <div class="esc-client-grid">
+                <a asp-controller="Cliente" asp-action="Perfil" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">👤</span><span class="esc-tile-copy"><strong>Mi Perfil</strong><small>Actualiza tus datos personales.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Membresia" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">💳</span><span class="esc-tile-copy"><strong>Membresía</strong><small>Consulta tu plan y renovaciones.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Pagos" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">💲</span><span class="esc-tile-copy"><strong>Pagos</strong><small>Actualiza o renueva tu membresia.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Facturacion" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">🧾</span><span class="esc-tile-copy"><strong>Facturacion</strong><small>Consultar y descargar facturas.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Actividades" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">📅</span><span class="esc-tile-copy"><strong>Inscripción a Actividades</strong><small>Gestiona tus entrenamientos.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Dashboard" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">📊</span><span class="esc-tile-copy"><strong>Dashboard y Estadisticas</strong><small>Resumen de mis actividades y estado de mi membresía.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Nutricion" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">🥗</span><span class="esc-tile-copy"><strong>Nutrición</strong><small>Plan alimenticio personalizado.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a asp-controller="Cliente" asp-action="Progreso" class="esc-action-card">
+                    <span class="esc-tile-icon" aria-hidden="true">📈</span><span class="esc-tile-copy"><strong>Mi progreso</strong><small>Evolución y estadísticas.</small></span><span class="esc-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
     </div>
-
-
-
-
-    <!-- INDICADORES -->
-
-
-    <div class="client-summary">
-
-
-        <div class="summary-card">
-
-            <h3>
-                Membresía
-            </h3>
-
-            <strong>
-                Premium
-            </strong>
-
-            <p>
-                Vence: 30/08/2026
-            </p>
-
-        </div>
-
-
-
-        <div class="summary-card">
-
-            <h3>
-                Entrenamientos
-            </h3>
-
-            <strong>
-                12
-            </strong>
-
-            <p>
-                Este mes
-            </p>
-
-        </div>
-
-
-
-        <div class="summary-card">
-
-            <h3>
-                Progreso
-            </h3>
-
-            <strong>
-                +15%
-            </strong>
-
-            <p>
-                Evolución física
-            </p>
-
-        </div>
-
-
-    </div>
-
-
-
-
-    <!-- MENU -->
-
-    <h2 class="section-title">
-        Mi espacio
-    </h2>
-
-
-
-    <a asp-controller="Cliente"
-       asp-action="Perfil"
-       class="client-card">
-
-        <div class="icon">
-            👤
-        </div>
-
-        <h3>
-            Mi Perfil
-        </h3>
-
-        <p>
-            Actualiza tus datos personales.
-        </p>
-
-    </a>
-
-
-    <a asp-controller="Cliente"
-       asp-action="Membresia"
-       class="client-card">
-
-            <div class="icon">
-                💳
-            </div>
-
-            <h3>
-                Membresía
-            </h3>
-
-            <p>
-                Consulta tu plan y renovaciones.
-            </p>
-        </a>
-
-    <a asp-controller="Cliente"
-       asp-action="Pagos"
-       class="client-card">
-
-        <div class="icon">
-            💲
-        </div>
-
-        <h3>
-            Pagos
-        </h3>
-
-        <p>
-            Actualiza o renueva tu membresia.
-        </p>
-
-    </a>
-
-    <a asp-controller="Cliente"
-       asp-action="Facturacion"
-       class="client-card">
-
-        <div class="icon">
-            🧾
-        </div>
-
-        <h3>
-            Facturacion
-        </h3>
-
-        <p>
-            Consultar y descargar facturas.
-        </p>
-
-    </a>
-
-
-
-    <a asp-controller="Cliente"
-       asp-action="Actividades"
-       class="client-card">
-
-            <div class="icon">
-                📅
-            </div>
-
-            <h3>
-                Inscripción a Actividades
-            </h3>
-
-            <p>
-                Gestiona tus entrenamientos.
-            </p>
-
-        </a>
-
-
-
-    <a asp-controller="Cliente"
-       asp-action="Dashboard"
-       class="client-card">
-
-            <div class="icon">
-            📊
-            </div>
-
-            <h3>
-                Dashboard y Estadisticas
-            </h3>
-
-            <p>
-            Resumen de mis actividades y estado de mi membresía.
-            </p>
-         </a>
-
-
-
-      <a asp-controller="Cliente"
-       asp-action="Nutricion"
-       class="client-card">
-
-            <div class="icon">
-                🥗
-            </div>
-
-            <h3>
-                Nutrición
-            </h3>
-
-            <p>
-                Plan alimenticio personalizado.
-            </p>
-
-        </a>
-
-
-
-        <a asp-controller="Cliente"
-        asp-action="Progreso"
-        class="client-card">
-
-            <div class="icon">
-                📈
-            </div>
-
-            <h3>
-                Mi progreso
-            </h3>
-
-            <p>
-                Evolución y estadísticas.
-            </p>
-          </a>
-
-    </div>
+</div>

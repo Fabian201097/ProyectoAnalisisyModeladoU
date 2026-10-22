@@ -1,0 +1,69 @@
+/* ESCATH | Capa visual. No cambia lógica, rutas, formularios ni JS. */
+:root {--esc-bg:#f4f7f6;--esc-surface:#ffffff;--esc-ink:#102c2d;--esc-muted:#607577;--esc-border:#dce7e3;--esc-dark:#072728;--esc-lime:#caff00;--esc-teal:#0e5250;--esc-shadow:0 12px 40px rgba(6,41,40,.075)}
+body {font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:var(--esc-bg);color:var(--esc-ink)}
+body.escath-complete{background:var(--esc-bg); color:var(--esc-ink)}
+body.escath-complete .navbar{background:#082c2c!important; border-color:rgba(202,255,0,.14)!important; min-height:72px}
+body.escath-complete .navbar-brand{color:var(--esc-lime)!important;font-weight:800!important;letter-spacing:-.5px}
+body.escath-complete .navbar .nav-link{color:#e9f3f0!important;font-weight:600}
+body.escath-complete .navbar .nav-link:hover{color:var(--esc-lime)!important}
+body.escath-complete .navbar .btn{border-radius:11px!important}
+body.escath-complete .navbar .btn-outline-warning{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f6fffc!important}
+body.escath-complete .navbar .btn-outline-warning:hover{background:rgba(202,255,0,.12)!important;color:var(--esc-lime)!important}
+body.escath-complete .navbar .btn-outline-danger{border-color:rgba(255,130,140,.45)!important;color:#ffc7cc!important}
+body.escath-complete .escath-view{color:var(--esc-ink);max-width:1250px;margin-inline:auto;box-sizing:border-box}
+body.escath-complete .escath-view.container-fluid{max-width:none;padding-left:max(22px,calc((100vw - 1200px)/2))!important;padding-right:max(22px,calc((100vw - 1200px)/2))!important}
+body.escath-complete .escath-view.bg-dark,body.escath-complete .escath-view.bg-black{background:var(--esc-bg)!important;color:var(--esc-ink)!important}
+body.escath-complete .escath-view > .d-flex:first-child{gap:18px;flex-wrap:wrap;padding:7px 0 18px;margin-bottom:28px!important;border-bottom:1px solid var(--esc-border)}
+body.escath-complete .escath-view h1,body.escath-complete .escath-view h2,body.escath-complete .escath-view h3,body.escath-complete .escath-view h4{color:var(--esc-ink);font-weight:800;letter-spacing:-.035em}
+body.escath-complete .escath-view h2{font-size:clamp(1.55rem,2.4vw,2.1rem)}
+body.escath-complete .escath-view h3{font-size:clamp(1.22rem,1.7vw,1.5rem)}
+body.escath-complete .escath-view p,body.escath-complete .escath-view label{line-height:1.55}
+body.escath-complete .escath-view .text-secondary,body.escath-complete .escath-view .text-muted{color:var(--esc-muted)!important}
+body.escath-complete .escath-view .text-warning{color:var(--esc-teal)!important}
+body.escath-complete .escath-view .text-white,body.escath-complete .escath-view .text-light{color:var(--esc-ink)!important}
+body.escath-complete .escath-view .bg-black,body.escath-complete .escath-view .bg-dark{background:#fff!important;color:var(--esc-ink)!important}
+body.escath-complete .escath-view .bg-warning{background:var(--esc-lime)!important;color:var(--esc-dark)!important}
+body.escath-complete .escath-view .border-warning{border-color:var(--esc-border)!important}
+body.escath-complete .escath-view .card,body.escath-complete .escath-view .list-group-item,body.escath-complete .escath-view .modal-content{background:var(--esc-surface)!important;color:var(--esc-ink)!important;border:1px solid var(--esc-border)!important;border-radius:18px!important;box-shadow:var(--esc-shadow)!important;overflow:hidden}
+body.escath-complete .escath-view .card{transition:box-shadow .2s,transform .2s}
+@media(hover:hover){body.escath-complete .escath-view .card:hover{box-shadow:0 17px 42px rgba(5,38,37,.12)!important;transform:translateY(-2px)}}
+body.escath-complete .escath-view .card-header{background:#edf5f1!important;color:var(--esc-ink)!important;border-bottom:1px solid var(--esc-border)!important;padding:20px 24px}
+body.escath-complete .escath-view .card-body{padding:clamp(18px,2.1vw,28px)}
+body.escath-complete .escath-view .card-footer{background:#f8fbfa!important;border-color:var(--esc-border)!important}
+body.escath-complete .escath-view .btn{border-radius:10px;font-weight:700;padding:.6rem 1rem;transition:transform .15s,background .15s}
+body.escath-complete .escath-view .btn:hover{transform:translateY(-1px)}
+body.escath-complete .escath-view .btn-warning,body.escath-complete .escath-view .btn-register,body.escath-complete .escath-view .btn-outline-warning:hover{background:var(--esc-lime)!important;border-color:var(--esc-lime)!important;color:#092728!important}
+body.escath-complete .escath-view .btn-outline-warning{background:transparent!important;color:var(--esc-teal)!important;border-color:#b4cac4!important}
+body.escath-complete .escath-view .btn-outline-light,body.escath-complete .escath-view .btn-outline-secondary{color:var(--esc-teal)!important;border-color:#b4cac4!important}
+body.escath-complete .escath-view .btn-primary,body.escath-complete .escath-view .btn-success{background:var(--esc-teal)!important;border-color:var(--esc-teal)!important;color:white!important}
+body.escath-complete .escath-view .form-control,body.escath-complete .escath-view .form-select,body.escath-complete .escath-view .input-group-text,body.escath-complete .escath-view textarea{background:#fff!important;color:#173839!important;border:1px solid #cfdfd9!important;border-radius:10px!important;min-height:43px}
+body.escath-complete .escath-view input::placeholder,body.escath-complete .escath-view textarea::placeholder{color:#849994!important}
+body.escath-complete .escath-view .form-control:focus,body.escath-complete .escath-view .form-select:focus{border-color:var(--esc-teal)!important;box-shadow:0 0 0 3px rgba(14,82,80,.12)!important}
+body.escath-complete .escath-view .form-check-input:checked{background-color:var(--esc-teal)!important;border-color:var(--esc-teal)!important}
+body.escath-complete .escath-view .table-responsive{border-radius:15px;border:1px solid var(--esc-border);background:white;overflow:auto}
+body.escath-complete .escath-view table.table{--bs-table-bg:#fff;--bs-table-color:#183737;--bs-table-border-color:#e2ece7;--bs-table-striped-bg:#f5f9f7;--bs-table-hover-bg:#eef7f0;--bs-table-hover-color:#0b3433;color:var(--esc-ink)!important;margin:0}
+body.escath-complete .escath-view .table thead th{background:#eaf4ef!important;color:#244842!important;border-bottom:1px solid #d9e6df!important;font-size:.8rem;letter-spacing:.045em;text-transform:uppercase;padding:16px}
+body.escath-complete .escath-view .table td{vertical-align:middle;padding:15px 16px}
+body.escath-complete .escath-view .badge.bg-warning{background:var(--esc-lime)!important;color:var(--esc-dark)!important}
+body.escath-complete .escath-view .badge.bg-success{background:#dff5e5!important;color:#166b3f!important}
+body.escath-complete .escath-view .alert-warning{background:#edf8de!important;border:1px solid #c3e2ac!important;color:#1b4637!important;border-radius:16px;padding:22px 26px}
+body.escath-complete .escath-view .alert-info{background:#e7f3f5!important;color:#23595b!important;border:1px solid #cae6e4!important}
+body.escath-complete .escath-view .alert-success{background:#e6f6e9!important;color:#1b663d!important;border:1px solid #b9ddc3!important}
+body.escath-complete .escath-view .alert-danger{background:#fff0f0!important;color:#912c3a!important}
+body.escath-complete .escath-view hr{border-color:var(--esc-border)!important;opacity:1}
+body.escath-complete .escath-view a:not(.btn){color:var(--esc-teal)}
+/* Login and account recovery: keep fields, forms, and action destinations untouched */
+body.escath-complete .escath-view.min-vh-100.d-flex{background:radial-gradient(circle at 78% 12%,#dceee7,transparent 42%),#eff6f2!important;min-height:calc(100vh - 75px)!important}
+body.escath-complete .escath-view.min-vh-100.d-flex > .card{max-width:490px!important;border-radius:23px!important;box-shadow:0 26px 65px rgba(0,45,42,.13)!important}
+body.escath-complete .escath-view.min-vh-100.d-flex > .card .card-header{background:linear-gradient(125deg,#082b2b,#0e5150)!important;color:white!important;border:0!important}
+body.escath-complete .escath-view.min-vh-100.d-flex > .card .card-header h2{color:var(--esc-lime)!important}
+body.escath-complete .escath-view.min-vh-100.d-flex > .card .card-header p{color:#e5f5f0!important}
+body.escath-complete .escath-view.min-vh-100.d-flex > .card .card-body{background:white!important}
+/* Membership emphasis */
+body.escath-complete .escath-view .membership-card.active-plan{background:linear-gradient(150deg,#103e3d,#062927)!important;border:2px solid #a6dc53!important}
+body.escath-complete .escath-view .membership-card.active-plan h2,body.escath-complete .escath-view .membership-card.active-plan h3,body.escath-complete .escath-view .membership-card.active-plan p{color:#fff!important}
+body.escath-complete .escath-view .membership-card.active-plan hr{border-color:rgba(255,255,255,.2)!important}
+/* Existing dashboard appearance is intentionally preserved */
+body.escath-complete .esc-client-page{color:inherit}
+@media(max-width:767px){body.escath-complete .escath-view.container-fluid{padding-left:16px!important;padding-right:16px!important}body.escath-complete .escath-view .row.g-4 > [class*=col-md-4]{margin-bottom:5px}body.escath-complete .navbar .container-fluid{gap:12px}body.escath-complete .escath-view > .d-flex:first-child{align-items:flex-start!important}body.escath-complete .escath-view h2{font-size:1.55rem}body.escath-complete .escath-view .card-body{padding:19px}body.escath-complete .escath-view .table td{padding:12px}}
+@media(prefers-reduced-motion:reduce){body.escath-complete .escath-view .card,body.escath-complete .escath-view .btn{transition:none!important}}

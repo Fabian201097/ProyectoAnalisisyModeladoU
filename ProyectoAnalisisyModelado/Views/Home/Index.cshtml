@@ -1,237 +1,53 @@
-﻿@{
+@{
     ViewData["Title"] = "Inicio";
 }
 
-<div class="fitness-home">
-
-    <!-- HERO -->
-
-    <section class="hero">
-
+<div class="fitness-home escath-home escath-view">
+    <section class="hero escath-hero">
         <div class="container">
-
-            <div class="row align-items-center">
-
-                <div class="col-lg-7">
-                    <div class="hero-image">
-                        <img src="~/images/bg.jpg"
-                             alt="Centro de acondicionamiento físico">
-                    </div>
-
-                    <h1>
-                        Transforma tu cuerpo.
-                        <span>Supera tus límites.</span>
-                    </h1>
-
-
-                    <p>
-                        Un centro de acondicionamiento físico diseñado para ayudarte
-                        a alcanzar tus objetivos mediante entrenamiento personalizado,
-                        nutrición y seguimiento profesional.
-                    </p>
-
-
-                    <a class="btn btn-main"
-                       asp-controller="Account"
-                       asp-action="Register">
-                        Comenzar ahora
-                    </a>
-
-
+            <div class="row align-items-center g-5 escath-hero-row">
+                <div class="col-lg-6 escath-hero-copy">
+                    <div class="escath-eyebrow"><span class="escath-dot"></span> ENTRENAMIENTO · SALUD · RENDIMIENTO</div>
+                    <h1>Transforma tu cuerpo.<span>Supera tus límites.</span></h1>
+                    <p>Un centro de acondicionamiento físico diseñado para ayudarte a alcanzar tus objetivos mediante entrenamiento personalizado, nutrición y seguimiento profesional.</p>
+                    <a class="btn btn-main" asp-controller="Account" asp-action="Register">Comenzar ahora <span aria-hidden="true">→</span></a>
+                    <div class="escath-hero-note">TU BIENESTAR EN MOVIMIENTO</div>
                 </div>
-
-
-                <div class="col-lg-5">
-
-                    <div class="hero-card">
-
-                        <h3 class="gold">
-                            Wellness Hub
-                        </h3>
-
-                        <p>
-                            Entrenamiento • Salud • Rendimiento
-                        </p>
-
-                        <div class="stats">
-
-                            <div>
-                                <strong>500+</strong>
-                                <span>Clientes</span>
+                <div class="col-lg-6">
+                    <div class="escath-hero-visual">
+                        <div class="hero-image"><img src="~/images/portada-escath.png" alt="Personas entrenando en el gimnasio" /></div>
+                        <div class="hero-card">
+                            <div class="escath-card-top"><span>WELLNESS HUB</span><span aria-hidden="true">✦</span></div>
+                            <div class="stats">
+                                <div><strong>500+</strong><span>Clientes</span></div>
+                                <div><strong>25</strong><span>Entrenadores</span></div>
+                                <div><strong>50+</strong><span>Clases</span></div>
                             </div>
-
-                            <div>
-                                <strong>25</strong>
-                                <span>Entrenadores</span>
-                            </div>
-
-                            <div>
-                                <strong>50+</strong>
-                                <span>Clases</span>
-                            </div>
-
                         </div>
-
-
                     </div>
-
                 </div>
-
-
             </div>
-
         </div>
-
     </section>
 
-
-
-
-    <!-- SERVICIOS -->
-
-    <section class="services container">
-
-        <h2>
-            Nuestros servicios
-        </h2>
-
-
-        <div class="row">
-
-
-            <div class="col-md-4">
-
-                <div class="service-card">
-
-                    <h4>
-                        Entrenamiento Personalizado
-                    </h4>
-
-                    <p>
-                        Rutinas adaptadas a tus objetivos y evolución física.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <div class="service-card">
-
-                    <h4>
-                        Plan Nutricional
-                    </h4>
-
-                    <p>
-                        Seguimiento alimenticio para mejorar tus resultados.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <div class="service-card">
-
-                    <h4>
-                        Clases Grupales
-                    </h4>
-
-                    <p>
-                        Actividades dinámicas con control de cupos y horarios.
-                    </p>
-
-                </div>
-
-            </div>
-
-
+    <section class="services container" id="escath-servicios">
+        <div class="escath-section-head"><div><span class="escath-overline">TODO PARA TU BIENESTAR</span><h2>Nuestros servicios</h2></div><p>Elegí cómo querés alcanzar tus objetivos.</p></div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="service-card"><span class="escath-card-number">01 / FUERZA</span><div class="escath-service-icon" aria-hidden="true">↗</div><h4>Entrenamiento Personalizado</h4><p>Rutinas adaptadas a tus objetivos y evolución física.</p></div></div>
+            <div class="col-md-4"><div class="service-card"><span class="escath-card-number">02 / BIENESTAR</span><div class="escath-service-icon" aria-hidden="true">✳</div><h4>Plan Nutricional</h4><p>Seguimiento alimenticio para mejorar tus resultados.</p></div></div>
+            <div class="col-md-4"><div class="service-card"><span class="escath-card-number">03 / COMUNIDAD</span><div class="escath-service-icon" aria-hidden="true">✦</div><h4>Clases Grupales</h4><p>Actividades dinámicas con control de cupos y horarios.</p></div></div>
         </div>
-
     </section>
 
-
-
-    <!-- MEMBRESIAS -->
-
-    <section class="membership">
-
+    <section class="membership" id="escath-membresias">
         <div class="container">
-
-            <h2>
-                Membresías destacadas
-            </h2>
-
-
-            <div class="row">
-
-
-                <div class="col-md-4">
-
-                    <div class="plan">
-
-                        <h3>Básico</h3>
-
-                        <h2>$30</h2>
-
-                        <p>Acceso gimnasio</p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="col-md-4">
-
-                    <div class="plan featured">
-
-                        <h3>Premium</h3>
-
-                        <h2>$60</h2>
-
-                        <p>Entrenador + nutrición</p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="col-md-4">
-
-                    <div class="plan">
-
-                        <h3>Elite</h3>
-
-                        <h2>$100</h2>
-
-                        <p>Plan completo personalizado</p>
-
-                    </div>
-
-                </div>
-
-
+            <div class="escath-section-head"><div><span class="escath-overline">TU RITMO, TU META</span><h2>Membresías destacadas</h2></div><p>Encontrá un plan que vaya con vos.</p></div>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="plan"><span class="escath-plan-label">PARA EMPEZAR</span><h3>Básico</h3><h2>$30</h2><p>Acceso gimnasio</p></div></div>
+                <div class="col-md-4"><div class="plan featured"><span class="escath-plan-label">DESTACADO</span><h3>Premium</h3><h2>$60</h2><p>Entrenador + nutrición</p></div></div>
+                <div class="col-md-4"><div class="plan"><span class="escath-plan-label">EXPERIENCIA COMPLETA</span><h3>Elite</h3><h2>$100</h2><p>Plan completo personalizado</p></div></div>
             </div>
-
-
         </div>
-
-
     </section>
-
-
-
-    <footer>
-
-        <p>
-            © 2026 Wellness Hub - Centro de Acondicionamiento Físico
-        </p>
-
-    </footer>
-
-
+    <footer><p>© 2026 Wellness Hub - Centro de Acondicionamiento Físico</p></footer>
 </div>

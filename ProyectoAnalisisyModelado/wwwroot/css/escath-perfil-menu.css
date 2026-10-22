@@ -1,0 +1,65 @@
+/* ESCATH | Mi Perfil + menú lateral. Cargar al final de los estilos existentes. */
+body.escath-complete .esc-client-navbar {position:sticky;top:0;z-index:1040}
+body.escath-complete .esc-client-nav-inner {display:flex;align-items:center;gap:14px}
+.esc-drawer-toggle{width:42px;height:42px;flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(216,255,234,.25);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.esc-drawer-toggle span{width:19px;height:2px;background:#d2ff00;border-radius:2px}
+.esc-drawer-toggle:hover,.esc-drawer-toggle:focus-visible{background:rgba(202,255,0,.14);outline:2px solid transparent;box-shadow:0 0 0 3px rgba(202,255,0,.25)}
+.esc-drawer-overlay[hidden]{display:none!important}
+.esc-drawer-overlay{position:fixed;inset:0;background:rgba(1,17,18,.67);z-index:1090}
+.esc-client-drawer{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);z-index:1100;background:#08292a;color:white;box-shadow:15px 0 50px rgba(0,0,0,.3);transform:translateX(-105%);transition:transform .22s ease;display:flex;flex-direction:column}
+.esc-client-drawer.is-open{transform:translateX(0)}
+.esc-drawer-visible{overflow:hidden}
+.esc-drawer-head{display:flex;justify-content:space-between;align-items:center;padding:27px 24px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.esc-drawer-head div{display:flex;flex-direction:column}.esc-drawer-head small{color:#ceff02;font-size:11px;letter-spacing:.16em;font-weight:800}.esc-drawer-head strong{font-size:24px}
+.esc-drawer-close{border:1px solid rgba(255,255,255,.25);border-radius:10px;background:transparent;color:#fff;font-size:27px;width:38px;height:38px;line-height:1}
+.esc-drawer-links{padding:15px 12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:3px}
+.esc-drawer-links a{display:flex;align-items:center;gap:12px;padding:11px 14px;color:#e2f1ed;text-decoration:none;font-weight:600;border-radius:10px;font-size:14px}
+.esc-drawer-links a span{font-size:21px;width:27px;text-align:center;color:#caff00}
+.esc-drawer-links a:hover,.esc-drawer-links a:focus-visible,.esc-drawer-links a[aria-current="page"]{background:rgba(202,255,0,.14);color:#d6ff32}
+.esc-drawer-divider{height:1px;margin:12px;background:rgba(255,255,255,.14)}.esc-drawer-bottom{padding:18px 22px;color:#9cb9b6;font-size:12px;border-top:1px solid rgba(255,255,255,.12)}
+body.escath-complete .esc-client-intro h1,body.escath-complete .esc-client-menu .esc-section-heading h2{color:#fff!important}
+/* Reutiliza el mismo formulario Razor y el mismo modelo, sin modificar su lógica */
+body.escath-complete .esc-profile-page{max-width:none!important;min-height:calc(100vh - 75px);margin:0!important;padding:44px 24px 38px!important;color:#09292b!important;background:linear-gradient(90deg,rgba(3,35,37,.66),rgba(4,48,48,.72)),url('/images/fondo-perfil.jpg') center center/cover fixed!important}
+body.escath-complete .esc-profile-wrap{max-width:1200px;margin:auto}
+body.escath-complete .esc-profile-hero{min-height:155px;border:0!important;margin:0 0 22px!important;padding:10px 5px 18px!important}
+body.escath-complete .esc-profile-hero h2{font-size:clamp(2.4rem,5vw,4.2rem)!important;color:white!important;line-height:1.05}
+body.escath-complete .esc-profile-hero h2 span{color:#caff00!important}
+body.escath-complete .esc-profile-hero p{color:#d9e8e7!important;font-size:1rem}
+.esc-profile-kicker{color:#d2ff00;letter-spacing:.14em;font-weight:800;font-size:11px;display:block;margin-bottom:14px}
+body.escath-complete .esc-profile-hero .btn{border:1px solid #c6dfd6!important;color:white!important;border-radius:28px!important;padding:12px 22px!important;background:rgba(1,30,31,.45)!important;text-decoration:none;font-weight:700}
+body.escath-complete .esc-profile-hero .btn:hover{background:rgba(202,255,0,.14)!important}
+body.escath-complete .esc-profile-content{--bs-gutter-x:20px;align-items:stretch}
+body.escath-complete .esc-profile-content>div{display:flex}
+body.escath-complete .esc-profile-content .card{width:100%;border-radius:20px!important;box-shadow:0 22px 60px rgba(0,0,0,.22)!important;overflow:hidden}
+body.escath-complete .esc-profile-card .card-header{background:linear-gradient(120deg,#0c3c3b,#092c2d)!important;color:#fff!important;padding:22px 26px!important;border:0!important}
+body.escath-complete .esc-profile-card .card-header h4,body.escath-complete .esc-profile-card .card-header h5{color:white!important;font-size:1.25rem!important;margin:0!important}
+body.escath-complete .esc-profile-card .card-body{background:#fff!important;color:#0c2731!important;padding:26px!important}
+body.escath-complete .esc-profile-card label,body.escath-complete .esc-profile-card strong{color:#102936!important}
+body.escath-complete .esc-profile-card .form-control{background:#f7fafb!important;color:#102936!important;border:1px solid #cedde0!important;border-radius:11px!important;min-height:48px!important}
+body.escath-complete .esc-profile-card .form-control:focus{border-color:#159787!important;box-shadow:0 0 0 3px rgba(14,139,121,.15)!important}
+body.escath-complete .esc-profile-card .form-text{color:#617384!important}
+body.escath-complete .esc-profile-card button[type="submit"]{background:#cbff00!important;color:#082628!important;border:0!important;border-radius:12px!important;min-height:48px;font-weight:800!important;box-shadow:0 8px 23px rgba(167,221,0,.2)}
+body.escath-complete .esc-profile-summary .card-body p{padding:8px 0;margin-bottom:8px}
+body.escath-complete .esc-profile-summary .card-body hr{border-color:#b9cecf!important;opacity:.7}
+.esc-profile-footer{display:flex;justify-content:space-between;gap:20px;color:#ecffff;margin:46px 4px 0;font-size:15px;font-weight:700;flex-wrap:wrap}
+.esc-profile-footer strong{color:#caff00}.esc-profile-footer span{font-size:12px;letter-spacing:.08em;color:#bee0d8}
+@media(max-width:991px){body.escath-complete .esc-client-nav-inner>div{display:flex;overflow-x:auto;max-width:calc(100vw - 215px);gap:6px}body.escath-complete .esc-client-nav-inner>div .btn{white-space:nowrap;margin:0!important}body.escath-complete .esc-profile-content>div{display:block}body.escath-complete .esc-profile-hero{align-items:flex-start!important;gap:16px}}
+@media(max-width:650px){body.escath-complete .esc-profile-page{padding:25px 15px!important;background-attachment:scroll!important}body.escath-complete .esc-profile-hero{flex-direction:column!important;align-items:flex-start!important}body.escath-complete .esc-profile-hero h2{font-size:2.6rem!important}body.escath-complete .esc-profile-card .card-body{padding:20px!important}body.escath-complete .esc-client-nav-inner>div{display:none!important}.esc-profile-footer span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.esc-client-drawer{transition:none}}
+
+/* Ajuste final: navbar limpia y accesible */
+body.escath-complete .esc-client-navbar .esc-client-nav-inner{max-width:1240px;margin:0 auto;width:100%;display:flex;justify-content:space-between;gap:18px;flex-wrap:nowrap}
+body.escath-complete .esc-client-navbar .navbar-brand{margin-right:auto!important;white-space:nowrap}
+body.escath-complete .esc-nav-actions{display:flex!important;align-items:center;gap:10px;overflow:visible!important;max-width:none!important;flex:none}
+body.escath-complete .esc-nav-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 14px!important;border-radius:11px!important;margin:0!important;font-weight:650!important;white-space:nowrap}
+body.escath-complete .esc-nav-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.escath-complete .esc-nav-notify,body.escath-complete .esc-nav-session{background:#163637!important;color:#e8f8ee!important;border:1px solid #345959!important}
+body.escath-complete .esc-nav-notify:hover,body.escath-complete .esc-nav-session:hover{background:#214c48!important;color:#d5ff00!important}
+body.escath-complete .esc-nav-logout .btn{border:1px solid #a7525a!important;background:transparent!important;color:#ffd7db!important}
+body.escath-complete .esc-nav-logout .btn:hover{background:rgba(220,80,94,.14)!important}
+.esc-drawer-icon{display:inline-flex!important;align-items:center;justify-content:center;width:27px!important;flex:none}
+.esc-drawer-icon svg{width:20px;height:20px;stroke:#cbff00;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.escath-complete .esc-client-drawer .esc-drawer-links a[aria-current="page"]{background:#244b30!important;color:#d3ff17!important;border-left:3px solid #caff00}
+/* Hacer la fotografía perceptible sin comprometer la lectura. Imagen local incluida. */
+body.escath-complete .esc-profile-page{background-image:linear-gradient(105deg,rgba(3,35,37,.67),rgba(4,48,48,.64)),url('/images/fondo-perfil.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important}
+@media(max-width:650px){body.escath-complete .esc-nav-actions{display:flex!important;gap:6px!important}body.escath-complete .esc-nav-actions .btn{padding:9px!important;min-width:39px}body.escath-complete .esc-nav-actions .esc-nav-session span,body.escath-complete .esc-nav-actions .esc-nav-logout span{display:none}body.escath-complete .esc-client-navbar .navbar-brand{font-size:1rem!important}body.escath-complete .esc-client-nav-inner{gap:8px!important}body.escath-complete .esc-profile-page{background-attachment:scroll!important}}
