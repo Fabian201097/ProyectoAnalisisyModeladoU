@@ -1,20 +1,20 @@
 ﻿html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
@@ -26,7 +26,6 @@ body {
 .custom-navbar {
     background: #000;
     padding: 20px;
-    line-padding:
 }
 
 
@@ -50,16 +49,16 @@ body {
     align-items: center;
     background: linear-gradient( rgba(0,0,0,.8), rgba(0,0,0,.8) );
 }
+
 .hero-image {
-
-    width:170%;
-    margin-top:30px;
-    margin-bottom:30px;
-    border-radius:20px;
-    border:10px solid #d4af37;
-    border-radius:100px;
-
+    width: 170%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    border: 10px solid #d4af37;
+    border-radius: 100px;
 }
+
     .hero-image img {
         width: 100%;
         height: 100%;
@@ -70,21 +69,21 @@ body {
 
 
 
-    .hero h1 {
-        font-size: 4rem;
-        font-weight: 800;
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+
+    .hero h1 span {
+        color: #d4af37;
     }
 
 
-        .hero h1 span {
-            color: #d4af37;
-        }
-
-
-    .hero p {
-        font-size: 1.2rem;
-        color: #ccc;
-    }
+.hero p {
+    font-size: 1.2rem;
+    color: #ccc;
+}
 
 
 .btn-main {
@@ -169,6 +168,7 @@ footer {
     text-align: center;
     background: #000;
 }
+
 .register-page {
     min-height: 100vh;
     background: #0b0b0b;
@@ -437,163 +437,726 @@ footer {
     }
 
 /* ===============================================================
-   ESCATH | ETAPA 1 - SOLO ESTILOS (2026-10-22)
-   No modifica acciones, IDs, rutas, datos ni eventos.
-   Scope: navegación e inicio público. Se conserva CSS original.
+    SOLO ESTILOS 
    =============================================================== */
 :root {
-  --escath-ink: #052a2d;
-  --escath-deep: #063f42;
-  --escath-lime: #c8fa14;
-  --escath-white: #f9fcfa;
-  --escath-muted: #b6cbca;
+    --escath-ink: #052a2d;
+    --escath-deep: #063f42;
+    --escath-lime: #c8fa14;
+    --escath-white: #f9fcfa;
+    --escath-muted: #b6cbca;
 }
-body { background: var(--escath-ink); }
+
+body {
+    background: var(--escath-ink);
+}
+
 .custom-navbar {
-  background: rgba(3, 34, 37, .97);
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(200,250,20,.16);
-  box-shadow: 0 8px 25px rgba(0,0,0,.12);
+    background: rgba(3, 34, 37, .97);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(200,250,20,.16);
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
 }
-.custom-navbar .navbar-brand {
-  color: white; letter-spacing: -.035em; font-size: 1.55rem;
+
+    .custom-navbar .navbar-brand {
+        color: white;
+        letter-spacing: -.035em;
+        font-size: 1.55rem;
+    }
+
+        .custom-navbar .navbar-brand .gold {
+            color: var(--escath-lime);
+        }
+
+    .custom-navbar .nav-link {
+        color: #e2efed;
+        font-size: .88rem;
+        font-weight: 600;
+        padding: .7rem .9rem;
+        transition: color .2s ease;
+    }
+
+        .custom-navbar .nav-link:hover, .custom-navbar .nav-link:focus {
+            color: var(--escath-lime);
+        }
+
+    .custom-navbar .btn-register {
+        color: var(--escath-ink);
+        background: var(--escath-lime);
+        border: 1px solid var(--escath-lime);
+        border-radius: 9px;
+        padding: 10px 14px;
+        font-weight: 750;
+        font-size: .83rem;
+        transition: background .2s, transform .2s;
+    }
+
+        .custom-navbar .btn-register:hover {
+            background: #e0ff65;
+            color: #052a2d;
+            transform: translateY(-1px);
+        }
+
+    .custom-navbar .navbar-toggler {
+        border-color: rgba(255,255,255,.3);
+    }
+
+.fitness-home {
+    color: #f8fffc;
+    background: #062d31;
+    overflow: hidden;
 }
-.custom-navbar .navbar-brand .gold { color: var(--escath-lime); }
-.custom-navbar .nav-link {
-  color: #e2efed; font-size: .88rem; font-weight: 600;
-  padding: .7rem .9rem; transition: color .2s ease;
-}
-.custom-navbar .nav-link:hover, .custom-navbar .nav-link:focus { color: var(--escath-lime); }
-.custom-navbar .btn-register {
-  color: var(--escath-ink); background: var(--escath-lime);
-  border: 1px solid var(--escath-lime); border-radius: 9px;
-  padding: 10px 14px; font-weight: 750; font-size: .83rem;
-  transition: background .2s, transform .2s;
-}
-.custom-navbar .btn-register:hover { background: #e0ff65; color: #052a2d; transform: translateY(-1px); }
-.custom-navbar .navbar-toggler { border-color: rgba(255,255,255,.3); }
-.fitness-home { color: #f8fffc; background: #062d31; overflow: hidden; }
-.fitness-home .hero {
-  min-height: min(760px, 90vh); padding: 76px 0;
-  background: radial-gradient(ellipse at 80% 15%, rgba(21,142,127,.38), transparent 45%),
-              linear-gradient(130deg, #03262a, #075258 70%, #043438);
-}
-.fitness-home .hero .row { row-gap: 30px; }
-.fitness-home .hero-image {
-  width: 100%; margin: 0 0 26px; border: 0;
-  border-radius: 20px; overflow: hidden; height: clamp(190px, 26vw, 310px);
-  box-shadow: 0 18px 38px rgba(0,0,0,.22);
-}
-.fitness-home .hero-image img { border-radius: 0; object-fit: cover; }
-.fitness-home .hero h1 {
-  font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.04;
-  letter-spacing: -.045em; font-weight: 850; max-width: 750px;
-}
-.fitness-home .hero h1 span { display: block; color: var(--escath-lime); }
-.fitness-home .hero p { max-width: 570px; color: #d1e4e2; font-size: 1.07rem; line-height: 1.7; }
-.fitness-home .btn-main {
-  background: var(--escath-lime); color: #043236;
-  padding: 13px 26px; border-radius: 10px; font-weight: 800;
-  box-shadow: 0 9px 20px rgba(0,0,0,.14);
-}
-.fitness-home .btn-main:hover { color: #043236; background: #dfff65; }
-.fitness-home .hero-card {
-  margin-top: 0; border: 1px solid rgba(200,250,20,.25);
-  background: linear-gradient(155deg, rgba(12,93,93,.9), rgba(4,45,49,.93));
-  padding: clamp(24px, 4vw, 42px); border-radius: 20px;
-  box-shadow: 0 24px 55px rgba(0,0,0,.22);
-}
-.fitness-home .hero-card .gold, .fitness-home .stats strong { color: var(--escath-lime); }
-.fitness-home .hero-card p { font-size: .95rem; }
-.fitness-home .stats { gap: 16px; flex-wrap: wrap; }
-.fitness-home .stats > div { min-width: 85px; }
-.fitness-home .stats strong { font-size: clamp(1.45rem, 3vw, 2rem); }
-.fitness-home .stats span { display: block; color: #d7e6e5; font-size: .88rem; }
-.fitness-home .services { padding: 86px 0; }
-.fitness-home .services h2, .fitness-home .membership h2 {
-  color: white; letter-spacing: -.025em; font-weight: 800;
-}
-.fitness-home .service-card, .fitness-home .plan {
-  background: #0b4245; border: 1px solid rgba(255,255,255,.12);
-  border-radius: 16px; padding: 32px; margin-bottom: 20px;
-  transition: border-color .2s, transform .2s;
-}
-.fitness-home .service-card h4 { color: var(--escath-lime); font-weight: 750; }
-.fitness-home .service-card p, .fitness-home .plan p { color: #d2e0df; }
-.fitness-home .service-card:hover, .fitness-home .plan:hover {
-  border-color: var(--escath-lime); transform: translateY(-3px);
-}
-.fitness-home .membership { background: #042629; padding: 88px 0; }
-.fitness-home .plan { text-align: center; }
-.fitness-home .plan h2 { color: var(--escath-lime); margin: 22px 0; }
-.fitness-home .plan.featured { border: 2px solid var(--escath-lime); background: #105256; }
-.fitness-home > footer { background: #021c1e; color: #adc7c4; padding: 22px; }
+
+    .fitness-home .hero {
+        min-height: min(760px, 90vh);
+        padding: 76px 0;
+        background: radial-gradient(ellipse at 80% 15%, rgba(21,142,127,.38), transparent 45%), linear-gradient(130deg, #03262a, #075258 70%, #043438);
+    }
+
+        .fitness-home .hero .row {
+            row-gap: 30px;
+        }
+
+    .fitness-home .hero-image {
+        width: 100%;
+        margin: 0 0 26px;
+        border: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        height: clamp(190px, 26vw, 310px);
+        box-shadow: 0 18px 38px rgba(0,0,0,.22);
+    }
+
+        .fitness-home .hero-image img {
+            border-radius: 0;
+            object-fit: cover;
+        }
+
+    .fitness-home .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 4.6rem);
+        line-height: 1.04;
+        letter-spacing: -.045em;
+        font-weight: 850;
+        max-width: 750px;
+    }
+
+        .fitness-home .hero h1 span {
+            display: block;
+            color: var(--escath-lime);
+        }
+
+    .fitness-home .hero p {
+        max-width: 570px;
+        color: #d1e4e2;
+        font-size: 1.07rem;
+        line-height: 1.7;
+    }
+
+    .fitness-home .btn-main {
+        background: var(--escath-lime);
+        color: #043236;
+        padding: 13px 26px;
+        border-radius: 10px;
+        font-weight: 800;
+        box-shadow: 0 9px 20px rgba(0,0,0,.14);
+    }
+
+        .fitness-home .btn-main:hover {
+            color: #043236;
+            background: #dfff65;
+        }
+
+    .fitness-home .hero-card {
+        margin-top: 0;
+        border: 1px solid rgba(200,250,20,.25);
+        background: linear-gradient(155deg, rgba(12,93,93,.9), rgba(4,45,49,.93));
+        padding: clamp(24px, 4vw, 42px);
+        border-radius: 20px;
+        box-shadow: 0 24px 55px rgba(0,0,0,.22);
+    }
+
+        .fitness-home .hero-card .gold, .fitness-home .stats strong {
+            color: var(--escath-lime);
+        }
+
+        .fitness-home .hero-card p {
+            font-size: .95rem;
+        }
+
+    .fitness-home .stats {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+        .fitness-home .stats > div {
+            min-width: 85px;
+        }
+
+        .fitness-home .stats strong {
+            font-size: clamp(1.45rem, 3vw, 2rem);
+        }
+
+        .fitness-home .stats span {
+            display: block;
+            color: #d7e6e5;
+            font-size: .88rem;
+        }
+
+    .fitness-home .services {
+        padding: 86px 0;
+    }
+
+        .fitness-home .services h2, .fitness-home .membership h2 {
+            color: white;
+            letter-spacing: -.025em;
+            font-weight: 800;
+        }
+
+    .fitness-home .service-card, .fitness-home .plan {
+        background: #0b4245;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 16px;
+        padding: 32px;
+        margin-bottom: 20px;
+        transition: border-color .2s, transform .2s;
+    }
+
+        .fitness-home .service-card h4 {
+            color: var(--escath-lime);
+            font-weight: 750;
+        }
+
+        .fitness-home .service-card p, .fitness-home .plan p {
+            color: #d2e0df;
+        }
+
+        .fitness-home .service-card:hover, .fitness-home .plan:hover {
+            border-color: var(--escath-lime);
+            transform: translateY(-3px);
+        }
+
+    .fitness-home .membership {
+        background: #042629;
+        padding: 88px 0;
+    }
+
+    .fitness-home .plan {
+        text-align: center;
+    }
+
+        .fitness-home .plan h2 {
+            color: var(--escath-lime);
+            margin: 22px 0;
+        }
+
+        .fitness-home .plan.featured {
+            border: 2px solid var(--escath-lime);
+            background: #105256;
+        }
+
+    .fitness-home > footer {
+        background: #021c1e;
+        color: #adc7c4;
+        padding: 22px;
+    }
+
 @media (max-width: 991.98px) {
-  .custom-navbar { padding: 10px 0; }
-  .custom-navbar .navbar-nav { gap: 6px; padding: 18px 0; }
-  .custom-navbar .nav-item.ms-3 { margin-left: 0 !important; }
-  .custom-navbar .btn-register { display: block; text-align: center; }
-  .fitness-home .hero { min-height: 0; padding: 55px 0 65px; }
+    .custom-navbar {
+        padding: 10px 0;
+    }
+
+        .custom-navbar .navbar-nav {
+            gap: 6px;
+            padding: 18px 0;
+        }
+
+        .custom-navbar .nav-item.ms-3 {
+            margin-left: 0 !important;
+        }
+
+        .custom-navbar .btn-register {
+            display: block;
+            text-align: center;
+        }
+
+    .fitness-home .hero {
+        min-height: 0;
+        padding: 55px 0 65px;
+    }
 }
+
 @media (max-width: 575.98px) {
-  .fitness-home .hero { padding: 36px 0 55px; }
-  .fitness-home .hero-image { height: 215px; border-radius: 14px; }
-  .fitness-home .hero h1 { font-size: 2.55rem; }
-  .fitness-home .stats { justify-content: flex-start; gap: 24px; }
-  .fitness-home .services, .fitness-home .membership { padding: 52px 0; }
-  .fitness-home .service-card, .fitness-home .plan { padding: 25px; }
+    .fitness-home .hero {
+        padding: 36px 0 55px;
+    }
+
+    .fitness-home .hero-image {
+        height: 215px;
+        border-radius: 14px;
+    }
+
+    .fitness-home .hero h1 {
+        font-size: 2.55rem;
+    }
+
+    .fitness-home .stats {
+        justify-content: flex-start;
+        gap: 24px;
+    }
+
+    .fitness-home .services, .fitness-home .membership {
+        padding: 52px 0;
+    }
+
+    .fitness-home .service-card, .fitness-home .plan {
+        padding: 25px;
+    }
 }
 
 
 /* ================================================================
    ESCATH ETAPA 2 - INICIO PUBLICO UNICAMENTE
-   No cambia las reglas ni el funcionamiento de otras pantallas.
+  
    ================================================================ */
-.fitness-home.escath-home{background:#f6f8f6;color:#0b2829}
-.escath-home .escath-hero{min-height:0;display:block;padding:clamp(52px,7vw,112px) 0 88px;background:radial-gradient(circle at 76% 26%,#126063 0%,transparent 43%),linear-gradient(115deg,#031e21,#063c40 72%,#05282b)}
-.escath-home .escath-hero-row{min-height:525px}
-.escath-home .escath-hero-copy{position:relative;z-index:1}
-.escath-home .escath-eyebrow,.escath-home .escath-overline{font-size:.73rem;font-weight:850;letter-spacing:.16em}
-.escath-home .escath-eyebrow{color:#b8dbd7;display:flex;align-items:center;gap:10px;margin-bottom:25px}
-.escath-home .escath-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c8fa14;box-shadow:0 0 0 5px rgba(200,250,20,.12)}
-.escath-home .hero h1{max-width:630px;font-weight:900;font-size:clamp(3rem,5vw,5.35rem);line-height:1.04;letter-spacing:-.055em;margin:0 0 25px;color:white}
-.escath-home .hero h1 span{display:block;color:#c8fa14}
-.escath-home .hero p{max-width:515px;font-size:1.07rem;line-height:1.75;color:#cde0dc;margin-bottom:29px}
-.escath-home .hero .btn-main{display:inline-flex;align-items:center;gap:27px;padding:15px 22px;border-radius:9px;background:#c8fa14;color:#042528;font-weight:850;text-decoration:none;border:none}
-.escath-home .hero .btn-main:hover{background:#e0ff69;color:#042528}
-.escath-home .escath-hero-note{margin-top:52px;color:#8fbdb6;font-size:.72rem;letter-spacing:.18em;font-weight:800}
-.escath-home .escath-hero-visual{position:relative;max-width:625px;margin-left:auto;padding-bottom:65px}
-.escath-home .hero-image{margin:0;width:100%;height:clamp(310px,34vw,510px);border:0;border-radius:18px;overflow:hidden;box-shadow:0 24px 65px rgba(0,0,0,.3)}
-.escath-home .hero-image img{width:100%;height:100%;border-radius:0;object-fit:cover;object-position:center}
-.escath-home .hero-card{position:absolute;left:7%;right:7%;bottom:0;margin:0;padding:23px 29px 26px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(4,38,42,.96);box-shadow:0 14px 30px rgba(0,0,0,.3)}
-.escath-home .escath-card-top{display:flex;align-items:center;justify-content:space-between;letter-spacing:.16em;font-size:.73rem;font-weight:900;color:white}
-.escath-home .escath-card-top span:last-child{color:#c8fa14;font-size:1rem}
-.escath-home .stats{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.escath-home .stats>div{min-width:0}
-.escath-home .stats strong{display:block;font-size:clamp(1.25rem,2.5vw,2rem);color:#c8fa14;line-height:1.2}
-.escath-home .stats span{display:block;font-size:.8rem;color:#c7dad7;margin-top:5px}
-.escath-home .services{padding:90px 12px}
-.escath-home .escath-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:35px}
-.escath-home .escath-overline{display:block;color:#077f6a;margin-bottom:10px}
-.escath-home .services h2,.escath-home .membership h2{margin:0;text-align:left;color:#09292b;font-weight:900;letter-spacing:-.04em;font-size:clamp(2rem,3.5vw,3rem)}
-.escath-home .escath-section-head>p{max-width:260px;color:#526b6c;margin:0}
-.escath-home .service-card{height:100%;margin:0;background:#fff;border:1px solid #e2e9e6;border-radius:15px;padding:32px;color:#09292b;box-shadow:0 8px 30px rgba(10,48,46,.04)}
-.escath-home .service-card:hover{border-color:#73a82d;transform:translateY(-3px)}
-.escath-home .escath-card-number{font-size:.68rem;font-weight:850;letter-spacing:.12em;color:#66877f}
-.escath-home .escath-service-icon{display:flex;align-items:center;justify-content:center;width:51px;height:51px;margin:27px 0 19px;border-radius:13px;background:#e9f7c1;color:#173f30;font-size:2rem}
-.escath-home .service-card h4{color:#09292b;font-size:1.28rem;font-weight:850;margin-bottom:12px}
-.escath-home .service-card p{color:#637879;line-height:1.65;margin:0}
-.escath-home .membership{background:#eaf0ed;padding:85px 0 100px}
-.escath-home .plan{height:100%;margin:0;padding:33px;background:white;color:#153133;border:1px solid #d9e3df;border-radius:15px;text-align:left}
-.escath-home .plan.featured{background:#07383b;border:2px solid #c8fa14;color:white}
-.escath-home .escath-plan-label{color:#56816d;display:block;font-size:.7rem;font-weight:900;letter-spacing:.15em;margin-bottom:24px}
-.escath-home .plan.featured .escath-plan-label{color:#c8fa14}
-.escath-home .plan h3{font-size:1.4rem;font-weight:850}
-.escath-home .plan h2{color:#083537;font-size:2.6rem;margin:15px 0;text-align:left}
-.escath-home .plan.featured h2{color:#c8fa14}
-.escath-home .plan p{color:#6b8280;margin:0}
-.escath-home .plan.featured p{color:#c8dbd7}
-.escath-home>footer{background:#052326;padding:24px;text-align:center;color:#c8d9d7}
-.escath-home>footer p{margin:0}
-@media(max-width:991.98px){.escath-home .escath-hero{padding:65px 0 76px}.escath-home .escath-hero-row{min-height:0}.escath-home .escath-hero-visual{max-width:750px;margin:0}.escath-home .escath-section-head{align-items:start}}
-@media(max-width:575.98px){.escath-home .escath-hero{padding:39px 0 59px}.escath-home .hero h1{font-size:clamp(2.65rem,11vw,3.45rem)}.escath-home .escath-hero-note{margin-top:29px}.escath-home .hero-image{height:285px}.escath-home .hero-card{left:4%;right:4%;padding:18px}.escath-home .stats{gap:7px}.escath-home .stats span{font-size:.72rem}.escath-home .services{padding:62px 12px}.escath-home .membership{padding:62px 0}.escath-home .escath-section-head{display:block}.escath-home .escath-section-head>p{margin-top:14px}}
+.fitness-home.escath-home {
+    background: #f6f8f6;
+    color: #0b2829
+}
+
+.escath-home .escath-hero {
+    min-height: 0;
+    display: block;
+    padding: clamp(52px,7vw,112px) 0 88px;
+    background: radial-gradient(circle at 76% 26%,#126063 0%,transparent 43%),linear-gradient(115deg,#031e21,#063c40 72%,#05282b)
+}
+
+.escath-home .escath-hero-row {
+    min-height: 525px
+}
+
+.escath-home .escath-hero-copy {
+    position: relative;
+    z-index: 1
+}
+
+.escath-home .escath-eyebrow, .escath-home .escath-overline {
+    font-size: .73rem;
+    font-weight: 850;
+    letter-spacing: .16em
+}
+
+.escath-home .escath-eyebrow {
+    color: #b8dbd7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px
+}
+
+.escath-home .escath-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c8fa14;
+    box-shadow: 0 0 0 5px rgba(200,250,20,.12)
+}
+
+.escath-home .hero h1 {
+    max-width: 630px;
+    font-weight: 900;
+    font-size: clamp(3rem,5vw,5.35rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    margin: 0 0 25px;
+    color: white
+}
+
+    .escath-home .hero h1 span {
+        display: block;
+        color: #c8fa14
+    }
+
+.escath-home .hero p {
+    max-width: 515px;
+    font-size: 1.07rem;
+    line-height: 1.75;
+    color: #cde0dc;
+    margin-bottom: 29px
+}
+
+.escath-home .hero .btn-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 27px;
+    padding: 15px 22px;
+    border-radius: 9px;
+    background: #c8fa14;
+    color: #042528;
+    font-weight: 850;
+    text-decoration: none;
+    border: none
+}
+
+    .escath-home .hero .btn-main:hover {
+        background: #e0ff69;
+        color: #042528
+    }
+
+.escath-home .escath-hero-note {
+    margin-top: 52px;
+    color: #8fbdb6;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    font-weight: 800
+}
+
+.escath-home .escath-hero-visual {
+    position: relative;
+    max-width: 625px;
+    margin-left: auto;
+    padding-bottom: 65px
+}
+
+.escath-home .hero-image {
+    margin: 0;
+    width: 100%;
+    height: clamp(310px,34vw,510px);
+    border: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 65px rgba(0,0,0,.3)
+}
+
+    .escath-home .hero-image img {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        object-fit: cover;
+        object-position: center
+    }
+
+.escath-home .hero-card {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: 0;
+    margin: 0;
+    padding: 23px 29px 26px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 15px;
+    background: rgba(4,38,42,.96);
+    box-shadow: 0 14px 30px rgba(0,0,0,.3)
+}
+
+.escath-home .escath-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: .16em;
+    font-size: .73rem;
+    font-weight: 900;
+    color: white
+}
+
+    .escath-home .escath-card-top span:last-child {
+        color: #c8fa14;
+        font-size: 1rem
+    }
+
+.escath-home .stats {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px
+}
+
+    .escath-home .stats > div {
+        min-width: 0
+    }
+
+    .escath-home .stats strong {
+        display: block;
+        font-size: clamp(1.25rem,2.5vw,2rem);
+        color: #c8fa14;
+        line-height: 1.2
+    }
+
+    .escath-home .stats span {
+        display: block;
+        font-size: .8rem;
+        color: #c7dad7;
+        margin-top: 5px
+    }
+
+.escath-home .services {
+    padding: 90px 12px
+}
+
+.escath-home .escath-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 35px
+}
+
+.escath-home .escath-overline {
+    display: block;
+    color: #077f6a;
+    margin-bottom: 10px
+}
+
+.escath-home .services h2, .escath-home .membership h2 {
+    margin: 0;
+    text-align: left;
+    color: #09292b;
+    font-weight: 900;
+    letter-spacing: -.04em;
+    font-size: clamp(2rem,3.5vw,3rem)
+}
+
+.escath-home .escath-section-head > p {
+    max-width: 260px;
+    color: #526b6c;
+    margin: 0
+}
+
+.escath-home .service-card {
+    height: 100%;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #e2e9e6;
+    border-radius: 15px;
+    padding: 32px;
+    color: #09292b;
+    box-shadow: 0 8px 30px rgba(10,48,46,.04)
+}
+
+    .escath-home .service-card:hover {
+        border-color: #73a82d;
+        transform: translateY(-3px)
+    }
+
+.escath-home .escath-card-number {
+    font-size: .68rem;
+    font-weight: 850;
+    letter-spacing: .12em;
+    color: #66877f
+}
+
+.escath-home .escath-service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 51px;
+    height: 51px;
+    margin: 27px 0 19px;
+    border-radius: 13px;
+    background: #e9f7c1;
+    color: #173f30;
+    font-size: 2rem
+}
+
+.escath-home .service-card h4 {
+    color: #09292b;
+    font-size: 1.28rem;
+    font-weight: 850;
+    margin-bottom: 12px
+}
+
+.escath-home .service-card p {
+    color: #637879;
+    line-height: 1.65;
+    margin: 0
+}
+
+.escath-home .membership {
+    background: #eaf0ed;
+    padding: 85px 0 100px
+}
+
+.escath-home .plan {
+    height: 100%;
+    margin: 0;
+    padding: 33px;
+    background: white;
+    color: #153133;
+    border: 1px solid #d9e3df;
+    border-radius: 15px;
+    text-align: left
+}
+
+    .escath-home .plan.featured {
+        background: #07383b;
+        border: 2px solid #c8fa14;
+        color: white
+    }
+
+.escath-home .escath-plan-label {
+    color: #56816d;
+    display: block;
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: .15em;
+    margin-bottom: 24px
+}
+
+.escath-home .plan.featured .escath-plan-label {
+    color: #c8fa14
+}
+
+.escath-home .plan h3 {
+    font-size: 1.4rem;
+    font-weight: 850
+}
+
+.escath-home .plan h2 {
+    color: #083537;
+    font-size: 2.6rem;
+    margin: 15px 0;
+    text-align: left
+}
+
+.escath-home .plan.featured h2 {
+    color: #c8fa14
+}
+
+.escath-home .plan p {
+    color: #6b8280;
+    margin: 0
+}
+
+.escath-home .plan.featured p {
+    color: #c8dbd7
+}
+
+.escath-home > footer {
+    background: #052326;
+    padding: 24px;
+    text-align: center;
+    color: #c8d9d7
+}
+
+    .escath-home > footer p {
+        margin: 0
+    }
+
+@media(max-width:991.98px) {
+    .escath-home .escath-hero {
+        padding: 65px 0 76px
+    }
+
+    .escath-home .escath-hero-row {
+        min-height: 0
+    }
+
+    .escath-home .escath-hero-visual {
+        max-width: 750px;
+        margin: 0
+    }
+
+    .escath-home .escath-section-head {
+        align-items: start
+    }
+}
+
+@media(max-width:575.98px) {
+    .escath-home .escath-hero {
+        padding: 39px 0 59px
+    }
+
+    .escath-home .hero h1 {
+        font-size: clamp(2.65rem,11vw,3.45rem)
+    }
+
+    .escath-home .escath-hero-note {
+        margin-top: 29px
+    }
+
+    .escath-home .hero-image {
+        height: 285px
+    }
+
+    .escath-home .hero-card {
+        left: 4%;
+        right: 4%;
+        padding: 18px
+    }
+
+    .escath-home .stats {
+        gap: 7px
+    }
+
+        .escath-home .stats span {
+            font-size: .72rem
+        }
+
+    .escath-home .services {
+        padding: 62px 12px
+    }
+
+    .escath-home .membership {
+        padding: 62px 0
+    }
+
+    .escath-home .escath-section-head {
+        display: block
+    }
+
+        .escath-home .escath-section-head > p {
+            margin-top: 14px
+        }
+}
+
+/* ====================================================
+   AJUSTE FINAL: PORTADA PÚBLICA ESCATH
+   Solo se activa cuando existe .escath-home.
+   ==================================================== */
+body:has(.escath-home) {
+    background: #062829 !important;
+}
+
+    /* Evita que los contenedores compartidos limiten el ancho del inicio. */
+    body:has(.escath-home) main,
+    body:has(.escath-home) main.container,
+    body:has(.escath-home) main.container-fluid,
+    body:has(.escath-home) main > .container,
+    body:has(.escath-home) main > .container-fluid,
+    body:has(.escath-home) .container:has(> .escath-home),
+    body:has(.escath-home) .container-fluid:has(> .escath-home) {
+        max-width: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+/* El contenedor del contenido sí mantiene márgenes internos cómodos. */
+.escath-home {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    background: #062829;
+}
+
+    .escath-home .escath-hero {
+        width: 100%;
+        margin: 0;
+    }
+
+        .escath-home .escath-hero h1,
+        .escath-home .escath-hero h1:not(.text-dark) {
+            color: #ffffff !important;
+        }
+
+            .escath-home .escath-hero h1 span {
+                color: #c8fa14 !important;
+            }
+
+    .escath-home .escath-hero-visual {
+        width: 100%;
+    }
+
+    .escath-home .hero-image {
+        max-width: 100%;
+    }
