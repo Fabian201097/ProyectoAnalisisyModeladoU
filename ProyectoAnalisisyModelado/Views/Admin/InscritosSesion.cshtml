@@ -1,0 +1,61 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.InscritosSesionViewModel
+@{
+    ViewData["Title"] = "Inscritos";
+    var confirmados = Model.Inscritos.Count(i => i.CuentaCupo);
+}
+
+<div class="container py-4" style="max-width: 900px">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Inscritos – @Model.Actividad</h2>
+            <p class="text-secondary mb-0">
+                @Model.Inicio.ToString("dd/MM/yyyy HH:mm") – @Model.Fin.ToString("HH:mm")
+                · Cupos: @confirmados / @Model.CupoMaximo
+            </p>
+        </div>
+        <a asp-controller="Admin" asp-action="SesionesActividad" asp-route-id="@Model.ActividadId"
+           class="btn btn-outline-warning">← Clases</a>
+    </div>
+
+    <div class="card bg-black border-warning shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr class="text-warning">
+                            <th scope="col">#</th>
+                            <th scope="col">Cliente</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Fecha de inscripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Inscritos.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-secondary">Todavía no hay inscripciones.</td></tr>
+                        }
+                        else
+                        {
+                            var n = 0;
+                            @foreach (var inscrito in Model.Inscritos)
+                            {
+                                n++;
+                                <tr>
+                                    <td>@n</td>
+                                    <td><strong>@inscrito.Cliente</strong></td>
+                                    <td>
+                                        <span class="badge @(inscrito.CuentaCupo ? "bg-success" : inscrito.EsListaEspera ? "bg-warning text-dark" : "bg-secondary")">
+                                            @inscrito.Estado
+                                        </span>
+                                    </td>
+                                    <td>@inscrito.FechaInscripcion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

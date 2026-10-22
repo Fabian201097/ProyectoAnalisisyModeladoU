@@ -1,0 +1,141 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.CitaDetalleAdminViewModel
+@{
+    ViewData["Title"] = "Detalle de cita";
+    var puedeReasignar = !Model.EsEstadoFinal && Model.Inicio > DateTime.Now;
+}
+
+<div class="container py-4" style="max-width: 900px">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="fw-bold mb-0">Cita #@Model.CitaId</h2>
+        <a asp-controller="Admin" asp-action="Citas" class="btn btn-outline-warning">← Citas</a>
+    </div>
+
+    @if (TempData["CitaOk"] is string ok)
+    {
+        <div class="alert alert-success" role="status">@ok</div>
+    }
+    @if (TempData["CitaError"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+
+    <!-- DATOS -->
+    <div class="card bg-black text-light border-warning shadow mb-4">
+        <div class="card-body p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Cliente</dt>
+                <dd class="col-sm-9">@Model.Cliente</dd>
+
+                <dt class="col-sm-3">Colaborador</dt>
+                <dd class="col-sm-9">@Model.Colaborador</dd>
+
+                <dt class="col-sm-3">Servicio</dt>
+                <dd class="col-sm-9">@Model.Servicio</dd>
+
+                <dt class="col-sm-3">Fecha y hora</dt>
+                <dd class="col-sm-9">@Model.Inicio.ToString("dd/MM/yyyy HH:mm") – @Model.Fin.ToString("HH:mm")</dd>
+
+                <dt class="col-sm-3">Estado</dt>
+                <dd class="col-sm-9">
+                    <span class="badge @(Model.EsEstadoFinal ? "bg-secondary" : "bg-success")">@Model.Estado</span>
+                </dd>
+
+                @if (!string.IsNullOrWhiteSpace(Model.ObservacionCliente))
+                {
+                    <dt class="col-sm-3">Observación del cliente</dt>
+                    <dd class="col-sm-9">@Model.ObservacionCliente</dd>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.MotivoCancelacion))
+                {
+                    <dt class="col-sm-3">Motivo de cancelación</dt>
+                    <dd class="col-sm-9">@Model.MotivoCancelacion</dd>
+                }
+            </dl>
+        </div>
+    </div>
+
+    <!-- ACCIONES -->
+    @if (!Model.EsEstadoFinal)
+    {
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card bg-black text-light border-warning shadow h-100">
+                    <div class="card-body p-4">
+                        <h5 class="text-warning">Cambiar estado</h5>
+                        <form asp-controller="Admin" asp-action="CambiarEstadoCita" method="post"
+                              onsubmit="return confirm('¿Confirmas el cambio de estado de la cita?');">
+                            <input type="hidden" name="citaId" value="@Model.CitaId" />
+
+                            <div class="mb-3">
+                                <label for="nuevoEstadoId" class="form-label">Nuevo estado</label>
+                                <select id="nuevoEstadoId" name="nuevoEstadoId" asp-items="Model.EstadosDisponibles"
+                                        class="form-select" required></select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="motivo" class="form-label">Motivo (obligatorio al cancelar)</label>
+                                <textarea id="motivo" name="motivo" class="form-control" rows="2" maxlength="500"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warning">Guardar estado</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card bg-black text-light border-warning shadow h-100">
+                    <div class="card-body p-4">
+                        <h5 class="text-warning">Reasignar colaborador</h5>
+                        <p class="text-secondary">Pasa la cita a otro colaborador que esté disponible a esa hora.</p>
+                        @if (puedeReasignar)
+                        {
+                            <a asp-controller="Admin" asp-action="ReasignarCita" asp-route-id="@Model.CitaId"
+                               class="btn btn-outline-warning">Reasignar</a>
+                        }
+                        else
+                        {
+                            <p class="text-secondary mb-0">La cita ya comenzó, no se puede reasignar.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- HISTORIAL -->
+    <div class="card bg-black border-warning shadow">
+        <div class="card-body">
+            <h5 class="text-warning mb-3">Historial</h5>
+            <div class="table-responsive">
+                <table class="table table-dark table-sm align-middle mb-0">
+                    <thead>
+                        <tr class="text-warning">
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Usuario</th>
+                            <th scope="col">Observación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Historial.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-secondary">Sin movimientos registrados.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var h in Model.Historial)
+                            {
+                                <tr>
+                                    <td class="text-nowrap">@h.Fecha.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@h.Estado</td>
+                                    <td>@(h.Usuario ?? "—")</td>
+                                    <td>@(h.Observacion ?? "—")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

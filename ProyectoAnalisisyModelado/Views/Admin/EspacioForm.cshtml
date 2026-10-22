@@ -1,0 +1,56 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.EspacioFormViewModel
+@{
+    var esNuevo = Model.EspacioId == 0;
+    ViewData["Title"] = esNuevo ? "Nuevo espacio" : "Editar espacio";
+}
+
+<div class="container py-4" style="max-width: 720px">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+        <a asp-controller="Admin" asp-action="Horarios" class="btn btn-outline-warning">← Horarios</a>
+    </div>
+
+    <div class="card bg-black text-light border-warning shadow">
+        <div class="card-body p-4">
+            <form method="post" asp-controller="Admin" asp-action="@(esNuevo ? "CrearEspacio" : "EditarEspacio")">
+                <input type="hidden" asp-for="EspacioId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label"></label>
+                    <input asp-for="Nombre" class="form-control" maxlength="100" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Descripcion" class="form-label"></label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="2" maxlength="300"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CapacidadMaxima" class="form-label"></label>
+                    <input asp-for="CapacidadMaxima" type="number" min="1" max="1000" class="form-control" />
+                    <span asp-validation-for="CapacidadMaxima" class="text-danger"></span>
+                    <div class="form-text text-secondary">El cupo de una clase no podrá superar esta capacidad.</div>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="Activo" class="form-check-input" style="accent-color: #ffc107;" />
+                    <label asp-for="Activo" class="form-check-label"></label>
+                    <span asp-validation-for="Activo" class="text-danger d-block"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-warning">Guardar</button>
+                    <a asp-controller="Admin" asp-action="Horarios" class="btn btn-outline-light">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

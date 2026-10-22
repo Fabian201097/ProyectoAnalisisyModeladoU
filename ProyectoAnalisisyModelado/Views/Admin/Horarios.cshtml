@@ -1,432 +1,166 @@
-﻿@{
+﻿@model ProyectoAnalisisyModelado.ViewModels.HorariosAdminViewModel
+@{
     ViewData["Title"] = "Horarios";
 }
 
-<!-- HEADER -->
-
-<div class="d-flex justify-content-between align-items-center mb-5">
-
-    <div>
-
-        <h2 class="fw-bold mb-1">
-            Gestión de Horarios
-        </h2>
-
-        <p class="text-secondary mb-0">
-            Administra los horarios de servicios y espacios disponibles.
-        </p>
-
-    </div>
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-
-        ← Volver al Panel
-
-    </a>
-
-</div>
-
-<!-- RESUMEN -->
-
-<div class="alert alert-warning text-dark shadow mb-5">
-
-    <h4 class="fw-bold">
-        Planificación semanal
-    </h4>
-
-    <p class="mb-1">
-        Espacios activos:
-        <strong>4</strong>
-    </p>
-
-    <p class="mb-0">
-        Horarios configurados:
-        <strong>3</strong>
-    </p>
-
-</div>
-
-<!-- HORARIOS -->
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-
-    <div>
-
-        <h3 class="mb-1">
-            Horarios de servicios
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Consulta y administra los horarios de cada espacio.
-        </p>
-
-    </div>
-
-    <button class="btn btn-warning"
-            onclick="abrirModal()">
-
-        + Nuevo Horario
-
-    </button>
-
-</div>
-
-<!-- TABLA -->
-
-<div class="card bg-black border-warning shadow">
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
-
-                <thead>
-
-                    <tr class="text-warning">
-
-                        <th>ID</th>
-
-                        <th>Espacio</th>
-
-                        <th>Día</th>
-
-                        <th>Hora Inicio</th>
-
-                        <th>Hora Fin</th>
-
-                        <th>Estado</th>
-
-                        <th class="text-center">
-                            Acciones
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <!-- HORARIO 1 -->
-
-                    <tr>
-
-                        <td>1</td>
-
-                        <td>
-                            <strong>Sala de Yoga</strong>
-                        </td>
-
-                        <td>
-                            Lunes a Viernes
-                        </td>
-
-                        <td>
-                            6:00 AM
-                        </td>
-
-                        <td>
-                            9:00 PM
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Disponible
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1"
-                                    onclick="verHorario()">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1"
-                                    onclick="editarHorario()">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger"
-                                    onclick="eliminarHorario()">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- HORARIO 2 -->
-
-                    <tr>
-
-                        <td>2</td>
-
-                        <td>
-                            <strong>Área de Cross Training</strong>
-                        </td>
-
-                        <td>
-                            Lunes, Miércoles y Viernes
-                        </td>
-
-                        <td>
-                            5:00 PM
-                        </td>
-
-                        <td>
-                            8:00 PM
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Disponible
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- HORARIO 3 -->
-
-                    <tr>
-
-                        <td>3</td>
-
-                        <td>
-                            <strong>Piscina</strong>
-                        </td>
-
-                        <td>
-                            Fines de Semana
-                        </td>
-
-                        <td>
-                            8:00 AM
-                        </td>
-
-                        <td>
-                            4:00 PM
-                        </td>
-
-                        <td>
-                            <span class="badge bg-danger">
-                                Mantenimiento
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Gestión de Horarios</h2>
+            <p class="text-secondary mb-0">Configura los espacios físicos y los horarios de atención de los colaboradores.</p>
         </div>
-
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-warning">← Volver al Panel</a>
     </div>
 
-</div>
+    @if (TempData["HorariosOk"] is string ok)
+    {
+        <div class="alert alert-success" role="status">@ok</div>
+    }
+    @if (TempData["HorariosError"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
 
-<!-- MODAL -->
-
-<div class="modal fade"
-     id="horarioModal"
-     tabindex="-1"
-     aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content bg-dark text-white border-warning">
-
-            <div class="modal-header border-warning">
-
-                <h5 class="modal-title text-warning">
-                    Horario
-                </h5>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
-            </div>
-
-            <div class="modal-body">
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Espacio
-                    </label>
-
-                    <select id="espacioHorario" class="form-select">
-                        <option>Sala de Yoga</option>
-                        <option>Área de Cross Training</option>
-                        <option>Piscina</option>
-                        <option>Sala de Spinning</option>
-                    </select>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Días
-                    </label>
-
-                    <input type="text"
-                           id="diasHorario"
-                           class="form-control"
-                           placeholder="Ej. Lunes a Viernes">
-
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-
-                        <label class="form-label">
-                            Hora Inicio
-                        </label>
-
-                        <input type="time"
-                               id="inicioHorario"
-                               class="form-control">
-
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-
-                        <label class="form-label">
-                            Hora Fin
-                        </label>
-
-                        <input type="time"
-                               id="finHorario"
-                               class="form-control">
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="modal-footer border-warning">
-
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Cancelar
-                </button>
-
-                <button type="button"
-                        class="btn btn-warning"
-                        onclick="guardarHorario()">
-                    Guardar
-                </button>
-
-            </div>
-
+    <!-- ESPACIOS -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-1">Espacios físicos</h3>
+            <p class="text-secondary mb-0">Salas y áreas donde se realizan las clases.</p>
         </div>
-
+        <a asp-controller="Admin" asp-action="CrearEspacio" class="btn btn-warning">+ Nuevo espacio</a>
     </div>
 
+    <div class="card bg-black border-warning shadow mb-5">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr class="text-warning">
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Capacidad</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Espacios.Any())
+                        {
+                            <tr><td colspan="5" class="text-center text-secondary">Todavía no hay espacios registrados.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var espacio in Model.Espacios)
+                            {
+                                <tr>
+                                    <td><strong>@espacio.Nombre</strong></td>
+                                    <td>@(string.IsNullOrWhiteSpace(espacio.Descripcion) ? "—" : espacio.Descripcion)</td>
+                                    <td>@(espacio.CapacidadMaxima?.ToString() ?? "—")</td>
+                                    <td>
+                                        <span class="badge @(espacio.Activo ? "bg-success" : "bg-secondary")">
+                                            @(espacio.Activo ? "Activo" : "Inactivo")
+                                        </span>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <a asp-controller="Admin" asp-action="EditarEspacio" asp-route-id="@espacio.EspacioId"
+                                           class="btn btn-sm btn-outline-warning me-1">Editar</a>
+                                        <form asp-controller="Admin" asp-action="CambiarEstadoEspacio" asp-route-id="@espacio.EspacioId"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('¿@(espacio.Activo ? "Desactivar" : "Activar") este espacio?');">
+                                            <button type="submit" class="btn btn-sm @(espacio.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                                                @(espacio.Activo ? "Desactivar" : "Activar")
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- HORARIOS DE COLABORADORES -->
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+            <h3 class="mb-1">Horarios de colaboradores</h3>
+            <p class="text-secondary mb-0">Días y horas en que cada colaborador atiende sus servicios.</p>
+        </div>
+        <a asp-controller="Admin" asp-action="CrearHorario" class="btn btn-warning">+ Nuevo horario</a>
+    </div>
+
+    <form method="get" asp-controller="Admin" asp-action="Horarios" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <label asp-for="ColaboradorId" class="form-label">Filtrar por colaborador</label>
+            <select asp-for="ColaboradorId" asp-items="Model.Colaboradores" class="form-select">
+                <option value="">Todos</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-warning">Filtrar</button>
+            <a asp-controller="Admin" asp-action="Horarios" class="btn btn-outline-light">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="card bg-black border-warning shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr class="text-warning">
+                            <th scope="col">Colaborador</th>
+                            <th scope="col">Día</th>
+                            <th scope="col">Horario</th>
+                            <th scope="col">Vigencia</th>
+                            <th scope="col">Servicios</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Horarios.Any())
+                        {
+                            <tr><td colspan="7" class="text-center text-secondary">No hay horarios configurados.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var h in Model.Horarios)
+                            {
+                                <tr>
+                                    <td><strong>@h.Colaborador</strong></td>
+                                    <td>@h.Dia</td>
+                                    <td class="text-nowrap">@(h.HoraInicio.ToString(@"hh\:mm")) – @(h.HoraFin.ToString(@"hh\:mm"))</td>
+                                    <td class="text-nowrap">
+                                        @(h.VigenteDesde?.ToString("dd/MM/yyyy") ?? "Sin inicio")
+                                        →
+                                        @(h.VigenteHasta?.ToString("dd/MM/yyyy") ?? "Sin fin")
+                                    </td>
+                                    <td>@h.Servicios</td>
+                                    <td>
+                                        <span class="badge @(h.Activo ? "bg-success" : "bg-secondary")">
+                                            @(h.Activo ? "Activo" : "Inactivo")
+                                        </span>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <a asp-controller="Admin" asp-action="EditarHorario" asp-route-id="@h.HorarioColaboradorId"
+                                           class="btn btn-sm btn-outline-warning me-1">Editar</a>
+                                        <form asp-controller="Admin" asp-action="CambiarEstadoHorario" asp-route-id="@h.HorarioColaboradorId"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('¿@(h.Activo ? "Desactivar" : "Activar") este horario?');">
+                                            <button type="submit" class="btn btn-sm @(h.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                                                @(h.Activo ? "Desactivar" : "Activar")
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
-
-@section Scripts {
-
-    <script>
-
-        // Abrir modal para nuevo horario
-        function abrirModal() {
-
-            document.getElementById("diasHorario").value = "";
-            document.getElementById("inicioHorario").value = "";
-            document.getElementById("finHorario").value = "";
-
-            new bootstrap.Modal(
-                document.getElementById("horarioModal")
-            ).show();
-        }
-
-        // Editar horario existente
-        function editarHorario() {
-
-            document.getElementById("diasHorario").value = "Lunes a Viernes";
-            document.getElementById("inicioHorario").value = "06:00";
-            document.getElementById("finHorario").value = "21:00";
-
-            new bootstrap.Modal(
-                document.getElementById("horarioModal")
-            ).show();
-        }
-
-        // Guardar horario
-        function guardarHorario() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Horario guardado!",
-                text: "El horario se guardó correctamente.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-        // Ver horario
-        function verHorario() {
-
-            Swal.fire({
-                icon: "info",
-                title: "Sala de Yoga",
-                text: "Lunes a Viernes | 6:00 AM - 9:00 PM",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-        // Eliminar horario
-        function eliminarHorario() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Horario eliminado!",
-                text: "El horario fue eliminado correctamente.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-    </script>
-
-}

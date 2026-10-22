@@ -1,0 +1,80 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.HorarioFormViewModel
+@{
+    var esNuevo = Model.HorarioColaboradorId == 0;
+    ViewData["Title"] = esNuevo ? "Nuevo horario" : "Editar horario";
+}
+
+<div class="container py-4" style="max-width: 720px">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">@ViewData["Title"]</h2>
+        <a asp-controller="Admin" asp-action="Horarios" class="btn btn-outline-warning">← Horarios</a>
+    </div>
+
+    <div class="card bg-black text-light border-warning shadow">
+        <div class="card-body p-4">
+            <form method="post" asp-controller="Admin" asp-action="@(esNuevo ? "CrearHorario" : "EditarHorario")">
+                <input type="hidden" asp-for="HorarioColaboradorId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ColaboradorId" class="form-label"></label>
+                    <select asp-for="ColaboradorId" asp-items="Model.Colaboradores" class="form-select">
+                        <option value="">Seleccioná un colaborador...</option>
+                    </select>
+                    <span asp-validation-for="ColaboradorId" class="text-danger"></span>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label asp-for="DiaSemana" class="form-label"></label>
+                        <select asp-for="DiaSemana" asp-items="Model.Dias" class="form-select">
+                            <option value="">Día...</option>
+                        </select>
+                        <span asp-validation-for="DiaSemana" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="HoraInicio" class="form-label"></label>
+                        <input asp-for="HoraInicio" asp-format="{0:hh\:mm}" type="time" class="form-control" />
+                        <span asp-validation-for="HoraInicio" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="HoraFin" class="form-label"></label>
+                        <input asp-for="HoraFin" asp-format="{0:hh\:mm}" type="time" class="form-control" />
+                        <span asp-validation-for="HoraFin" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="VigenteDesde" class="form-label"></label>
+                        <input asp-for="VigenteDesde" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+                        <span asp-validation-for="VigenteDesde" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="VigenteHasta" class="form-label"></label>
+                        <input asp-for="VigenteHasta" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+                        <span asp-validation-for="VigenteHasta" class="text-danger"></span>
+                    </div>
+                    <div class="col-12 form-text text-secondary">
+                        Deja las fechas vacías si el horario no tiene límite de vigencia.
+                    </div>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="Activo" class="form-check-input" style="accent-color: #ffc107;" />
+                    <label asp-for="Activo" class="form-check-label"></label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-warning">Guardar</button>
+                    <a asp-controller="Admin" asp-action="Horarios" class="btn btn-outline-light">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

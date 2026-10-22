@@ -10,7 +10,7 @@ using ProyectoAnalisisyModelado.ViewModels;
 namespace ProyectoAnalisisyModelado.Controllers
 {
     [Authorize(Roles = "Administrador")]
-    public class AdminController : Controller
+    public partial class AdminController : Controller
     {
         private readonly UserManager<IdentityUser> _userManager;
         private readonly AppDbContext _context;
@@ -82,10 +82,6 @@ namespace ProyectoAnalisisyModelado.Controllers
             return View();
         }
         public IActionResult Horarios()
-        {
-            return View();
-        }
-        public IActionResult Actividades()
         {
             return View();
         }

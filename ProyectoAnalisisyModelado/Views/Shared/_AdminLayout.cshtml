@@ -65,13 +65,17 @@
 
                 </a>
 
-                <a class="btn btn-outline-danger"
-                   asp-controller="Home"
-                   asp-action="Index">
+                <a class="btn btn-outline-warning me-2"
+                   asp-controller="Cuenta"
+                   asp-action="Sesiones">
 
-                    Cerrar sesión
+                    🔐 Mi sesión
 
                 </a>
+
+                <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+                </form>
 
             </div>
 

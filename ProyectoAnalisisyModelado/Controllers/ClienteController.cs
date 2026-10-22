@@ -8,7 +8,7 @@ using ProyectoAnalisisyModelado.Models;
 
 namespace ProyectoAnalisisyModelado.Controllers
 {
-    public class ClienteController : Controller
+    public partial class ClienteController : Controller
     {
         private readonly AppDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;

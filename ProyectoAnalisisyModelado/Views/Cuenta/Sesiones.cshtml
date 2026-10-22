@@ -1,0 +1,71 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.MiSesionViewModel
+@{
+    ViewData["Title"] = "Mi sesión";
+
+    // Esta pantalla la usan los tres roles, cada uno con su propio menú.
+    Layout = User.IsInRole("Administrador") ? "_AdminLayout"
+           : User.IsInRole("Colaborador") ? "_ColaboradorLayout"
+           : "_ClienteLayout";
+}
+
+<div class="container py-4" style="max-width: 820px">
+    <h2 class="fw-bold mb-1">Mi sesión</h2>
+    <p class="text-secondary mb-4">Controla dónde está abierta tu cuenta.</p>
+
+    @if (TempData["SesionOk"] is string ok)
+    {
+        <div class="alert alert-success" role="status">@ok</div>
+    }
+    @if (TempData["SesionError"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+
+    <div class="card bg-black text-light border-warning shadow mb-4">
+        <div class="card-body p-4">
+            <h5 class="text-warning mb-3">Sesión actual</h5>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Cuenta</dt>
+                <dd class="col-sm-8">@Model.Correo</dd>
+
+                <dt class="col-sm-4">Rol</dt>
+                <dd class="col-sm-8">@Model.Roles</dd>
+
+                <dt class="col-sm-4">Inicio de esta sesión</dt>
+                <dd class="col-sm-8">@(Model.InicioSesion?.ToString("dd/MM/yyyy HH:mm") ?? "—")</dd>
+
+                <dt class="col-sm-4">Vence</dt>
+                <dd class="col-sm-8">
+                    @(Model.ExpiraSesion?.ToString("dd/MM/yyyy HH:mm") ?? "—")
+                    @if (Model.Persistente)
+                    {
+                        <span class="badge bg-secondary ms-1">Recordarme</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="card bg-black text-light border-warning shadow">
+        <div class="card-body p-4">
+            <h5 class="text-warning mb-3">Cerrar sesiones</h5>
+
+            <p class="text-secondary">
+                Si iniciaste sesión en un dispositivo que ya no usas, o sospechas que alguien más
+                accedió a tu cuenta, puedes cerrar todas las demás sesiones. Esta sesión se mantiene abierta.
+            </p>
+
+            <form asp-controller="Cuenta" asp-action="CerrarOtrasSesiones" method="post"
+                  onsubmit="return confirm('¿Cerrar la sesión en todos tus otros dispositivos?');"
+                  class="mb-3">
+                <button type="submit" class="btn btn-warning">Cerrar las demás sesiones</button>
+            </form>
+
+            <hr class="border-secondary" />
+
+            <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post">
+                <button type="submit" class="btn btn-outline-danger">Cerrar sesión en este dispositivo</button>
+            </form>
+        </div>
+    </div>
+</div>

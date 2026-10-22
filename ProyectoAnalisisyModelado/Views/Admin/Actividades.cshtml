@@ -1,444 +1,83 @@
-﻿@{
-    ViewData["Title"] = "Actividades Grupales";
+﻿@model List<ProyectoAnalisisyModelado.ViewModels.ActividadListadoViewModel>
+@{
+    ViewData["Title"] = "Actividades";
 }
 
-<!-- HEADER -->
-
-<div class="d-flex justify-content-between align-items-center mb-5">
-
-    <div>
-
-        <h2 class="fw-bold mb-1">
-            Actividades Grupales
-        </h2>
-
-        <p class="text-secondary mb-0">
-            Crea y administra las actividades grupales y controla sus cupos.
-        </p>
-
-    </div>
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-
-        ← Volver al Panel
-
-    </a>
-
-</div>
-
-<!-- RESUMEN -->
-
-<div class="alert alert-warning text-dark shadow mb-5">
-
-    <h4 class="fw-bold">
-        Estado de la oferta
-    </h4>
-
-    <p class="mb-1">
-        Actividades activas:
-        <strong>3</strong>
-    </p>
-
-    <p class="mb-0">
-        Cupos disponibles hoy:
-        <strong>18</strong>
-    </p>
-
-</div>
-
-<!-- ACTIVIDADES -->
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-
-    <div>
-
-        <h3 class="mb-1">
-            Actividades programadas
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Administra la información y los cupos de cada actividad.
-        </p>
-
-    </div>
-
-    <button class="btn btn-warning"
-            onclick="abrirModal()">
-
-        + Nueva Actividad
-
-    </button>
-
-</div>
-
-<!-- TABLA -->
-
-<div class="card bg-black border-warning shadow">
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
-
-                <thead>
-
-                    <tr class="text-warning">
-
-                        <th>ID</th>
-
-                        <th>Actividad</th>
-
-                        <th>Instructor</th>
-
-                        <th>Horario</th>
-
-                        <th>Cupo Máximo</th>
-
-                        <th>Inscritos</th>
-
-                        <th>Estado</th>
-
-                        <th class="text-center">
-                            Acciones
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <!-- ACTIVIDAD 1 -->
-
-                    <tr>
-
-                        <td>1</td>
-
-                        <td>
-                            <strong>Yoga Matutino</strong>
-                        </td>
-
-                        <td>
-                            Ana Solís
-                        </td>
-
-                        <td>
-                            L-V, 6:00 AM
-                        </td>
-
-                        <td>
-                            15
-                        </td>
-
-                        <td>
-                            9
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Cupo Disponible
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1"
-                                    onclick="verActividad()">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1"
-                                    onclick="editarActividad()">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger"
-                                    onclick="eliminarActividad()">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- ACTIVIDAD 2 -->
-
-                    <tr>
-
-                        <td>2</td>
-
-                        <td>
-                            <strong>Cross Training</strong>
-                        </td>
-
-                        <td>
-                            Diego Castro
-                        </td>
-
-                        <td>
-                            L-M-V, 5:00 PM
-                        </td>
-
-                        <td>
-                            20
-                        </td>
-
-                        <td>
-                            20
-                        </td>
-
-                        <td>
-                            <span class="badge bg-danger">
-                                Cupo Lleno
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                    <!-- ACTIVIDAD 3 -->
-
-                    <tr>
-
-                        <td>3</td>
-
-                        <td>
-                            <strong>Spinning</strong>
-                        </td>
-
-                        <td>
-                            Laura Jiménez
-                        </td>
-
-                        <td>
-                            Sábados, 9:00 AM
-                        </td>
-
-                        <td>
-                            12
-                        </td>
-
-                        <td>
-                            3
-                        </td>
-
-                        <td>
-                            <span class="badge bg-warning text-dark">
-                                Últimos Cupos
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
+<div class="container py-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Actividades y Clases Grupales</h2>
+            <p class="text-secondary mb-0">Crea actividades y programa las clases a las que se inscriben los clientes.</p>
         </div>
-
-    </div>
-
-</div>
-
-<!-- MODAL -->
-
-<div class="modal fade"
-     id="actividadModal"
-     tabindex="-1"
-     aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content bg-dark text-white border-warning">
-
-            <div class="modal-header border-warning">
-
-                <h5 class="modal-title text-warning">
-                    Actividad Grupal
-                </h5>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
-            </div>
-
-            <div class="modal-body">
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Nombre de la actividad
-                    </label>
-
-                    <input type="text"
-                           id="nombreActividad"
-                           class="form-control"
-                           placeholder="Ej. Pilates">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Instructor
-                    </label>
-
-                    <input type="text"
-                           id="instructorActividad"
-                           class="form-control"
-                           placeholder="Nombre del instructor">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Horario
-                    </label>
-
-                    <input type="text"
-                           id="horarioActividad"
-                           class="form-control"
-                           placeholder="Ej. L-V, 7:00 AM">
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Cupo máximo
-                    </label>
-
-                    <input type="number"
-                           id="cupoActividad"
-                           class="form-control"
-                           placeholder="Ej. 15">
-
-                </div>
-
-            </div>
-
-            <div class="modal-footer border-warning">
-
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Cancelar
-                </button>
-
-                <button type="button"
-                        class="btn btn-warning"
-                        onclick="guardarActividad()">
-                    Guardar
-                </button>
-
-            </div>
-
+        <div class="d-flex gap-2">
+            <a asp-controller="Admin" asp-action="CrearActividad" class="btn btn-warning">+ Nueva actividad</a>
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-warning">← Volver al Panel</a>
         </div>
-
     </div>
 
+    @if (TempData["ActividadesOk"] is string ok)
+    {
+        <div class="alert alert-success" role="status">@ok</div>
+    }
+    @if (TempData["ActividadesError"] is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+
+    <div class="card bg-black border-warning shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr class="text-warning">
+                            <th scope="col">Actividad</th>
+                            <th scope="col">Descripción</th>
+                            <th scope="col">Duración</th>
+                            <th scope="col">Clases próximas</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col" class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr><td colspan="6" class="text-center text-secondary">Todavía no hay actividades registradas.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var actividad in Model)
+                            {
+                                <tr>
+                                    <td><strong>@actividad.Nombre</strong></td>
+                                    <td>@(string.IsNullOrWhiteSpace(actividad.Descripcion) ? "—" : actividad.Descripcion)</td>
+                                    <td>@(actividad.DuracionMinutos.HasValue ? $"{actividad.DuracionMinutos} min" : "—")</td>
+                                    <td>@actividad.SesionesProgramadas</td>
+                                    <td>
+                                        <span class="badge @(actividad.Activo ? "bg-success" : "bg-secondary")">
+                                            @(actividad.Activo ? "Activa" : "Inactiva")
+                                        </span>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <a asp-controller="Admin" asp-action="SesionesActividad" asp-route-id="@actividad.ActividadId"
+                                           class="btn btn-sm btn-outline-info me-1">Clases</a>
+                                        <a asp-controller="Admin" asp-action="EditarActividad" asp-route-id="@actividad.ActividadId"
+                                           class="btn btn-sm btn-outline-warning me-1">Editar</a>
+                                        <form asp-controller="Admin" asp-action="CambiarEstadoActividad" asp-route-id="@actividad.ActividadId"
+                                              method="post" class="d-inline"
+                                              onsubmit="return confirm('¿@(actividad.Activo ? "Desactivar" : "Activar") esta actividad?');">
+                                            <button type="submit" class="btn btn-sm @(actividad.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                                                @(actividad.Activo ? "Desactivar" : "Activar")
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
-
-@section Scripts {
-
-    <script>
-
-        // Abrir modal para nueva actividad
-        function abrirModal() {
-
-            document.getElementById("nombreActividad").value = "";
-            document.getElementById("instructorActividad").value = "";
-            document.getElementById("horarioActividad").value = "";
-            document.getElementById("cupoActividad").value = "";
-
-            new bootstrap.Modal(
-                document.getElementById("actividadModal")
-            ).show();
-        }
-
-        // Editar actividad existente
-        function editarActividad() {
-
-            document.getElementById("nombreActividad").value = "Yoga Matutino";
-            document.getElementById("instructorActividad").value = "Ana Solís";
-            document.getElementById("horarioActividad").value = "L-V, 6:00 AM";
-            document.getElementById("cupoActividad").value = "15";
-
-            new bootstrap.Modal(
-                document.getElementById("actividadModal")
-            ).show();
-        }
-
-        // Guardar actividad
-        function guardarActividad() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Actividad guardada!",
-                text: "La actividad se guardó correctamente.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-        // Ver actividad
-        function verActividad() {
-
-            Swal.fire({
-                icon: "info",
-                title: "Yoga Matutino",
-                text: "Instructor: Ana Solís | Cupo: 9/15 | Horario: L-V, 6:00 AM",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-        // Eliminar actividad
-        function eliminarActividad() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Actividad eliminada!",
-                text: "La actividad fue eliminada correctamente.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-    </script>
-
-}

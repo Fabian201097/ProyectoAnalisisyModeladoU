@@ -38,6 +38,11 @@
                 Ingresa tus credenciales para continuar.
             </p>
 
+            @if (TempData["MensajeLogin"] is string mensajeLogin)
+            {
+                <div class="alert alert-success" role="status">@mensajeLogin</div>
+            }
+
             <form asp-controller="Cuenta"
                   asp-action="Login"
                   asp-route-returnUrl="@ViewData["ReturnUrl"]"
@@ -106,6 +111,15 @@
                         Recordarme
                     </label>
 
+                </div>
+
+                <!-- OLVIDÉ MI CONTRASEÑA -->
+                <div class="text-end mb-3">
+                    <a asp-controller="Cuenta"
+                       asp-action="RecuperarPassword"
+                       class="small text-warning">
+                        ¿Olvidaste tu contraseña?
+                    </a>
                 </div>
 
                 <!-- BOTÓN INGRESAR -->

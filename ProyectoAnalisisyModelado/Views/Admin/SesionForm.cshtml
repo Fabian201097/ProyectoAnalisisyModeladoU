@@ -1,0 +1,90 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.SesionFormViewModel
+@{
+    var esNueva = Model.SesionActividadId == 0;
+    ViewData["Title"] = esNueva ? "Programar clase" : "Editar clase";
+}
+
+<div class="container py-4" style="max-width: 820px">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">@ViewData["Title"]</h2>
+            <p class="text-secondary mb-0">@Model.ActividadNombre</p>
+        </div>
+        <a asp-controller="Admin" asp-action="SesionesActividad" asp-route-id="@Model.ActividadId"
+           class="btn btn-outline-warning">← Clases</a>
+    </div>
+
+    <div class="card bg-black text-light border-warning shadow">
+        <div class="card-body p-4">
+            <form method="post" asp-controller="Admin" asp-action="@(esNueva ? "CrearSesion" : "EditarSesion")">
+                <input type="hidden" asp-for="SesionActividadId" />
+                <input type="hidden" asp-for="ActividadId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label asp-for="FechaHoraInicio" class="form-label"></label>
+                        <input asp-for="FechaHoraInicio" asp-format="{0:yyyy-MM-ddTHH\:mm}" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="FechaHoraInicio" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="FechaHoraFin" class="form-label"></label>
+                        <input asp-for="FechaHoraFin" asp-format="{0:yyyy-MM-ddTHH\:mm}" type="datetime-local" class="form-control" />
+                        <span asp-validation-for="FechaHoraFin" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                        <label asp-for="EspacioId" class="form-label"></label>
+                        <select asp-for="EspacioId" asp-items="Model.Espacios" class="form-select">
+                            <option value="">Sin espacio asignado</option>
+                        </select>
+                        <span asp-validation-for="EspacioId" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="CupoMaximo" class="form-label"></label>
+                        <input asp-for="CupoMaximo" type="number" min="1" max="500" class="form-control" />
+                        <span asp-validation-for="CupoMaximo" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ResponsableId" class="form-label"></label>
+                    <select asp-for="ResponsableId" asp-items="Model.Colaboradores" class="form-select">
+                        <option value="">Seleccioná al instructor...</option>
+                    </select>
+                    <span asp-validation-for="ResponsableId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ApoyoIds" class="form-label"></label>
+                    <select asp-for="ApoyoIds" asp-items="Model.Colaboradores" class="form-select" multiple size="4"></select>
+                    <span asp-validation-for="ApoyoIds" class="text-danger"></span>
+                    <div class="form-text text-secondary">Opcional. Mantén Ctrl (o Cmd) para elegir varios.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Observacion" class="form-label"></label>
+                    <textarea asp-for="Observacion" class="form-control" rows="2" maxlength="500"></textarea>
+                    <span asp-validation-for="Observacion" class="text-danger"></span>
+                </div>
+
+                <p class="text-secondary small">
+                    Al guardar se comprueba que el espacio y los instructores estén libres en ese horario.
+                </p>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-warning">Guardar</button>
+                    <a asp-controller="Admin" asp-action="SesionesActividad" asp-route-id="@Model.ActividadId"
+                       class="btn btn-outline-light">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
