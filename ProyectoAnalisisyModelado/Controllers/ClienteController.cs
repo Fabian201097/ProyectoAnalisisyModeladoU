@@ -21,11 +21,26 @@ namespace ProyectoAnalisisyModelado.Controllers
             _userManager = userManager;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            // Mostrar el nombre real del cliente que inició sesión.
+            var usuarioId = _userManager.GetUserId(User);
+            string? nombreCliente = null;
+
+            if (!string.IsNullOrEmpty(usuarioId))
+            {
+                nombreCliente = await _context.Personas
+                    .AsNoTracking()
+                    .Where(p => p.UsuarioId == usuarioId && p.Activo)
+                    .Select(p => p.Nombre)
+                    .FirstOrDefaultAsync();
+            }
+
+            ViewBag.NombreCliente = string.IsNullOrWhiteSpace(nombreCliente)
+                ? "Cliente"
+                : nombreCliente.Trim();
 
             return View();
-
         }
         public IActionResult Consultas()
         {
