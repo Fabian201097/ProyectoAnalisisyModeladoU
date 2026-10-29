@@ -1,5 +1,6 @@
 @model ProyectoAnalisisyModelado.ViewModels.ActividadesClienteViewModel
 @{
+<<<<<<< Updated upstream
     ViewData["Title"] = "Actividades";
 }
 
@@ -130,3 +131,216 @@
         </div>
     }
 </div>
+=======
+    ViewData["Title"] = "Actividades y clases grupales";
+    var actividades = Model.Sesiones.Select(s => s.Actividad).Where(a => !string.IsNullOrWhiteSpace(a)).Distinct().OrderBy(a => a).ToList();
+}
+
+<div class="wh-activities" id="whActivities">
+    <aside class="wh-side" aria-label="Navegación de actividades">
+        <nav class="wh-side-links" aria-label="Navegación del cliente">
+            <a asp-controller="Cliente" asp-action="Index" class="wh-side-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg><span>Inicio</span>
+            </a>
+            <a asp-controller="Cliente" asp-action="Actividades" class="wh-side-link is-current" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg><span>Actividades</span>
+            </a>
+            <a href="#mis-inscripciones" class="wh-side-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6M17 14a6 6 0 0 1 5 6"/></svg><span>Mis reservas</span>
+            </a>
+            <a asp-controller="Cliente" asp-action="Perfil" class="wh-side-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Perfil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="wh-activities-content">
+        <header class="wh-activities-hero">
+            <div class="wh-hero-inner">
+                <h1>Actividades y <span>Clases Grupales</span></h1>
+                <p>Inscríbete en las próximas clases. Si una clase está llena, puedes entrar a la lista de espera.</p>
+            </div>
+            <img class="wh-hero-image" src="~/images/wh-actividades-hero.png" alt="" aria-hidden="true" />
+        </header>
+
+        <div class="wh-content-inner">
+            @if (TempData["ActividadOk"] is string ok)
+            {
+                <div class="wh-flash wh-flash-success alert alert-dismissible fade show" role="status">
+                    <span class="wh-flash-symbol" aria-hidden="true">✓</span>
+                    <span>@ok</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar mensaje"></button>
+                </div>
+            }
+            @if (TempData["ActividadError"] is string error)
+            {
+                <div class="wh-flash wh-flash-error alert alert-dismissible fade show" role="alert">
+                    <span class="wh-flash-symbol" aria-hidden="true">!</span>
+                    <span>@error</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar mensaje"></button>
+                </div>
+            }
+
+            <section class="wh-section" id="mis-inscripciones" aria-labelledby="wh-inscripciones-title">
+                <div class="wh-section-head wh-panel-heading">
+                    <div class="wh-heading-title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18M7 15h4"/></svg>
+                        <h2 id="wh-inscripciones-title">Mis inscripciones</h2>
+                    </div>
+                    <span class="wh-count">@Model.MisInscripciones.Count @(Model.MisInscripciones.Count == 1 ? "inscripción" : "inscripciones")</span>
+                </div>
+                <div class="wh-enroll-panel">
+                    <div class="wh-table-scroll">
+                        <table class="wh-enroll-table">
+                            <thead>
+                                <tr><th scope="col">Actividad</th><th scope="col">Fecha y hora</th><th scope="col">Estado</th><th scope="col">Acción</th></tr>
+                            </thead>
+                            <tbody>
+                                @if (!Model.MisInscripciones.Any())
+                                {
+                                    <tr><td colspan="4" class="wh-empty-table">Todavía no tienes inscripciones próximas. Explora las clases disponibles más abajo.</td></tr>
+                                }
+                                else
+                                {
+                                    @foreach (var inscripcion in Model.MisInscripciones)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="wh-enroll-name"><span class="wh-enroll-icon" aria-hidden="true">✦</span><strong>@inscripcion.Actividad</strong></div>
+                                            </td>
+                                            <td>
+                                                <div class="wh-date-block">
+                                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>
+                                                    <span>@inscripcion.Inicio.ToString("dd/MM/yyyy")<small>@inscripcion.Inicio.ToString("HH:mm") – @inscripcion.Fin.ToString("HH:mm")</small></span>
+                                                </div>
+                                            </td>
+                                            <td><span class="wh-status @(inscripcion.EsListaEspera ? "wh-status-wait" : "wh-status-confirmed")"><i aria-hidden="true"></i>@inscripcion.Estado</span></td>
+                                            <td>
+                                                <form asp-controller="Cliente" asp-action="CancelarInscripcion" method="post"
+                                                      onsubmit="return confirm('¿Cancelar tu inscripción a esta clase?');">
+                                                    <input type="hidden" name="inscripcionId" value="@inscripcion.InscripcionActividadId" />
+                                                    <button type="submit" class="wh-cancel-button">
+                                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v7M14 11v7M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+                                                        Cancelar
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="wh-section wh-upcoming" id="proximas-clases" aria-labelledby="wh-proximas-title">
+                <div class="wh-section-head wh-upcoming-heading">
+                    <div class="wh-heading-title">
+                        <svg class="wh-lime-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>
+                        <div><h2 id="wh-proximas-title">Próximas clases</h2><p>Explora las próximas actividades y reserva tu espacio.</p></div>
+                    </div>
+                    @if (actividades.Count > 1)
+                    {
+                        <div class="wh-filter-field">
+                            <label for="whActivityFilter">Filtrar por actividad</label>
+                            <select id="whActivityFilter" aria-label="Filtrar por actividad">
+                                <option value="">Todas</option>
+                                @foreach (var actividad in actividades)
+                                {
+                                    <option value="@actividad">@actividad</option>
+                                }
+                            </select>
+                        </div>
+                    }
+                </div>
+
+                @if (!Model.Sesiones.Any())
+                {
+                    <div class="wh-empty-classes">
+                        <span class="wh-empty-mark" aria-hidden="true">▧</span>
+                        <h3>Pronto tendremos más clases</h3>
+                        <p>En este momento no hay sesiones futuras disponibles para inscribirse. Regresa más adelante para conocer las nuevas fechas.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="wh-class-grid" id="whClassGrid">
+                        @foreach (var sesion in Model.Sesiones)
+                        {
+                            var nombre = sesion.Actividad ?? string.Empty;
+                            var esFuerza = nombre.Contains("cross", StringComparison.OrdinalIgnoreCase) || nombre.Contains("fuerza", StringComparison.OrdinalIgnoreCase);
+                            var esYoga = nombre.Contains("yoga", StringComparison.OrdinalIgnoreCase);
+                            var esPilates = nombre.Contains("pilates", StringComparison.OrdinalIgnoreCase);
+                            var esCardio = nombre.Contains("zumba", StringComparison.OrdinalIgnoreCase) || nombre.Contains("baile", StringComparison.OrdinalIgnoreCase) || nombre.Contains("cardio", StringComparison.OrdinalIgnoreCase);
+                            var imagen = esFuerza ? "~/images/wh-clase-crossfit.png" : esYoga ? "~/images/wh-clase-yoga.png" : esPilates ? "~/images/wh-clase-pilates.png" : esCardio ? "~/images/wh-clase-zumba.png" : "~/images/portada-escath.png";
+                            var categoria = esFuerza ? "Fuerza" : esYoga ? "Bienestar" : esPilates ? "Movilidad" : esCardio ? "Cardio" : "Entrenamiento";
+                            var estilo = esFuerza ? "fuerza" : esYoga ? "yoga" : esPilates ? "pilates" : esCardio ? "cardio" : "general";
+                            <article class="wh-class-card @(sesion.YaInscrito ? "is-registered" : "")" data-activity="@sesion.Actividad">
+                                <div class="wh-class-cover wh-cover-@estilo">
+                                    <img src="@Url.Content(imagen)" alt="" loading="lazy" />
+                                    @if (estilo == "general") { <span class="wh-cover-label">@categoria</span> }
+                                </div>
+                                <div class="wh-class-body">
+                                    <h3>@sesion.Actividad</h3>
+                                    @if (!string.IsNullOrWhiteSpace(sesion.Descripcion))
+                                    {
+                                        <p class="wh-class-description">@sesion.Descripcion</p>
+                                    }
+                                    <div class="wh-class-details">
+                                        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>@sesion.Instructor</span></div>
+                                        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg><span>@sesion.Inicio.ToString("dd/MM/yyyy")<small>@sesion.Inicio.ToString("HH:mm") – @sesion.Fin.ToString("HH:mm")</small></span></div>
+                                        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6M17 14a6 6 0 0 1 5 6"/></svg>
+                                            @if (sesion.Llena) { <span class="wh-full-label">Sin cupos disponibles</span> }
+                                            else { <span>@sesion.CuposDisponibles de @sesion.CupoMaximo cupos disponibles</span> }
+                                        </div>
+                                        <div class="wh-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-13a7 7 0 0 0-14 0c0 6.8 7 13 7 13z"/><circle cx="12" cy="9" r="2"/></svg><span>@sesion.Espacio</span></div>
+                                    </div>
+                                    <div class="wh-class-action">
+                                        @if (sesion.YaInscrito)
+                                        {
+                                            <div class="wh-already @(sesion.EnListaEspera ? "wh-waiting" : "")" role="status">
+                                                <span aria-hidden="true">✓</span> @(sesion.EnListaEspera ? "Estás en la lista de espera" : "Ya estás inscrito/a")
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <form asp-controller="Cliente" asp-action="Inscribirse" method="post">
+                                                <input type="hidden" name="sesionId" value="@sesion.SesionActividadId" />
+                                                <button type="submit" class="wh-join-button @(sesion.Llena ? "is-waitlist" : "")">
+                                                    @(sesion.Llena ? "Unirme a lista de espera" : "Inscribirme")
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                    <div class="wh-filter-empty" id="whNoFilteredClasses" hidden>No hay clases disponibles para esta actividad.</div>
+                }
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+    (() => {
+        const filter = document.getElementById('whActivityFilter');
+        const cards = [...document.querySelectorAll('#whClassGrid .wh-class-card')];
+        const noResults = document.getElementById('whNoFilteredClasses');
+        if (!filter || !cards.length) return;
+        filter.addEventListener('change', () => {
+            let visible = 0;
+            for (const card of cards) {
+                const show = !filter.value || card.dataset.activity === filter.value;
+                card.hidden = !show;
+                if (show) visible++;
+            }
+            if (noResults) noResults.hidden = visible !== 0;
+        });
+    })();
+    </script>
+}
+>>>>>>> Stashed changes

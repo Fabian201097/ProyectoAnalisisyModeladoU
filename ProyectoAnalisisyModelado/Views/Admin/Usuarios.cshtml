@@ -1,4 +1,5 @@
 @model ProyectoAnalisisyModelado.ViewModels.UsuariosAdminViewModel
+<<<<<<< Updated upstream
 @{
     ViewData["Title"] = "Administración de usuarios";
 }
@@ -74,3 +75,37 @@
         </div>
     </div>
 </div>
+=======
+@{ ViewData["Title"] = "Administración de usuarios"; }
+<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
+<main class="wh-admpage wh-admpage-usuarios escath-view">
+<header class="wh-ap-hero wh-ap-hero-usuarios">
+    <div class="wh-ap-hero-content">
+        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
+        <h1>Administración de usuarios</h1>
+        <p>Consultá las cuentas registradas en Wellness Hub.</p>
+        
+    </div>
+    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
+    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
+</header>
+@if (TempData["UsuarioActualizado"] is string mensaje) { <div class="alert alert-success" role="status">@mensaje</div> }
+<form method="get" asp-controller="Admin" asp-action="Usuarios" class="wh-ap-searchbar">
+    <div class="wh-ap-search-symbol" aria-hidden="true">⌕</div>
+    <div class="wh-ap-field-grow"><label for="buscar">Buscar por nombre o correo</label><input id="buscar" type="search" name="buscar" value="@Model.Buscar" maxlength="150" class="form-control" placeholder="Nombre o correo del usuario" /></div>
+    <button type="submit" class="btn wh-ap-btn-lime">⌕ &nbsp; Buscar</button>
+    <a asp-controller="Admin" asp-action="Usuarios" class="btn wh-ap-btn-outline">Limpiar</a>
+</form>
+<div class="wh-ap-surface wh-ap-users-panel"><div class="wh-ap-table-top"><span class="wh-ap-counter-icon">♧</span> Usuarios encontrados: <strong>@Model.Usuarios.Count</strong></div>
+<div class="table-responsive"><table class="table wh-ap-table align-middle"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Teléfono</th><th>Estado</th><th>Acción</th></tr></thead><tbody>
+@if (!Model.Usuarios.Any()) { <tr><td colspan="6" class="wh-ap-empty">No se encontraron usuarios.</td></tr> }
+else {
+@foreach (var usuario in Model.Usuarios) {
+    <tr><td><div class="wh-ap-person"><span class="wh-ap-avatar">@(string.IsNullOrWhiteSpace(usuario.NombreMostrar) ? "U" : usuario.NombreMostrar.Trim().Substring(0,1).ToUpperInvariant())</span><strong>@usuario.NombreMostrar</strong></div></td>
+    <td>@usuario.Correo</td><td>@usuario.Roles</td><td>@(string.IsNullOrWhiteSpace(usuario.Telefono) ? "—" : usuario.Telefono)</td><td><span class="wh-ap-state">@usuario.Estado</span></td>
+    <td><a asp-controller="Admin" asp-action="EditarUsuario" asp-route-id="@usuario.UsuarioId" class="btn wh-ap-btn-small">✎ &nbsp; Ver / Editar</a></td></tr>
+}}
+</tbody></table></div></div>
+</main>
+<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
+>>>>>>> Stashed changes

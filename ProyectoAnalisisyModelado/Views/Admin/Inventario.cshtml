@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 @{
     ViewData["Title"] = "Inventario";
 }
@@ -16,72 +17,20 @@
             Administra el inventario de productos e insumos.
         </p>
 
+=======
+@{ ViewData["Title"] = "Gestión de Inventario"; }
+<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
+<main class="wh-admpage wh-admpage-inventario escath-view"><header class="wh-ap-hero wh-ap-hero-inventario">
+    <div class="wh-ap-hero-content">
+        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
+        <h1>Gestión de Inventario</h1>
+        <p>Administrá el inventario de productos e insumos.</p>
+        <span class="wh-ap-demo-note">Vista demostrativa · datos de ejemplo</span>
+>>>>>>> Stashed changes
     </div>
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-
-        ← Volver al Panel
-
-    </a>
-
-</div>
-
-<!-- RESUMEN -->
-
-<div class="alert alert-warning text-dark shadow mb-5">
-
-    <h4 class="fw-bold">
-        Estado del inventario
-    </h4>
-
-    <p class="mb-1">
-        Productos registrados:
-        <strong>4</strong>
-    </p>
-
-    <p class="mb-0">
-        Productos con stock bajo:
-        <strong>1</strong>
-    </p>
-
-</div>
-
-<!-- INVENTARIO -->
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-
-    <div>
-
-        <h3 class="mb-1">
-            Productos e insumos
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Consulta y administra las existencias disponibles.
-        </p>
-
-    </div>
-
-    <button class="btn btn-warning"
-            onclick="abrirModal()">
-
-        + Nuevo Producto
-
-    </button>
-
-</div>
-
-<!-- TABLA -->
-
-<div class="card bg-black border-warning shadow">
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
+    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
+    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
+</header><div class="wh-ap-metrics"><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">⬡</span><div><strong>4</strong><small>Productos de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">▱</span><div><strong>1</strong><small>Con stock bajo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">!</span><div><strong>0</strong><small>Sin stock</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">≡</span><div><strong>3</strong><small>Categorías de ejemplo</small></div></div></div><div class="wh-ap-section-title"><div><h2>Productos e insumos</h2><p>Consultá las existencias de ejemplo.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="abrirModal()">＋ Nuevo producto</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input class="form-control" type="search" data-wh-search="wh-inventario-table" aria-label="Buscar en la tabla" placeholder="Buscar por nombre, categoría o descripción..." /></label><select class="form-select wh-ap-filter-select" data-wh-status="wh-inventario-table" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Suficiente</option><option>Stock Bajo</option></select><button type="button" class="btn wh-ap-btn-outline" data-wh-clear="wh-inventario-table">Limpiar filtros</button></div><div class="table-responsive"><table id="wh-inventario-table" class="table wh-ap-table align-middle">
 
                 <thead>
 
@@ -298,15 +247,8 @@
 
                 </tbody>
 
-            </table>
-
-        </div>
-
-    </div>
-
-</div>
-
-<!-- MODAL -->
+            </table></div></div></main>
+<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
 
 <div class="modal fade"
      id="productoModal"

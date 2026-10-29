@@ -1,50 +1,138 @@
 @{
-    ViewData["Title"] = "Panel Cliente";
+    ViewData["Title"] = "Panel administrativo";
 }
 
+<div class="wh-admin-home">
+    <section class="wh-admin-hero" aria-labelledby="wh-admin-hero-title">
+        <div class="wh-admin-hero-content">
+            <div class="wh-admin-kicker"><span class="wh-admin-kicker-dot"></span> PANEL ADMINISTRATIVO</div>
+            <h1 id="wh-admin-hero-title">Tu gimnasio,<br /><span>en orden.</span></h1>
+            <p>Administrá personas, actividades, horarios y servicios desde un solo lugar.</p>
+            <div class="wh-admin-hero-actions">
+                <a asp-controller="Admin" asp-action="Actividades" class="wh-admin-primary-action">
+                    Gestionar actividades <svg class="wh-icon"><use href="#wh-i-arrow" /></svg>
+                </a>
+                <a asp-controller="Admin" asp-action="Usuarios" class="wh-admin-secondary-action">
+                    Ver usuarios <svg class="wh-icon"><use href="#wh-i-arrow" /></svg>
+                </a>
+            </div>
+        </div>
+        <div class="wh-admin-hero-art" aria-hidden="true">
+            <div class="wh-admin-orbit wh-admin-orbit-one"></div>
+            <div class="wh-admin-orbit wh-admin-orbit-two"></div>
+            <div class="wh-admin-hero-mark">WH<span>.</span></div>
+            <div class="wh-admin-hero-tag"><span></span> Gestión centralizada</div>
+        </div>
+    </section>
 
+<<<<<<< Updated upstream
 <div class="client-panel escath-view">
+=======
+    <section class="wh-admin-section" aria-labelledby="wh-admin-quick-heading">
+        <div class="wh-admin-section-head">
+            <div>
+                <span class="wh-admin-section-eyebrow">ACCESOS RÁPIDOS</span>
+                <h2 id="wh-admin-quick-heading">Lo más importante</h2>
+            </div>
+            <p>Tus herramientas principales, a un clic.</p>
+        </div>
+        <div class="wh-admin-quick-grid">
+            <a asp-controller="Admin" asp-action="Usuarios" class="wh-admin-quick-card">
+                <span class="wh-admin-card-symbol wh-admin-card-symbol-lime"><svg class="wh-icon"><use href="#wh-i-users" /></svg></span>
+                <span class="wh-admin-quick-copy"><strong>Clientes y usuarios</strong><small>Consultar y administrar cuentas</small></span>
+                <svg class="wh-icon wh-admin-card-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Actividades" class="wh-admin-quick-card">
+                <span class="wh-admin-card-symbol wh-admin-card-symbol-blue"><svg class="wh-icon"><use href="#wh-i-activity" /></svg></span>
+                <span class="wh-admin-quick-copy"><strong>Actividades y clases</strong><small>Organizar sesiones y cupos</small></span>
+                <svg class="wh-icon wh-admin-card-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Horarios" class="wh-admin-quick-card">
+                <span class="wh-admin-card-symbol wh-admin-card-symbol-purple"><svg class="wh-icon"><use href="#wh-i-clock" /></svg></span>
+                <span class="wh-admin-quick-copy"><strong>Horarios y espacios</strong><small>Coordinar la disponibilidad</small></span>
+                <svg class="wh-icon wh-admin-card-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Citas" class="wh-admin-quick-card">
+                <span class="wh-admin-card-symbol wh-admin-card-symbol-coral"><svg class="wh-icon"><use href="#wh-i-calendar" /></svg></span>
+                <span class="wh-admin-quick-copy"><strong>Citas</strong><small>Ver y gestionar reservas</small></span>
+                <svg class="wh-icon wh-admin-card-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+        </div>
+    </section>
+>>>>>>> Stashed changes
 
+    <section class="wh-admin-section wh-admin-tools" aria-labelledby="wh-admin-tools-heading">
+        <div class="wh-admin-section-head">
+            <div>
+                <span class="wh-admin-section-eyebrow">ORGANIZÁ TU TRABAJO</span>
+                <h2 id="wh-admin-tools-heading">Áreas de gestión</h2>
+            </div>
+            <p>Todo lo que necesitás, sin recorrer listas interminables.</p>
+        </div>
+        <div class="wh-admin-tools-grid">
+            <a asp-controller="Admin" asp-action="Membresia" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-card" /></svg></span>
+                <strong>Membresías</strong><small>Planes y renovaciones</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Pagos" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-card" /></svg></span>
+                <strong>Pagos</strong><small>Movimientos y cobros</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Facturacion" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-receipt" /></svg></span>
+                <strong>Facturación</strong><small>Facturas y comprobantes</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Colaboradores" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-person" /></svg></span>
+                <strong>Colaboradores</strong><small>Gestión del personal</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Inventario" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-box" /></svg></span>
+                <strong>Inventario</strong><small>Productos e insumos</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Evaluaciones" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-star" /></svg></span>
+                <strong>Evaluaciones</strong><small>Opiniones y valoraciones</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="PlanesNutricionales" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-leaf" /></svg></span>
+                <strong>Planes nutricionales</strong><small>Administrar planes</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Promocionesadmin" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-gift" /></svg></span>
+                <strong>Promociones</strong><small>Ofertas y descuentos</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Consultas" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-chat" /></svg></span>
+                <strong>Consultas</strong><small>Atención a usuarios</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Notificaciones" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-bell" /></svg></span>
+                <strong>Notificaciones</strong><small>Alertas del sistema</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="Dashboard" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-chart" /></svg></span>
+                <strong>Reportes operativos</strong><small>Resumen y reportes</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+            <a asp-controller="Admin" asp-action="SesionesUsuarios" class="wh-admin-tool-card">
+                <span class="wh-admin-tool-icon"><svg class="wh-icon"><use href="#wh-i-shield" /></svg></span>
+                <strong>Sesiones de usuarios</strong><small>Control de accesos</small><svg class="wh-icon wh-admin-tool-arrow"><use href="#wh-i-arrow" /></svg>
+            </a>
+        </div>
+    </section>
 
-    <!-- HEADER -->
-
-    <div class="client-header">
-
+    <section class="wh-admin-extra" aria-labelledby="wh-admin-extra-heading">
         <div>
-            <h1>
-                Hola, <span>Juan Admin</span>
-            </h1>
-
-            <p>
-                Espacio Administrativo de Wellness Hub.
-            </p>
+            <span class="wh-admin-section-eyebrow">OTROS ACCESOS</span>
+            <h2 id="wh-admin-extra-heading">Herramientas del cliente</h2>
+            <p>Accesos adicionales que ya estaban disponibles desde este panel.</p>
         </div>
-    </div>
-
-
-
-
-    <!-- INDICADORES -->
-
-
-    <div class="client-summary">
-
-
-        <div class="summary-card">
-
-            <h3>
-                Membresía
-            </h3>
-
-            <strong>
-                Premium
-            </strong>
-
-            <p>
-                Vence: 30/08/2026
-            </p>
-
+        <div class="wh-admin-extra-links">
+            <a asp-controller="Cliente" asp-action="Dashboard">Panel de cliente <svg class="wh-icon"><use href="#wh-i-arrow" /></svg></a>
+            <a asp-controller="Cliente" asp-action="Nutricion">Nutrición <svg class="wh-icon"><use href="#wh-i-arrow" /></svg></a>
+            <a asp-controller="Cliente" asp-action="Progreso">Mi progreso <svg class="wh-icon"><use href="#wh-i-arrow" /></svg></a>
         </div>
+<<<<<<< Updated upstream
 
 
 
@@ -409,3 +497,7 @@
     </a>
 
     </div>
+=======
+    </section>
+</div>
+>>>>>>> Stashed changes

@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 @{
     ViewData["Title"] = "Mi Membresía";
 }
@@ -15,173 +16,24 @@
         <p class="text-secondary mb-0">
             Actualiza las membresías disponibles.
         </p>
+=======
+@{ ViewData["Title"] = "Membresías"; }
+<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
+<main class="wh-admpage wh-admpage-membresias escath-view"><header class="wh-ap-hero wh-ap-hero-membresias">
+    <div class="wh-ap-hero-content">
+        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
+        <h1>Membresías</h1>
+        <p>Actualizá las membresías disponibles.</p>
+        <span class="wh-ap-demo-note">Vista demostrativa · datos de ejemplo</span>
+>>>>>>> Stashed changes
     </div>
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-        ← Volver al Panel
-    </a>
-
-
-</div>
-
-<!-- PLANES DISPONIBLES -->
-
-<h3 class="mb-4">
-    Planes disponibles
-</h3>
-
-<div class="row g-4">
-
-
-    <!-- BASICO -->
-
-    <div class="col-md-4">
-
-        <div class="card membership-card h-100 bg-black border-warning shadow">
-
-            <div class="card-body text-center">
-
-                <h3 class="text-warning">
-                    Básico
-                </h3>
-
-                <h2 class="fw-bold">
-                    $30
-                </h2>
-
-                <hr class="border-warning">
-
-                <p>
-                    ✓ Acceso gimnasio
-                </p>
-
-                <p>
-                    ✓ Clases grupales
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- PREMIUM -->
-
-    <div class="col-md-4">
-
-        <div class="card membership-card active-plan h-100 bg-black border-warning shadow">
-
-            <div class="card-body text-center">
-
-                <span class="badge bg-warning text-dark mb-3">
-                    PLAN ACTUAL
-                </span>
-
-                <h3 class="text-warning">
-                    Premium
-                </h3>
-
-                <h2 class="fw-bold">
-                    $60
-                </h2>
-
-                <hr class="border-warning">
-
-                <p>
-                    ✓ Acceso gimnasio
-                </p>
-
-                <p>
-                    ✓ Entrenador personal
-                </p>
-
-                <p>
-                    ✓ Plan nutricional
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ELITE -->
-
-    <div class="col-md-4">
-
-        <div class="card membership-card h-100 bg-black border-warning shadow">
-
-            <div class="card-body text-center">
-
-                <h3 class="text-warning">
-                    Elite
-                </h3>
-
-                <h2 class="fw-bold">
-                    $100
-                </h2>
-
-                <hr class="border-warning">
-
-                <p>
-                    ✓ Plan completo personalizado
-                </p>
-
-                <p>
-                    ✓ Entrenamiento avanzado
-                </p>
-
-                <p>
-                    ✓ Seguimiento personalizado
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-    
-
-</div>
-
-
-<!-- GESTIÓN DE MEMBRESÍAS -->
-
-<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
-
-
-    <div>
-        <h3 class="mb-1">
-            Gestión de membresías
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Administra los planes disponibles.
-        </p>
-    </div>
-
-    <button class="btn btn-warning"
-            onclick="abrirModal()">
-        + Nueva Membresía
-    </button>
-
-
-</div>
-
-<!-- TABLA CRUD -->
-
-<div class="card bg-black border-warning shadow">
-
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
+    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
+    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
+</header><div class="wh-ap-section-title"><div><h2>Planes disponibles</h2><p>Resumen visual de los tres planes de ejemplo.</p></div></div><div class="wh-ap-plans">
+  <div class="wh-ap-plan"><div class="wh-ap-plan-cover"><span class="wh-ap-plan-icon">⚒</span><h3>Básico</h3><small>Ideal para empezar</small><div class="wh-ap-plan-price">$30 <small>/ mes</small></div></div><div class="wh-ap-plan-benefits"><p>✓ &nbsp; Acceso gimnasio</p><p>✓ &nbsp; Clases grupales</p></div></div>
+  <div class="wh-ap-plan wh-ap-plan-premium"><div class="wh-ap-plan-cover"><span class="wh-ap-plan-icon">♛</span><span class="wh-ap-plan-tag">DESTACADO</span><h3>Premium</h3><small>Más beneficios para ti</small><div class="wh-ap-plan-price">$60 <small>/ mes</small></div></div><div class="wh-ap-plan-benefits"><p>✓ &nbsp; Acceso gimnasio</p><p>✓ &nbsp; Entrenador personal</p><p>✓ &nbsp; Plan nutricional</p></div></div>
+  <div class="wh-ap-plan"><div class="wh-ap-plan-cover"><span class="wh-ap-plan-icon">◇</span><h3>Elite</h3><small>Experiencia completa</small><div class="wh-ap-plan-price">$100 <small>/ mes</small></div></div><div class="wh-ap-plan-benefits"><p>✓ &nbsp; Plan completo personalizado</p><p>✓ &nbsp; Entrenamiento avanzado</p><p>✓ &nbsp; Seguimiento personalizado</p></div></div>
+  </div><div class="wh-ap-section-title"><div><h2>Gestión de membresías</h2><p>Administrá los planes disponibles.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="abrirModal()">＋ Nueva membresía</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input class="form-control" type="search" data-wh-search="wh-membresias-table" aria-label="Buscar en la tabla" placeholder="Buscar por nombre, categoría o descripción..." /></label><select class="form-select wh-ap-filter-select" data-wh-status="wh-membresias-table" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Activa</option><option>Inactiva</option></select><button type="button" class="btn wh-ap-btn-outline" data-wh-clear="wh-membresias-table">Limpiar filtros</button></div><div class="table-responsive"><table id="wh-membresias-table" class="table wh-ap-table align-middle">
 
                 <thead>
                     <tr class="text-warning">
@@ -332,16 +184,8 @@
 
                 </tbody>
 
-            </table>
-
-        </div>
-
-    </div>
-
-
-</div>
-
-<!-- MODAL NUEVA / EDITAR MEMBRESÍA -->
+            </table></div></div></main>
+<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
 
 <div class="modal fade"
      id="membresiaModal"

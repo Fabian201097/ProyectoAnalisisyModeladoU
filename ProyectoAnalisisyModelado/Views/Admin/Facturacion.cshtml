@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 @{
     ViewData["Title"] = "Facturación";
 }
@@ -16,50 +17,20 @@
         <p class="text-secondary mb-0">
             Actualiza las Facturas disponibles.
         </p>
+=======
+@{ ViewData["Title"] = "Facturación"; }
+<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
+<main class="wh-admpage wh-admpage-facturacion escath-view"><header class="wh-ap-hero wh-ap-hero-facturacion">
+    <div class="wh-ap-hero-content">
+        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
+        <h1>Facturación</h1>
+        <p>Actualizá las facturas disponibles.</p>
+        <span class="wh-ap-demo-note">Vista demostrativa · datos de ejemplo</span>
+>>>>>>> Stashed changes
     </div>
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-        ← Volver al Panel
-    </a>
-
-
-</div>
-
-<!-- GENERAR FACTURA -->
-
-<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
-
-
-    <div>
-        <h3 class="mb-1">
-            Facturas
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Consulta las transacciones y genera sus facturas.
-        </p>
-    </div>
-
-    <button class="btn btn-warning"
-            onclick="generarFactura()">
-        + Generar Factura
-    </button>
-
-
-</div>
-
-<!-- TABLA DE FACTURAS -->
-
-<div class="card bg-black border-warning shadow">
-
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
+    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
+    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
+</header><div class="wh-ap-metrics"><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">▤</span><div><strong>3</strong><small>Facturas de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">$</span><div><strong>$190</strong><small>Total de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">✓</span><div><strong>3</strong><small>Pagadas</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">◷</span><div><strong>0</strong><small>Pendientes</small></div></div></div><div class="wh-ap-section-title"><div><h2>Facturas</h2><p>Consultá las transacciones de ejemplo.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="generarFactura()">＋ Generar factura</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input class="form-control" type="search" data-wh-search="wh-facturacion-table" aria-label="Buscar en la tabla" placeholder="Buscar por nombre, categoría o descripción..." /></label><select class="form-select wh-ap-filter-select" data-wh-status="wh-facturacion-table" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Pagada</option><option>Pendiente</option></select><button type="button" class="btn wh-ap-btn-outline" data-wh-clear="wh-facturacion-table">Limpiar filtros</button></div><div class="table-responsive"><table id="wh-facturacion-table" class="table wh-ap-table align-middle">
 
                 <thead>
 
@@ -225,16 +196,8 @@
 
                 </tbody>
 
-            </table>
-
-        </div>
-
-    </div>
-
-
-</div>
-
-<!-- MODAL -->
+            </table></div></div></main>
+<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
 
 <div class="modal fade"
      id="facturaModal"

@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 @{
     ViewData["Title"] = "Pagos";
 }
@@ -16,56 +17,20 @@
             Consulta y administra los pagos de membresías.
         </p>
 
+=======
+@{ ViewData["Title"] = "Pagos"; }
+<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
+<main class="wh-admpage wh-admpage-pagos escath-view"><header class="wh-ap-hero wh-ap-hero-pagos">
+    <div class="wh-ap-hero-content">
+        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
+        <h1>Pagos</h1>
+        <p>Consultá y administrá los pagos de membresías.</p>
+        <span class="wh-ap-demo-note">Vista demostrativa · datos de ejemplo</span>
+>>>>>>> Stashed changes
     </div>
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-
-        ← Volver al Panel
-
-    </a>
-
-</div>
-
-
-
-<!-- ACCIÓN -->
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-
-    <div>
-
-        <h3 class="mb-1">
-            Pagos registrados
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Consulta las transacciones y registra nuevos pagos.
-        </p>
-
-    </div>
-
-    <button class="btn btn-warning"
-            onclick="registrarPago()">
-
-        + Registrar Pago
-
-    </button>
-
-</div>
-
-
-
-<!-- TABLA -->
-
-<div class="card bg-black border-warning shadow">
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
+    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
+    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
+</header><div class="wh-ap-metrics"><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">♧</span><div><strong>3</strong><small>Pagos de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">$</span><div><strong>$190</strong><small>Ingresos de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">▣</span><div><strong>2</strong><small>Pagos con tarjeta</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">▤</span><div><strong>1</strong><small>Pago SINPE Móvil</small></div></div></div><div class="wh-ap-section-title"><div><h2>Pagos registrados</h2><p>Consultá las transacciones de ejemplo.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="registrarPago()">＋ Registrar pago</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input class="form-control" type="search" data-wh-search="wh-pagos-table" aria-label="Buscar en la tabla" placeholder="Buscar por nombre, categoría o descripción..." /></label><select class="form-select wh-ap-filter-select" data-wh-status="wh-pagos-table" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Pagado</option><option>Pendiente</option></select><button type="button" class="btn wh-ap-btn-outline" data-wh-clear="wh-pagos-table">Limpiar filtros</button></div><div class="table-responsive"><table id="wh-pagos-table" class="table wh-ap-table align-middle">
 
                 <thead>
 
@@ -278,17 +243,8 @@
 
                 </tbody>
 
-            </table>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-
-<!-- MODAL -->
+            </table></div></div></main>
+<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
 
 <div class="modal fade"
      id="pagoModal"
