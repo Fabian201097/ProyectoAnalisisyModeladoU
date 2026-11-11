@@ -1,367 +1,118 @@
-<<<<<<< Updated upstream
+@model ProyectoAnalisisyModelado.ViewModels.MembresiasSprint3ViewModel
 @{
-    ViewData["Title"] = "Mi Membresía";
+    ViewData["Title"] = "Gestión de membresías";
+    string Moneda(decimal monto) => string.Format(new System.Globalization.CultureInfo("es-CR"), "₡{0:N2}", monto);
+    var iconos = new[] { "⌘", "⚡", "♛", "✦", "◎", "◆" };
 }
+<link rel="stylesheet" href="~/css/wellness-staff-pages.css" asp-append-version="true" />
 
-<!-- HEADER -->
-
-<div class="d-flex justify-content-between align-items-center mb-5 escath-view">
-
-
-    <div>
-        <h2 class="fw-bold mb-1">
-            Membresías
-        </h2>
-
-        <p class="text-secondary mb-0">
-            Actualiza las membresías disponibles.
-        </p>
-=======
-@{ ViewData["Title"] = "Membresías"; }
-<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
-<main class="wh-admpage wh-admpage-membresias escath-view"><header class="wh-ap-hero wh-ap-hero-membresias">
-    <div class="wh-ap-hero-content">
-        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
-        <h1>Membresías</h1>
-        <p>Actualizá las membresías disponibles.</p>
-        <span class="wh-ap-demo-note">Vista demostrativa · datos de ejemplo</span>
->>>>>>> Stashed changes
-    </div>
-    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
-    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
-</header><div class="wh-ap-section-title"><div><h2>Planes disponibles</h2><p>Resumen visual de los tres planes de ejemplo.</p></div></div><div class="wh-ap-plans">
-  <div class="wh-ap-plan"><div class="wh-ap-plan-cover"><span class="wh-ap-plan-icon">⚒</span><h3>Básico</h3><small>Ideal para empezar</small><div class="wh-ap-plan-price">$30 <small>/ mes</small></div></div><div class="wh-ap-plan-benefits"><p>✓ &nbsp; Acceso gimnasio</p><p>✓ &nbsp; Clases grupales</p></div></div>
-  <div class="wh-ap-plan wh-ap-plan-premium"><div class="wh-ap-plan-cover"><span class="wh-ap-plan-icon">♛</span><span class="wh-ap-plan-tag">DESTACADO</span><h3>Premium</h3><small>Más beneficios para ti</small><div class="wh-ap-plan-price">$60 <small>/ mes</small></div></div><div class="wh-ap-plan-benefits"><p>✓ &nbsp; Acceso gimnasio</p><p>✓ &nbsp; Entrenador personal</p><p>✓ &nbsp; Plan nutricional</p></div></div>
-  <div class="wh-ap-plan"><div class="wh-ap-plan-cover"><span class="wh-ap-plan-icon">◇</span><h3>Elite</h3><small>Experiencia completa</small><div class="wh-ap-plan-price">$100 <small>/ mes</small></div></div><div class="wh-ap-plan-benefits"><p>✓ &nbsp; Plan completo personalizado</p><p>✓ &nbsp; Entrenamiento avanzado</p><p>✓ &nbsp; Seguimiento personalizado</p></div></div>
-  </div><div class="wh-ap-section-title"><div><h2>Gestión de membresías</h2><p>Administrá los planes disponibles.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="abrirModal()">＋ Nueva membresía</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input class="form-control" type="search" data-wh-search="wh-membresias-table" aria-label="Buscar en la tabla" placeholder="Buscar por nombre, categoría o descripción..." /></label><select class="form-select wh-ap-filter-select" data-wh-status="wh-membresias-table" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Activa</option><option>Inactiva</option></select><button type="button" class="btn wh-ap-btn-outline" data-wh-clear="wh-membresias-table">Limpiar filtros</button></div><div class="table-responsive"><table id="wh-membresias-table" class="table wh-ap-table align-middle">
-
-                <thead>
-                    <tr class="text-warning">
-
-                        <th>ID</th>
-                        <th>Plan</th>
-                        <th>Precio</th>
-                        <th>Descripción</th>
-                        <th>Estado</th>
-                        <th class="text-center">Acciones</th>
-
-                    </tr>
-                </thead>
-
-                <tbody>
-
-
-                    <!-- BÁSICO -->
-
-                    <tr>
-
-                        <td>1</td>
-
-                        <td>
-                            <strong>Básico</strong>
-                        </td>
-
-                        <td>
-                            $30
-                        </td>
-
-                        <td>
-                            Acceso al gimnasio y clases grupales.
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Activa
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1"
-                                    onclick="verBasico()">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1"
-                                    onclick="editarBasico()">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger"
-                                    onclick="eliminarBasico()">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- PREMIUM -->
-
-                    <tr>
-
-                        <td>2</td>
-
-                        <td>
-                            <strong>Premium</strong>
-                        </td>
-
-                        <td>
-                            $60
-                        </td>
-
-                        <td>
-                            Gimnasio, entrenador personal y plan nutricional.
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Activa
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- ELITE -->
-
-                    <tr>
-
-                        <td>3</td>
-
-                        <td>
-                            <strong>Elite</strong>
-                        </td>
-
-                        <td>
-                            $100
-                        </td>
-
-                        <td>
-                            Plan personalizado, entrenamiento avanzado y seguimiento.
-                        </td>
-
-                        <td>
-                            <span class="badge bg-success">
-                                Activa
-                            </span>
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-                                Ver
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-                                Editar
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-                                Eliminar
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table></div></div></main>
-<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
-
-<div class="modal fade"
-     id="membresiaModal"
-     tabindex="-1"
-     aria-hidden="true">
-
-
-    <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content bg-dark text-white border-warning">
-
-            <div class="modal-header border-warning">
-
-                <h5 class="modal-title text-warning">
-                    Membresía
-                </h5>
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
+<div class="wh-theme-page">
+    <section class="wh-hero">
+        <div class="wh-hero-grid">
+            <div>
+                <div class="wh-kicker-line"></div>
+                <div class="wh-admin-tag">Wellness Hub <span aria-hidden="true">|</span> Administración</div>
+                <h1>Gestión de membresías</h1>
+                <p>Administrá los planes reales guardados en la base de datos y mantené actualizados sus precios, beneficios y duración.</p>
             </div>
+        </div>
+    </section>
 
+    @if (TempData["OkMembresia"] != null)
+    {
+        <div class="alert alert-success">@TempData["OkMembresia"]</div>
+    }
+    @if (TempData["ErrorMembresia"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMembresia"]</div>
+    }
 
-            <div class="modal-body">
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Nombre del plan
-                    </label>
-
-                    <input type="text"
-                           id="nombreMembresia"
-                           class="form-control"
-                           placeholder="Ej. Gold">
-
-                </div>
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Precio
-                    </label>
-
-                    <input type="number"
-                           id="precioMembresia"
-                           class="form-control"
-                           placeholder="Ej. 75">
-
-                </div>
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Descripción
-                    </label>
-
-                    <textarea id="descripcionMembresia"
-                              class="form-control"
-                              rows="3"
-                              placeholder="Descripción del plan"></textarea>
-
-                </div>
-
+    <div style="padding:0 0 20px;display:flex;justify-content:flex-end">
+    <a asp-controller="MembresiasGestionSprint3" asp-action="Index" class="wh-btn-primary">Revisar solicitudes de membresía →</a>
+</div>
+<section class="wh-surface">
+        <div class="wh-surface-title">
+            <div>
+                <h2>Crear plan</h2>
+                <p>Agregá nuevas membresías con un estilo visual alineado a Wellness Hub.</p>
             </div>
-
-
-            <div class="modal-footer border-warning">
-
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Cancelar
-                </button>
-
-                <button type="button"
-                        class="btn btn-warning"
-                        onclick="guardarMembresia()">
-                    Guardar
-                </button>
-
-            </div>
-
         </div>
 
-    </div>
+        <form asp-action="GuardarPlan" asp-controller="Admin" method="post" class="wh-form-grid">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="0" />
+            <div class="wh-field">
+                <label for="nombreNuevo">Nombre</label>
+                <input id="nombreNuevo" required maxlength="100" name="nombre" class="form-control" placeholder="Nombre" />
+            </div>
+            <div class="wh-field">
+                <label for="descripcionNueva">Descripción y beneficios</label>
+                <input id="descripcionNueva" maxlength="500" name="descripcion" class="form-control" placeholder="Descripción y beneficios" />
+            </div>
+            <div class="wh-field">
+                <label for="precioNuevo">Precio</label>
+                <input id="precioNuevo" required name="precio" type="number" min="0" max="100000000" step="0.01" class="form-control" placeholder="Precio" />
+            </div>
+            <div class="wh-field">
+                <label for="duracionNueva">Duración (días)</label>
+                <input id="duracionNueva" name="duracionDias" type="number" min="1" max="3650" step="1" class="form-control" placeholder="Duración" value="30" />
+            </div>
+            <button class="wh-btn-primary" type="submit">⊕ Crear</button>
+        </form>
+    </section>
 
-
+    <section class="wh-plan-list">
+        @if (Model.Planes != null && Model.Planes.Any())
+        {
+            var index = 0;
+            foreach (var p in Model.Planes)
+            {
+                var icono = iconos[index % iconos.Length];
+                <article class="wh-plan-card">
+                    <div>
+                        <div class="wh-plan-icon">@icono</div>
+                    </div>
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+                            <h3 class="wh-plan-name">@p.NombreMembresia</h3>
+                            @if (index == 1)
+                            {
+                                <span class="wh-chip wh-chip-reco">★ RECOMENDADO</span>
+                            }
+                        </div>
+                        <p class="wh-plan-sub">Plan #@p.IdTipoMembresia</p>
+                        <form asp-action="GuardarPlan" asp-controller="Admin" method="post" class="wh-plan-edit-grid mt-3">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@p.IdTipoMembresia" />
+                            <div class="wh-field mb-0">
+                                <label class="mb-2">Nombre del plan</label>
+                                <input required maxlength="100" name="nombre" class="form-control" value="@p.NombreMembresia" />
+                            </div>
+                            <div class="wh-field mb-0">
+                                <label class="mb-2">Beneficios / descripción</label>
+                                <input maxlength="500" name="descripcion" class="form-control" value="@p.DescripcionMembresia" />
+                            </div>
+                            <div class="wh-field mb-0">
+                                <label class="mb-2">Precio</label>
+                                <input required type="number" name="precio" step="0.01" min="0" max="100000000" class="form-control" value="@p.Precio.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                            </div>
+                            <div class="wh-field mb-0">
+                                <label class="mb-2">Duración (días)</label>
+                                <input type="number" name="duracionDias" min="1" max="3650" step="1" class="form-control" value="@((p.GetType().GetProperty("DuracionDias")?.GetValue(p) ?? 30))" />
+                            </div>
+                            <button class="wh-btn-secondary" type="submit">💾 Guardar</button>
+                        </form>
+                    </div>
+                    <div>
+                        <span class="wh-plan-pill">@Moneda(p.Precio)</span>
+                    </div>
+                </article>
+                index++;
+            }
+        }
+        else
+        {
+            <div class="wh-empty-state">No hay planes de membresía registrados en la base de datos.</div>
+        }
+    </section>
 </div>
-
-@section Scripts {
-
-    <script>
-
-        // Abrir modal para nueva membresía
-        function abrirModal() {
-
-            document.getElementById("nombreMembresia").value = "";
-            document.getElementById("precioMembresia").value = "";
-            document.getElementById("descripcionMembresia").value = "";
-
-            new bootstrap.Modal(
-                document.getElementById("membresiaModal")
-            ).show();
-        }
-
-
-        // Editar membresía básica
-        function editarBasico() {
-
-            document.getElementById("nombreMembresia").value = "Básico";
-            document.getElementById("precioMembresia").value = "30";
-            document.getElementById("descripcionMembresia").value =
-                "Acceso gimnasio y clases grupales.";
-
-            new bootstrap.Modal(
-                document.getElementById("membresiaModal")
-            ).show();
-        }
-
-
-        // Guardar nueva membresía
-        function guardarMembresia() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Guardado!",
-                text: "La membresía se guardó correctamente.",
-                confirmButtonColor: "#f59e0b"
-            });
-
-            document.getElementById("nombreMembresia").value = "";
-            document.getElementById("precioMembresia").value = "";
-            document.getElementById("descripcionMembresia").value = "";
-        }
-
-
-        // Ver membresía básica
-        function verBasico() {
-
-            Swal.fire({
-                icon: "info",
-                title: "Membresía Básico",
-                text: "Precio: $30 | Acceso al gimnasio y clases grupales.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-
-        // Eliminar membresía básica
-        function eliminarBasico() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Membresía eliminada!",
-                text: "La membresía Básico fue eliminada correctamente.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-
-        // Seleccionar plan básico
-        function seleccionarBasico() {
-
-            Swal.fire({
-                icon: "success",
-                title: "¡Plan seleccionado!",
-                text: "Has seleccionado la membresía Básico.",
-                confirmButtonColor: "#f59e0b"
-            });
-        }
-
-    </script>
-
-}

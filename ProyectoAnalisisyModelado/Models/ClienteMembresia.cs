@@ -1,8 +1,8 @@
-﻿namespace ProyectoAnalisisyModelado.Models
+namespace ProyectoAnalisisyModelado.Models
 {
     public class ClienteMembresia
     {
-        public int IdClienteMembresia { get; set; }
+        public long IdClienteMembresia { get; set; }
 
 
         // llaves Foraneas
@@ -10,8 +10,10 @@
 
         public int IdTipoMembresia { get; set; }
 
-        public int IdEstadoMembresia { get; set; }
+        public byte IdEstadoMembresia { get; set; }
 
+
+        public decimal PrecioAplicado { get; set; }
 
         // fechas inicio y vencimiento
         public DateTime FechaInicio { get; set; }

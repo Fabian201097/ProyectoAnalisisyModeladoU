@@ -1,28 +1,15 @@
 <!DOCTYPE html>
-<<<<<<< Updated upstream
-<html lang="en">
-
-=======
 <html lang="es">
->>>>>>> Stashed changes
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Wellness Hub</title>
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-<<<<<<< Updated upstream
-
-    <link rel="stylesheet" href="~/css/site.css" />
-
-    <link rel="stylesheet" href="~/css/escath-global.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/escath-redisenio-completo.css" asp-append-version="true" />
-=======
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/escath-redisenio-completo.css" asp-append-version="true" />
     <!-- Se carga al final para que los estilos del administrador tengan prioridad. -->
     <link rel="stylesheet" href="~/css/wellness-admin.css" asp-append-version="true" />
->>>>>>> Stashed changes
 </head>
 <body class="escath-complete wh-admin">
     <!-- Iconos de línea compartidos entre menú y panel. No requiere librerías externas. -->
@@ -52,23 +39,6 @@
         <symbol id="wh-i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     </svg>
 
-<<<<<<< Updated upstream
-
-<body class="escath-complete bg-dark text-light">
-
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-warning">
-
-        <div class="container-fluid">
-
-
-            <a class="navbar-brand text-warning fw-bold"
-               asp-controller="Admin"
-               asp-action="Index">
-
-                Wellness Hub
-
-=======
     <header class="wh-admin-header">
         <div class="wh-admin-header-inner">
             <button type="button" class="wh-admin-menu-button" id="whAdminMenuOpen"
@@ -77,7 +47,6 @@
             </button>
             <a class="wh-admin-brand" asp-controller="Admin" asp-action="Index">
                 Wellness <span>Hub</span>
->>>>>>> Stashed changes
             </a>
             <span class="wh-admin-top-label">ADMINISTRACIÓN</span>
 
@@ -89,47 +58,12 @@
                 <a class="wh-admin-top-button" asp-controller="Cuenta" asp-action="Sesiones">
                     <svg class="wh-icon"><use href="#wh-i-person" /></svg><span>Mi sesión</span>
                 </a>
-<<<<<<< Updated upstream
-
-                <a class="btn btn-outline-warning me-2"
-                   asp-controller="Cliente"
-                   asp-action="Promociones">
-
-                    🎁 Promociones
-
-                </a>
-
-                <a class="btn btn-outline-warning me-2"
-                   asp-controller="Cliente"
-                   asp-action="Biblioteca">
-
-                    📚 Biblioteca
-
-                </a>
-
-                <a class="btn btn-outline-warning me-2"
-                   asp-controller="Cuenta"
-                   asp-action="Sesiones">
-
-                    🔐 Mi sesión
-
-                </a>
-
-                <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="d-inline">
-                    <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
-                </form>
-
-            </div>
-
-
-=======
                 <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="wh-admin-signout">
                     <button type="submit" class="wh-admin-top-button wh-admin-logout-button">
                         <svg class="wh-icon"><use href="#wh-i-logout" /></svg><span>Cerrar sesión</span>
                     </button>
                 </form>
             </nav>
->>>>>>> Stashed changes
         </div>
     </header>
 
@@ -149,6 +83,7 @@
             <span class="wh-admin-drawer-heading">PERSONAS</span>
             <a asp-controller="Admin" asp-action="Usuarios"><svg class="wh-icon"><use href="#wh-i-users" /></svg> Clientes y usuarios</a>
             <a asp-controller="Admin" asp-action="Colaboradores"><svg class="wh-icon"><use href="#wh-i-person" /></svg> Colaboradores</a>
+            <a asp-controller="VincularColaboradorSprint3" asp-action="Index"><svg class="wh-icon"><use href="#wh-i-person" /></svg> Vincular colaborador</a>
             <a asp-controller="Admin" asp-action="Evaluaciones"><svg class="wh-icon"><use href="#wh-i-star" /></svg> Evaluaciones</a>
 
             <span class="wh-admin-drawer-heading">OPERACIONES</span>
@@ -156,13 +91,14 @@
             <a asp-controller="Admin" asp-action="Horarios"><svg class="wh-icon"><use href="#wh-i-clock" /></svg> Horarios y espacios</a>
             <a asp-controller="Admin" asp-action="Citas"><svg class="wh-icon"><use href="#wh-i-calendar" /></svg> Citas</a>
             <a asp-controller="Admin" asp-action="Membresia"><svg class="wh-icon"><use href="#wh-i-card" /></svg> Membresías</a>
+            <a asp-controller="MembresiasGestionSprint3" asp-action="Index"><svg class="wh-icon"><use href="#wh-i-card" /></svg> Solicitudes de membresía</a>
             <a asp-controller="Admin" asp-action="Pagos"><svg class="wh-icon"><use href="#wh-i-card" /></svg> Pagos</a>
             <a asp-controller="Admin" asp-action="Facturacion"><svg class="wh-icon"><use href="#wh-i-receipt" /></svg> Facturación</a>
-            <a asp-controller="Admin" asp-action="Inventario"><svg class="wh-icon"><use href="#wh-i-box" /></svg> Inventario</a>
+            <a asp-controller="InventarioSprint3" asp-action="Index"><svg class="wh-icon"><use href="#wh-i-box" /></svg> Inventario</a>
             <a asp-controller="Admin" asp-action="PlanesNutricionales"><svg class="wh-icon"><use href="#wh-i-leaf" /></svg> Planes nutricionales</a>
 
             <span class="wh-admin-drawer-heading">COMUNICACIONES</span>
-            <a asp-controller="Admin" asp-action="Consultas"><svg class="wh-icon"><use href="#wh-i-chat" /></svg> Consultas de administración</a>
+            <a asp-controller="ConsultasSprint3" asp-action="Index"><svg class="wh-icon"><use href="#wh-i-chat" /></svg> Consultas de administración</a>
             <a asp-controller="Admin" asp-action="Promocionesadmin"><svg class="wh-icon"><use href="#wh-i-gift" /></svg> Promociones y descuentos</a>
             <a asp-controller="Admin" asp-action="Notificaciones"><svg class="wh-icon"><use href="#wh-i-bell" /></svg> Notificaciones</a>
             <a asp-controller="Admin" asp-action="SesionesUsuarios"><svg class="wh-icon"><use href="#wh-i-shield" /></svg> Sesiones de usuarios</a>

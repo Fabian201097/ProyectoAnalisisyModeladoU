@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using ProyectoAnalisisyModelado.Models;
 namespace ProyectoAnalisisyModelado.Data;
 
@@ -69,6 +69,8 @@ public class AppDbContext : DbContext
 			e.Property(x => x.IdCliente).HasColumnName("ClienteId");
 			e.Property(x => x.IdTipoMembresia).HasColumnName("PlanMembresiaId");
 			e.Property(x => x.IdEstadoMembresia).HasColumnName("EstadoMembresiaId");
+			e.Property(x => x.PrecioAplicado).HasColumnType("decimal(10,2)");
+			e.Property<DateTime>("FechaCreacion").HasDefaultValueSql("sysutcdatetime()");
 			e.Property(x => x.FechaInicio).HasColumnType("date");
 			e.Property(x => x.FechaVencimiento).HasColumnType("date");
 			e.HasOne(x => x.Cliente).WithMany(x => x.ClienteMembresias).HasForeignKey(x => x.IdCliente);

@@ -1,0 +1,115 @@
+
+/* Inventario: estilo claro original. Solo afecta a esta vista. */
+.wh-admin-main:has(.s3-inventario-claro) {
+  background: #f2f8f5 !important;
+}
+.s3-page.s3-inventario-claro {
+  --inv-ink: #092f33;
+  background: #f2f8f5 !important;
+  color: var(--inv-ink) !important;
+  padding: 30px clamp(16px, 4vw, 60px) 64px !important;
+  font-family: inherit;
+}
+.s3-inventario-claro .s3-hero {
+  background: linear-gradient(112deg, #fafffc 0%, #edf7f3 65%, #dfeee4 100%) !important;
+  border: 1px solid #d6e9df !important;
+  box-shadow: 0 16px 38px rgba(20, 65, 51, .07) !important;
+}
+.s3-inventario-claro .s3-hero small {color: #24856e !important;}
+.s3-inventario-claro .s3-hero h1,
+.s3-inventario-claro .s3-hero p {color: #0a3337 !important;}
+.s3-inventario-claro .s3-card {
+  background: #fff !important;
+  border: 1px solid #dcece4 !important;
+  box-shadow: 0 12px 35px rgba(24, 72, 54, .055) !important;
+}
+.s3-inventario-claro .s3-card h2,
+.s3-inventario-claro .s3-card h3,
+.s3-inventario-claro .s3-card p,
+.s3-inventario-claro .s3-card strong,
+.s3-inventario-claro .s3-item summary,
+.s3-inventario-claro .s3-item summary strong,
+.s3-inventario-claro .s3-muted,
+.s3-inventario-claro .s3-page label,
+.s3-inventario-claro label {
+  color: #0b3437 !important;
+}
+.s3-inventario-claro .s3-item {
+  background: #f5faf7 !important;
+  border: 1px solid #dbece4 !important;
+}
+.s3-inventario-claro .form-control,
+.s3-inventario-claro .form-select,
+.s3-inventario-claro input.form-control,
+.s3-inventario-claro select.form-select {
+  background: #fff !important;
+  color: #14383b !important;
+  border: 1px solid #bad8cb !important;
+}
+.s3-inventario-claro .form-control::placeholder {color: #64857d !important;}
+.s3-inventario-claro .form-select option {background: #fff !important;color: #14383b !important;}
+.s3-inventario-claro .s3-button {
+  background: #caff2e !important;
+  color: #092f26 !important;
+  border-color: #bce83e !important;
+}
+.s3-inventario-claro .s3-outline {
+  background: #fff !important;
+  color: #1b664f !important;
+  border-color: #a2cdbd !important;
+}
+.s3-inventario-claro .s3-link {color: #21745b !important;}
+.s3-inventario-claro .s3-link:hover {color: #0e3f34 !important;}
+/* Gana a .s3-page .table.table-dark y a los estilos globales. */
+.s3-page.s3-inventario-claro .table,
+.s3-page.s3-inventario-claro .table.table-dark {
+  --bs-table-bg: #fff !important;
+  --bs-table-color: #16383b !important;
+  --bs-table-border-color: #dce9e3 !important;
+  --bs-table-striped-bg: #f4f9f6 !important;
+  --bs-table-hover-bg: #e9f5ed !important;
+  color: #16383b !important;
+  background-color: #fff !important;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.s3-page.s3-inventario-claro .table thead tr,
+.s3-page.s3-inventario-claro .table thead th {
+  background: #e6f1eb !important;
+  color: #153c3a !important;
+}
+.s3-page.s3-inventario-claro .table tbody tr,
+.s3-page.s3-inventario-claro .table tbody tr:hover,
+.s3-page.s3-inventario-claro .table tbody td {
+  background: #fff !important;
+  color: #16383b !important;
+}
+.s3-page.s3-inventario-claro .table tbody tr:nth-child(even),
+.s3-page.s3-inventario-claro .table tbody tr:nth-child(even) td {
+  background: #f5faf7 !important;
+}
+.s3-page.s3-inventario-claro .table td *,
+.s3-page.s3-inventario-claro .table th * {
+  color: inherit !important;
+}
+.s3-page.s3-inventario-claro .table tbody td,
+.s3-page.s3-inventario-claro .table thead th {
+  opacity: 1 !important;
+  text-shadow: none !important;
+  border-color: #e1ede6 !important;
+}
+.s3-inventario-claro .alert-success {
+  color: #16583e !important;
+  background: #e5f7e8 !important;
+  border-color: #a6d8b9 !important;
+}
+.s3-inventario-claro .alert-warning {
+  color: #694c00 !important;
+  background: #fff6d9 !important;
+}
+.s3-inventario-claro .alert-danger {
+  color: #822329 !important;
+  background: #ffedf0 !important;
+}

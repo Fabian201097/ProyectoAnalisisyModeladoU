@@ -1,4 +1,4 @@
-﻿namespace ProyectoAnalisisyModelado.Models
+namespace ProyectoAnalisisyModelado.Models
 {
     public class TipoMembresia
     {
@@ -9,6 +9,8 @@
         public string? DescripcionMembresia { get; set; }
 
         public decimal Precio { get; set; }
+
+        public short DuracionDias { get; set; }
 
 
         // relacion con ClienteMembresia

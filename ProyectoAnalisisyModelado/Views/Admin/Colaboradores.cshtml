@@ -1,27 +1,5 @@
 @model ProyectoAnalisisyModelado.ViewModels.CrearColaboradorViewModel
 @using Microsoft.AspNetCore.Identity
-<<<<<<< Updated upstream
-@{
-    ViewData["Title"] = "Colaboradores";
-    var colaboradores = ViewBag.Colaboradores as IList<IdentityUser> ?? new List<IdentityUser>();
-    var nombres = ViewBag.NombresColaboradores as IDictionary<string, string> ?? new Dictionary<string, string>();
-}
-
-<!-- HEADER -->
-
-<div class="d-flex justify-content-between align-items-center mb-5 escath-view">
-
-    <div>
-
-        <h2 class="fw-bold mb-1">
-            Administración de Colaboradores
-        </h2>
-
-        <p class="text-secondary mb-0">
-            Gestiona la información de los colaboradores del gimnasio.
-        </p>
-
-=======
 @using System.Linq
 @{
  ViewData["Title"] = "Colaboradores";
@@ -38,7 +16,6 @@
         <h1>Colaboradores</h1>
         <p>Gestioná la información de los colaboradores del gimnasio.</p>
         
->>>>>>> Stashed changes
     </div>
     <div class="wh-ap-hero-photo" aria-hidden="true"></div>
     <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
@@ -50,6 +27,7 @@
   <div class="wh-ap-metric"><span class="wh-ap-metric-symbol">✉</span><div><strong>@conCorreo</strong><small>Con correo registrado</small></div></div>
   <div class="wh-ap-metric"><span class="wh-ap-metric-symbol">✆</span><div><strong>@conTelefono</strong><small>Con teléfono registrado</small></div></div>
 </div>
+<div class="d-flex flex-wrap gap-2 mb-3"><a asp-controller="VincularColaboradorSprint3" asp-action="Index" class="btn btn-success">Vincular colaborador y asignar servicios →</a></div>
 <div class="wh-ap-section-title"><div><h2>Personal del gimnasio</h2><p>Cuentas con el rol Colaborador guardadas en la base de datos.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="abrirModal()">＋ Agregar colaborador</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input type="search" class="form-control" data-wh-search="wh-colab-table" placeholder="Buscar por nombre, correo o teléfono..." aria-label="Buscar colaboradores" /></label></div>
 <div class="table-responsive"><table class="table wh-ap-table align-middle" id="wh-colab-table"><thead><tr><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th></tr></thead><tbody>
 @if (colaboradores.Count == 0) { <tr><td colspan="4" class="wh-ap-empty">Todavía no hay colaboradores registrados.</td></tr> }
@@ -61,64 +39,6 @@ else { @foreach (var colaborador in colaboradores) {
 </tbody></table></div></div></main>
 <script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
 
-<<<<<<< Updated upstream
-@if (TempData["MensajeColaborador"] is string mensajeColaborador)
-{
-    <div class="alert alert-success" role="alert">@mensajeColaborador</div>
-}
-
-@if (!ViewData.ModelState.IsValid)
-{
-    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
-}
-
-<!-- RESUMEN REAL -->
-<div class="alert alert-warning text-dark shadow mb-5">
-    <h4 class="fw-bold">Estado de los colaboradores</h4>
-    <p class="mb-0">Colaboradores registrados: <strong>@colaboradores.Count</strong></p>
-</div>
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h3 class="mb-1">Personal del gimnasio</h3>
-        <p class="text-secondary mb-0">Cuentas con el rol Colaborador guardadas en la base de datos.</p>
-    </div>
-    <button type="button" class="btn btn-warning" onclick="abrirModal()">+ Agregar Colaborador</button>
-</div>
-
-<div class="card bg-black border-warning shadow">
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-dark table-hover align-middle">
-                <thead><tr class="text-warning">
-                    <th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Rol</th>
-                </tr></thead>
-                <tbody>
-                    @if (colaboradores.Count == 0)
-                    {
-                        <tr><td colspan="4" class="text-center text-secondary">Todavía no hay colaboradores registrados.</td></tr>
-                    }
-                    else
-                    {
-                        @foreach (var colaborador in colaboradores)
-                        {
-                            <tr>
-                                <td>@(nombres.TryGetValue(colaborador.Id, out var nombre) ? nombre : "Sin nombre registrado")</td>
-                                <td>@colaborador.Email</td>
-                                <td>@(colaborador.PhoneNumber ?? "—")</td>
-                                <td>Colaborador</td>
-                            </tr>
-                        }
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-<!-- MODAL: creación de cuenta de colaborador -->
-=======
->>>>>>> Stashed changes
 <div class="modal fade" id="colaboradorModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content bg-dark text-white border-warning">

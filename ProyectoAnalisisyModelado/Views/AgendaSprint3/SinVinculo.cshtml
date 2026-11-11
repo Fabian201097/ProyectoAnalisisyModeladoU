@@ -1,0 +1,10 @@
+@{ Layout = "~/Views/Shared/_ColaboradorLayout.cshtml"; ViewData["Title"] = "Vinculación de colaborador pendiente"; }
+<link rel="stylesheet" href="~/css/sprint3-flujos.css" asp-append-version="true" />
+<main class="s3-page escath-view">
+  <div class="s3-hero"><small>WELLNESSHUB · COLABORADOR</small><h1>Tu agenda necesita vinculación</h1><p>Tu cuenta tiene acceso como colaborador, pero todavía no está asociada a un colaborador activo de la base de datos. No se muestran agendas de otras personas.</p></div>
+  <section class="s3-card">
+    <h2>¿Cómo se soluciona?</h2>
+    <p>Solicitá a un administrador que ingrese a <strong>Administración → Vincular colaborador</strong>, y asocie tu cuenta al registro correcto de colaborador. Una vez vinculado, volvé a entrar aquí.</p>
+    <a class="s3-button" asp-controller="Colaborador" asp-action="Index">Volver al panel</a>
+  </section>
+</main>

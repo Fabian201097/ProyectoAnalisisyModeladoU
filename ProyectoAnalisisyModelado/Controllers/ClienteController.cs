@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -172,10 +172,7 @@ namespace ProyectoAnalisisyModelado.Controllers
             }
         }
 
-        public IActionResult Membresia()
-        {
-            return View();
-        }
+      
         public IActionResult Pagos()
         {
             return View();
@@ -184,10 +181,7 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return View();
         }
-        public IActionResult Citas()
-        {
-            return View();
-        }
+
         public IActionResult Entrenamiento()
         {
             return View();

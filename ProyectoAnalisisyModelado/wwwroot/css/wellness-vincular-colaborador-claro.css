@@ -1,0 +1,20 @@
+/* Diseño claro de Colaboradores para la pantalla de vinculación, sin cambiar formularios. */
+.wh-admin-main:has(.s3-vincular-claro) { background:#f3f8f5 !important; }
+.s3-page.s3-vincular-claro { background: #f3f8f5 !important; color:#123b3b !important; padding:30px clamp(16px,4vw,58px) 64px !important; }
+.s3-vincular-claro .s3-hero { background:linear-gradient(110deg,#fcfffd 0%,#edf7f1 70%,#e2f0e6 100%) !important; border:1px solid #dae9df !important; box-shadow:0 10px 28px rgba(20,69,54,.07) !important; }
+.s3-vincular-claro .s3-hero small { color:#257b6f !important; }
+.s3-vincular-claro .s3-hero h1,.s3-vincular-claro .s3-hero p { color:#073739 !important; }
+.s3-vincular-claro .s3-card { background:#fff !important; border:1px solid #deeee6 !important; box-shadow:0 12px 30px rgba(13,68,51,.06) !important; }
+.s3-vincular-claro .s3-card h2,.s3-vincular-claro .s3-card h3,.s3-vincular-claro .s3-card p,.s3-vincular-claro .s3-muted,.s3-vincular-claro label { color:#143a39 !important; }
+.s3-vincular-claro .form-control,.s3-vincular-claro .form-select { background:#fff !important; color:#123b3b !important; border:1px solid #bcd7c9 !important; }
+.s3-vincular-claro .form-control::placeholder {color:#6d8a7c !important;}
+.s3-vincular-claro .form-select option { background:#fff !important;color:#123b3b !important; }
+.s3-vincular-claro .s3-button { background:#bfff0a !important; color:#092d25 !important; border-color:#bfff0a !important; }
+.s3-vincular-claro .s3-button:hover { background:#d3ff65 !important; }
+.s3-page.s3-vincular-claro .table,.s3-page.s3-vincular-claro .table.table-dark { --bs-table-bg:#fff !important; --bs-table-color:#123b3b !important; --bs-table-border-color:#dbeae2 !important; color:#123b3b !important; border-radius:14px;overflow:hidden; }
+.s3-page.s3-vincular-claro .table thead th { background:#e6f1eb !important; color:#1c4540 !important; }
+.s3-page.s3-vincular-claro .table tbody tr,.s3-page.s3-vincular-claro .table tbody td {background:#fff !important; color:#123b3b !important;opacity:1 !important;}
+.s3-page.s3-vincular-claro .table tbody tr:nth-child(even),.s3-page.s3-vincular-claro .table tbody tr:nth-child(even) td {background:#f5faf7 !important;}
+.s3-page.s3-vincular-claro .table td *,.s3-page.s3-vincular-claro .table th * {color:inherit !important;}
+.s3-vincular-claro .alert-success {color:#16583e !important;background:#e5f7e8 !important;border-color:#a6d8b9 !important;}
+.s3-vincular-claro .alert-danger {color:#822329 !important;background:#ffedf0 !important;border-color:#efb9c2 !important;}

@@ -1,81 +1,4 @@
 @model ProyectoAnalisisyModelado.ViewModels.UsuariosAdminViewModel
-<<<<<<< Updated upstream
-@{
-    ViewData["Title"] = "Administración de usuarios";
-}
-
-<div class="container py-4 escath-view">
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <div>
-            <h2 class="fw-bold">Administración de usuarios</h2>
-            <p class="text-secondary">Consultá las cuentas registradas en WellnessHub.</p>
-        </div>
-        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-warning">← Volver al panel</a>
-    </div>
-
-    @if (TempData["UsuarioActualizado"] is string mensaje)
-    {
-        <div class="alert alert-success" role="status">@mensaje</div>
-    }
-
-    <form method="get" asp-controller="Admin" asp-action="Usuarios" class="row g-2 mb-4">
-        <div class="col-md-9">
-            <label for="buscar" class="form-label">Buscar por nombre o correo</label>
-            <input id="buscar" type="search" name="buscar" value="@Model.Buscar"
-                   maxlength="150" class="form-control" placeholder="Nombre o correo del usuario" />
-        </div>
-        <div class="col-md-3 d-flex align-items-end gap-2">
-            <button type="submit" class="btn btn-warning">Buscar</button>
-            <a asp-controller="Admin" asp-action="Usuarios" class="btn btn-outline-light">Limpiar</a>
-        </div>
-    </form>
-
-    <div class="card bg-black border-warning shadow">
-        <div class="card-body">
-            <p class="text-secondary mb-3">Usuarios encontrados: <strong class="text-white">@Model.Usuarios.Count</strong></p>
-            <div class="table-responsive">
-                <table class="table table-dark table-hover align-middle">
-                    <thead>
-                        <tr class="text-warning">
-                            <th scope="col">Nombre</th>
-                            <th scope="col">Correo</th>
-                            <th scope="col">Rol</th>
-                            <th scope="col">Teléfono</th>
-                            <th scope="col">Estado</th>
-                            <th scope="col">Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (!Model.Usuarios.Any())
-                        {
-                            <tr><td colspan="6" class="text-center text-secondary">No se encontraron usuarios.</td></tr>
-                        }
-                        else
-                        {
-                            @foreach (var usuario in Model.Usuarios)
-                            {
-                                <tr>
-                                    <td>@usuario.NombreMostrar</td>
-                                    <td>@usuario.Correo</td>
-                                    <td>@usuario.Roles</td>
-                                    <td>@(string.IsNullOrWhiteSpace(usuario.Telefono) ? "—" : usuario.Telefono)</td>
-                                    <td>@usuario.Estado</td>
-                                    <td>
-                                        <a asp-controller="Admin" asp-action="EditarUsuario"
-                                           asp-route-id="@usuario.UsuarioId" class="btn btn-sm btn-outline-warning">
-                                            Ver / Editar
-                                        </a>
-                                    </td>
-                                </tr>
-                            }
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-=======
 @{ ViewData["Title"] = "Administración de usuarios"; }
 <link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
 <main class="wh-admpage wh-admpage-usuarios escath-view">
@@ -108,4 +31,3 @@ else {
 </tbody></table></div></div>
 </main>
 <script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
->>>>>>> Stashed changes

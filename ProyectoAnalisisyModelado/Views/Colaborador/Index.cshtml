@@ -2,85 +2,54 @@
     ViewData["Title"] = "Panel del colaborador";
     Layout = "~/Views/Shared/_ColaboradorLayout.cshtml";
 }
+<link rel="stylesheet" href="~/css/wellness-staff-pages.css" asp-append-version="true" />
 
-<style>
-    .colaborador-home {
-        max-width: 1060px;
-        margin: 0 auto;
-        padding: 54px 16px 76px;
-        color: #f8f8f8;
-    }
+<div class="wh-colab-shell">
+    <section class="wh-colab-hero">
+        <div class="wh-colab-hero-grid">
+            <div>
+                <div class="wh-kicker-line"></div>
+                <div class="wh-admin-tag">Wellness Hub · Colaboradores</div>
+                <h1>Panel del colaborador</h1>
+                <p>Bienvenido a tu espacio de trabajo. Administrá tu información profesional desde aquí.</p>
+            </div>
+            <div class="wh-colab-figure">
+                <img src="~/images/colaborador-entrenador.png" alt="Entrenador Wellness Hub" asp-append-version="true" />
+            </div>
+        </div>
+    </section>
 
-    .colaborador-home .welcome-card {
-        background: #181a20;
-        border: 1px solid #343741;
-        border-radius: 16px;
-        padding: clamp(24px, 4vw, 42px);
-        box-shadow: 0 12px 36px rgba(0, 0, 0, .3);
-    }
+    <section class="wh-colab-grid-main">
+        <article class="wh-colab-action">
+            <div class="wh-colab-action-icon">👤</div>
+            <div>
+                <h2>Mi perfil profesional</h2>
+                <p>Actualizá tu especialidad, certificaciones y fotografía para que clientes y administradores puedan conocerte mejor.</p>
+                <a asp-controller="PerfilInstructor" asp-action="Editar" class="wh-btn-primary">Actualizar mi perfil →</a>
+            </div>
+        </article>
 
-    .colaborador-home h1 {
-        color: #fff;
-        font-weight: 750;
-        font-size: clamp(1.65rem, 3vw, 2.2rem);
-        margin-bottom: 12px;
-    }
+        <article class="wh-colab-stat">
+            <div class="wh-colab-stat-head"><h3>Mi espacio</h3></div>
+            <p class="wh-colab-copy">Gestioná tus datos profesionales y mantené tu perfil actualizado.</p>
+            <a asp-controller="PerfilInstructor" asp-action="Editar" class="wh-btn-secondary">Ver mi perfil →</a>
+        </article>
+    </section>
 
-    .colaborador-home .intro-text {
-        color: #bdc5d0;
-        margin-bottom: 28px;
-    }
-
-    .colaborador-home .section-label {
-        color: #ffae38;
-        letter-spacing: .05em;
-        font-size: .85rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-    }
-
-    .colaborador-home .profile-action {
-        display: block;
-        border-radius: 12px;
-        padding: 22px;
-        max-width: 520px;
-        color: #fff;
-        background: #242730;
-        border: 1px solid #454b55;
-        text-decoration: none;
-        transition: border-color .15s, background .15s;
-    }
-
-    .colaborador-home .profile-action:hover,
-    .colaborador-home .profile-action:focus {
-        background: #2c303b;
-        border-color: #ff9500;
-        color: #fff;
-    }
-
-    .colaborador-home .profile-action-title {
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: #ffaf3b;
-        margin-bottom: 6px;
-    }
-
-    .colaborador-home .profile-action p {
-        color: #c6cbd5;
-        margin: 0;
-    }
-</style>
-
-<div class="colaborador-home escath-view">
-    <div class="welcome-card">
-        <p class="section-label">Wellness Hub · Colaboradores</p>
-        <h1>Panel del colaborador</h1>
-        <p class="intro-text">Bienvenido a tu espacio de trabajo. Administrá tu información profesional desde aquí.</p>
-
-        <a asp-controller="PerfilInstructor" asp-action="Editar" class="profile-action">
-            <div class="profile-action-title">👤 Mi perfil profesional →</div>
-            <p>Actualizá tu especialidad, certificaciones y fotografía para que puedan conocerte mejor.</p>
-        </a>
-    </div>
+    <section class="wh-colab-banner">
+        <div class="wh-colab-banner-text">
+            <div class="wh-colab-mini-icon">📅</div>
+            <div>
+                <h3>Tu disponibilidad</h3>
+                <p>Configurá tus horarios reales y consultá las citas asignadas.</p>
+            </div>
+        </div>
+        <div class="wh-colab-upcoming">
+            <small>Información</small>
+            <strong>Perfil y disponibilidad</strong>
+        </div>
+        <div class="text-lg-end">
+            <a asp-controller="AgendaSprint3" asp-action="Index" class="wh-btn-secondary">Gestionar disponibilidad →</a>
+        </div>
+    </section>
 </div>

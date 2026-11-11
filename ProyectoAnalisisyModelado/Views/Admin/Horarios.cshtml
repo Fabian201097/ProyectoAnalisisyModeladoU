@@ -1,43 +1,4 @@
 @model ProyectoAnalisisyModelado.ViewModels.HorariosAdminViewModel
-<<<<<<< Updated upstream
-@{
-    ViewData["Title"] = "Horarios";
-}
-
-<div class="container py-4 escath-view">
-
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <div>
-            <h2 class="fw-bold mb-1">Gestión de Horarios</h2>
-            <p class="text-secondary mb-0">Configura los espacios físicos y los horarios de atención de los colaboradores.</p>
-        </div>
-        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-warning">← Volver al Panel</a>
-    </div>
-
-    @if (TempData["HorariosOk"] is string ok)
-    {
-        <div class="alert alert-success" role="status">@ok</div>
-    }
-    @if (TempData["HorariosError"] is string error)
-    {
-        <div class="alert alert-danger" role="alert">@error</div>
-    }
-
-    <!-- ESPACIOS -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h3 class="mb-1">Espacios físicos</h3>
-            <p class="text-secondary mb-0">Salas y áreas donde se realizan las clases.</p>
-        </div>
-        <a asp-controller="Admin" asp-action="CrearEspacio" class="btn btn-warning">+ Nuevo espacio</a>
-    </div>
-
-    <div class="card bg-black border-warning shadow mb-5">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-dark table-hover align-middle">
-=======
 @{ ViewData["Title"] = "Horarios"; }
 <link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
 <main class="wh-admpage wh-admpage-horarios escath-view"><header class="wh-ap-hero wh-ap-hero-horarios">
@@ -53,7 +14,6 @@
 @if (TempData["HorariosOk"] is string ok) { <div class="alert alert-success" role="status">@ok</div> }
 @if (TempData["HorariosError"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
 <div class="wh-ap-section-title"><div><h2>Espacios físicos</h2><p>Salas y áreas donde se realizan las clases.</p></div><a asp-controller="Admin" asp-action="CrearEspacio" class="btn wh-ap-btn-lime">＋ Nuevo espacio</a></div><div class="wh-ap-surface "><div class="table-responsive"><table class="table wh-ap-table align-middle">
->>>>>>> Stashed changes
                     <thead>
                         <tr class="text-warning">
                             <th scope="col">Nombre</th>
@@ -96,46 +56,12 @@
                             }
                         }
                     </tbody>
-<<<<<<< Updated upstream
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- HORARIOS DE COLABORADORES -->
-    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-        <div>
-            <h3 class="mb-1">Horarios de colaboradores</h3>
-            <p class="text-secondary mb-0">Días y horas en que cada colaborador atiende sus servicios.</p>
-        </div>
-        <a asp-controller="Admin" asp-action="CrearHorario" class="btn btn-warning">+ Nuevo horario</a>
-    </div>
-
-    <form method="get" asp-controller="Admin" asp-action="Horarios" class="row g-2 mb-3">
-        <div class="col-md-5">
-            <label asp-for="ColaboradorId" class="form-label">Filtrar por colaborador</label>
-            <select asp-for="ColaboradorId" asp-items="Model.Colaboradores" class="form-select">
-                <option value="">Todos</option>
-            </select>
-        </div>
-        <div class="col-md-4 d-flex align-items-end gap-2">
-            <button type="submit" class="btn btn-warning">Filtrar</button>
-            <a asp-controller="Admin" asp-action="Horarios" class="btn btn-outline-light">Limpiar</a>
-        </div>
-    </form>
-
-    <div class="card bg-black border-warning shadow">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-dark table-hover align-middle">
-=======
                 </table></div></div>
 <div class="wh-ap-section-title"><div><h2>Horarios de colaboradores</h2><p>Días y horas en que cada colaborador atiende sus servicios.</p></div><a asp-controller="Admin" asp-action="CrearHorario" class="btn wh-ap-btn-lime">＋ Nuevo horario</a></div><div class="wh-ap-surface "><form method="get" asp-controller="Admin" asp-action="Horarios" class="wh-ap-toolbar wh-ap-schedule-filter">
 <div class="wh-ap-form-field"><label asp-for="ColaboradorId">Filtrar por colaborador</label><select asp-for="ColaboradorId" asp-items="Model.Colaboradores" class="form-select"><option value="">Todos</option></select></div>
 <button type="submit" class="btn wh-ap-btn-lime">Filtrar</button>
 <a asp-controller="Admin" asp-action="Horarios" class="btn wh-ap-btn-outline">Limpiar</a></form>
 <div class="table-responsive"><table class="table wh-ap-table align-middle">
->>>>>>> Stashed changes
                     <thead>
                         <tr class="text-warning">
                             <th scope="col">Colaborador</th>
@@ -186,13 +112,5 @@
                             }
                         }
                     </tbody>
-<<<<<<< Updated upstream
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
-=======
                 </table></div></div></main>
 <script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
->>>>>>> Stashed changes

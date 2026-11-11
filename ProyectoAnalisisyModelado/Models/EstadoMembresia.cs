@@ -1,8 +1,8 @@
-﻿namespace ProyectoAnalisisyModelado.Models
+namespace ProyectoAnalisisyModelado.Models
 {
     public class EstadoMembresia
     {
-        public int IdEstadoMembresia { get; set; }
+        public byte IdEstadoMembresia { get; set; }
 
         public string NombreEstado { get; set; } = string.Empty;
 

@@ -1,0 +1,69 @@
+@model ProyectoAnalisisyModelado.Controllers.VincularColaboradorSprint3Vista
+@{ Layout="~/Views/Shared/_AdminLayout.cshtml"; ViewData["Title"]="Vincular colaborador"; }
+<link rel="stylesheet" href="~/css/sprint3-flujos.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/wellness-vincular-colaborador-claro.css" asp-append-version="true" />
+<main class="s3-page s3-vincular-claro escath-view">
+  <div class="s3-hero"><small>WELLNESSHUB · ADMINISTRACIÓN</small><h1>Vincular colaborador</h1><p>Asociá las cuentas de acceso a los registros reales de personal. Verificá que coincidan antes de guardar.</p></div>
+  @if(TempData["S3Ok"]!=null){<div class="alert alert-success">@TempData["S3Ok"]</div>}
+  @if(TempData["S3Error"]!=null){<div class="alert alert-danger">@TempData["S3Error"]</div>}
+  <section class="s3-card"><h2>Asociar cuenta y registro</h2>
+    <form asp-action="Guardar" method="post" class="s3-form">
+      @Html.AntiForgeryToken()
+      <label>Cuenta de colaborador
+        <select name="usuarioId" class="form-select" required>
+          <option value="">Seleccioná una cuenta</option>
+          @foreach(var u in Model.Usuarios.Where(u=>!u.YaVinculado)){
+            <option value="@u.UsuarioId">@u.Correo</option>
+          }
+        </select>
+      </label>
+      <label>Colaborador de la base de datos (sin usuario vinculado)
+        <select name="personaId" class="form-select" required>
+          <option value="">Seleccioná el registro correcto</option>
+          @foreach(var p in Model.Personas){<option value="@p.PersonaId">@p.Nombre (ID @p.PersonaId)</option>}
+        </select>
+      </label>
+      <p>Solo se muestran registros activos todavía sin cuenta. Esta acción vincula el acceso a los horarios y citas de esa persona; confirmá la identidad antes de continuar.</p>
+      <button class="s3-button" type="submit">Vincular cuenta</button>
+    </form>
+    @if(!Model.Personas.Any()){<p class="s3-muted">No hay colaboradores activos sin vínculo. Si creaste solo una cuenta de Identity, un administrador debe registrar primero al colaborador en las tablas Persona y Colaborador.</p>}
+  </section>
+  <section class="s3-card"><h2>Registrar colaborador operativo</h2>
+    <p class="s3-muted">Para cuentas de colaborador que todavía no tienen un registro en Persona/Colaborador. Ingresá los datos reales de identificación; no se generarán datos ficticios.</p>
+    <form asp-action="RegistrarOperativo" method="post" class="s3-form">
+      @Html.AntiForgeryToken()
+      <label>Cuenta sin vínculo<select name="usuarioId" class="form-select" required><option value="">Elegí cuenta</option>
+        @foreach(var u in Model.Usuarios.Where(x=>!x.YaVinculado)){<option value="@u.UsuarioId">@u.Correo</option>}
+      </select></label>
+      <div class="s3-inline">
+        <label>Tipo de identificación<select name="tipoIdentificacionId" required class="form-select"><option value="">Elegí tipo</option>@foreach(var t in Model.TiposIdentificacion){<option value="@t.Id">@t.Nombre</option>}</select></label>
+        <label>Número de identificación<input name="numeroIdentificacion" maxlength="40" required class="form-control" /></label>
+      </div>
+      <div class="s3-inline">
+        <label>Nombre<input name="nombre" required maxlength="100" class="form-control" /></label>
+        <label>Primer apellido<input name="primerApellido" required maxlength="100" class="form-control" /></label>
+        <label>Segundo apellido<input name="segundoApellido" maxlength="100" class="form-control" /></label>
+      </div>
+      <label>Teléfono<input name="telefono" maxlength="30" class="form-control" /></label>
+      <button class="s3-button" type="submit">Registrar y vincular</button>
+    </form>
+
+  </section>
+  <section class="s3-card"><h2>Asignar servicios a un colaborador</h2>
+    <form asp-action="AsignarServicio" method="post" class="s3-inline">
+      @Html.AntiForgeryToken()
+      <label>Cuenta<select name="usuarioId" required class="form-select"><option value="">Elegí cuenta</option>
+        @foreach(var u in Model.Usuarios){<option value="@u.UsuarioId">@u.Correo</option>}
+      </select></label>
+      <label>Servicio<select name="servicioId" required class="form-select"><option value="">Elegí servicio</option>
+        @foreach(var s in Model.Servicios){<option value="@s.ServicioId">@s.Nombre</option>}
+      </select></label>
+      <button type="submit" class="s3-button">Asignar servicio</button>
+    </form>
+    <p class="s3-muted">Al asignar servicios, la cuenta podrá ofrecerse como profesional en las reservas. El horario se configura por separado en Agenda del Colaborador.</p>
+  </section>
+  <section class="s3-card"><h2>Cuentas registradas</h2>
+    <div class="table-responsive"><table class="table table-dark"><thead><tr><th>Cuenta</th><th>Vinculación</th></tr></thead>
+    <tbody>@foreach(var u in Model.Usuarios){<tr><td>@u.Correo</td><td>@(u.YaVinculado ? "Vinculada" : "Pendiente")</td></tr>}</tbody></table></div>
+  </section>
+</main>

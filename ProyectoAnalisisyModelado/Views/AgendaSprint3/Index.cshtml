@@ -1,0 +1,14 @@
+@model ProyectoAnalisisyModelado.Controllers.AgendaSprint3ViewModel
+@{Layout="~/Views/Shared/_ColaboradorLayout.cshtml";ViewData["Title"]="Agenda y disponibilidad";}
+<link rel="stylesheet" href="~/css/sprint3-flujos.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/wellness-colaborador-claro.css" asp-append-version="true" />
+<main class="s3-page s3-colab-agenda-light escath-view"><div class="s3-hero"><small>COLABORADOR</small><h1>Mi agenda y disponibilidad</h1><p>Configurá tus horarios y reprogramá únicamente tus citas futuras.</p></div>
+@if(TempData["S3Ok"]!=null){<div class="alert alert-success">@TempData["S3Ok"]</div>}
+@if(TempData["S3Error"]!=null){<div class="alert alert-danger">@TempData["S3Error"]</div>}
+<section class="s3-card"><h2>Agregar horario</h2><form asp-action="GuardarHorario" method="post" class="s3-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="0"/>
+<label>Día <select class="form-select" name="dia" required>@for(byte d=1;d<=7;d++){<option value="@d">@(new[]{"Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"}[d-1])</option>}</select></label>
+<label>Inicio<input class="form-control" type="time" name="inicio" required /></label><label>Fin<input class="form-control" type="time" name="fin" required /></label><button class="s3-button" type="submit">Guardar horario</button></form>
+<h3>Horarios configurados</h3><div class="table-responsive"><table class="table table-dark"><thead><tr><th>Día (1=Lun)</th><th>Inicio</th><th>Fin</th><th>Activo</th></tr></thead><tbody>@foreach(var h in Model.Horarios){<tr><td>@h.DiaSemana</td><td>@h.HoraInicio</td><td>@h.HoraFin</td><td>@(h.Activo?"Sí":"No")</td></tr>}</tbody></table></div></section>
+<section class="s3-card"><h2>Mis citas</h2><div class="table-responsive"><table class="table table-dark align-middle"><thead><tr><th>Cliente</th><th>Servicio</th><th>Inicio</th><th>Estado</th><th>Reprogramar</th></tr></thead><tbody>
+@foreach(var c in Model.Citas){<tr><td>@c.Cliente</td><td>@c.Servicio</td><td>@c.Inicio.ToString("dd/MM/yyyy HH:mm")</td><td>@c.Estado</td><td>@if(c.Editable){<form asp-action="Reprogramar" method="post" class="s3-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@c.Id"/><input type="datetime-local" class="form-control" name="nuevoInicio" required/><button class="s3-button" type="submit">Reprogramar</button></form>}</td></tr>}
+</tbody></table></div></section></main>

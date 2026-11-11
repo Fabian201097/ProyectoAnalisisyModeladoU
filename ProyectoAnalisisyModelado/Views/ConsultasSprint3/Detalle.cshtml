@@ -1,0 +1,12 @@
+@model List<ProyectoAnalisisyModelado.Controllers.MensajeSprint3Fila>
+@{Layout=User.IsInRole("Cliente") ? "~/Views/Shared/_ClienteLayout.cshtml" : User.IsInRole("Administrador") ? "~/Views/Shared/_AdminLayout.cshtml" : "~/Views/Shared/_ColaboradorLayout.cshtml";ViewData["Title"]="Detalle de consulta"; var consulta=(ProyectoAnalisisyModelado.Controllers.ConsultaSprint3Fila)ViewBag.Consulta;}
+<link rel="stylesheet" href="~/css/sprint3-flujos.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/wellness-consultas-claro.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/wellness-colaborador-claro.css" asp-append-version="true" />
+<main class="s3-page s3-consultas-claro s3-colab-consultas-light escath-view"><div class="s3-hero"><small>CONSULTA #@consulta.Id · @consulta.Estado</small><h1>@consulta.Asunto</h1><p>@consulta.Cliente</p><a class="s3-link" asp-action="Index">← Volver a consultas</a></div>
+@if(TempData["S3Ok"]!=null){<div class="alert alert-success">@TempData["S3Ok"]</div>}
+@if(TempData["S3Error"]!=null){<div class="alert alert-danger">@TempData["S3Error"]</div>}
+<section class="s3-card"><h2>Conversación</h2>
+@foreach(var m in Model){<article class="s3-message"><strong>@m.Autor</strong><small>@m.Fecha.ToString("dd/MM/yyyy HH:mm")</small><p>@m.Mensaje</p></article>}
+<form asp-action="Responder" method="post" class="s3-form"><input type="hidden" name="id" value="@consulta.Id"/>@Html.AntiForgeryToken()
+<label>Escribir respuesta<textarea class="form-control" name="mensaje" maxlength="2000" rows="4" required></textarea></label><button class="s3-button" type="submit">Guardar respuesta</button></form></section></main>

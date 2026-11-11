@@ -3,178 +3,105 @@
     ViewData["Title"] = "Mi perfil profesional";
     Layout = "~/Views/Shared/_ColaboradorLayout.cshtml";
 }
+<link rel="stylesheet" href="~/css/wellness-staff-pages.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/wellness-colaborador-claro.css" asp-append-version="true" />
 
-<style>
-    .instructor-profile-page {
-        max-width: 880px;
-        margin: 0 auto;
-        padding: 48px 16px 72px;
-        color: #f7f7f7;
-    }
-
-    .instructor-profile-page .profile-heading {
-        font-weight: 750;
-        font-size: clamp(1.7rem, 3vw, 2.2rem);
-        margin-bottom: 8px;
-        color: #fff;
-    }
-
-    .instructor-profile-page .profile-subtitle {
-        color: #b8c1cc;
-        margin-bottom: 26px;
-    }
-
-    .instructor-profile-page .profile-card {
-        background-color: #181a20;
-        border: 1px solid #343741;
-        border-radius: 16px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, .3);
-        padding: clamp(20px, 4vw, 36px);
-    }
-
-    .instructor-profile-page .form-label {
-        display: block;
-        color: #f8f8f8;
-        font-weight: 600;
-        margin-bottom: 8px;
-    }
-
-    .instructor-profile-page .form-control {
-        color: #fff;
-        background-color: #101217;
-        border: 1px solid #444956;
-        border-radius: 9px;
-        padding: 12px 14px;
-    }
-
-    .instructor-profile-page .form-control::placeholder {
-        color: #a5afbd;
-        opacity: 1;
-    }
-
-    .instructor-profile-page .form-control:focus {
-        color: #fff;
-        background-color: #101217;
-        border-color: #ffa000;
-        box-shadow: 0 0 0 3px rgba(255, 160, 0, .16);
-    }
-
-    .instructor-profile-page input[type="file"]::file-selector-button {
-        background-color: #393e49;
-        color: #fff;
-        border: 0;
-        padding: 8px 12px;
-        margin-right: 12px;
-        border-radius: 5px;
-    }
-
-    .instructor-profile-page .form-text {
-        color: #afb9c8;
-        margin-top: 7px;
-    }
-
-    .instructor-profile-page .profile-save-btn {
-        background: #ff8a00;
-        border: 1px solid #ff8a00;
-        color: #101010;
-        font-weight: 700;
-        border-radius: 8px;
-        padding: 11px 19px;
-    }
-
-    .instructor-profile-page .profile-save-btn:hover,
-    .instructor-profile-page .profile-save-btn:focus {
-        background: #ffac39;
-        border-color: #ffac39;
-        color: #101010;
-    }
-
-    .instructor-profile-page .profile-back-btn {
-        border: 1px solid #7e8794;
-        color: #f6f6f6;
-        border-radius: 8px;
-        padding: 11px 19px;
-    }
-
-    .instructor-profile-page .profile-back-btn:hover,
-    .instructor-profile-page .profile-back-btn:focus {
-        background: #333846;
-        color: #fff;
-    }
-
-    .instructor-profile-page .current-photo {
-        width: 140px;
-        height: 140px;
-        object-fit: cover;
-        border: 2px solid #ff9a00;
-        border-radius: 12px;
-    }
-
-    .instructor-profile-page .text-danger { color: #ff9d9d !important; }
-</style>
-
-<div class="instructor-profile-page escath-view">
-    <h1 class="profile-heading">Mi perfil profesional</h1>
-    <p class="profile-subtitle">
-        Actualizá tu información para que clientes y administradores puedan conocer tu experiencia.
-    </p>
+<div class="wh-colab-shell wh-colab-profile-light">
+    <section class="wh-colab-hero">
+        <div class="wh-colab-hero-grid">
+            <div>
+                <div class="wh-kicker-line"></div>
+                <div class="wh-admin-tag">Wellness Hub <span aria-hidden="true">|</span> Colaboradores</div>
+                <h1>Mi perfil profesional</h1>
+                <p>Actualizá tu información para que clientes y administradores puedan conocer la experiencia del instructor.</p>
+            </div>
+            <div class="wh-colab-figure">
+                <img src="~/images/colaborador-entrenador.png" alt="Entrenador Wellness Hub" asp-append-version="true" />
+            </div>
+        </div>
+    </section>
 
     @if (TempData["PerfilInstructorOK"] != null)
     {
-        <div class="alert alert-success" role="status">@TempData["PerfilInstructorOK"]</div>
+        <div class="wh-colab-alert">@TempData["PerfilInstructorOK"]</div>
     }
 
     <form asp-controller="PerfilInstructor"
           asp-action="Editar"
           method="post"
           enctype="multipart/form-data"
-          class="profile-card">
+          class="wh-colab-surface">
         @Html.AntiForgeryToken()
         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-        <div class="mb-4">
-            <label asp-for="Especialidad" class="form-label"></label>
-            <input asp-for="Especialidad"
-                   class="form-control"
-                   maxlength="120"
-                   placeholder="Ej.: Entrenamiento funcional" />
-            <span asp-validation-for="Especialidad" class="text-danger"></span>
-        </div>
-
-        <div class="mb-4">
-            <label asp-for="Certificaciones" class="form-label"></label>
-            <textarea asp-for="Certificaciones"
-                      class="form-control"
-                      maxlength="2000"
-                      rows="5"
-                      placeholder="Ej.: Certificación de entrenador personal..."></textarea>
-            <span asp-validation-for="Certificaciones" class="text-danger"></span>
-            <div class="form-text">En esta etapa describís tus certificaciones. Los documentos se agregarán después.</div>
-        </div>
-
-        <div class="mb-4">
-            <label asp-for="Foto" class="form-label"></label>
-            <input asp-for="Foto"
-                   type="file"
-                   accept="image/jpeg,image/png,image/webp"
-                   class="form-control" />
-            <span asp-validation-for="Foto" class="text-danger"></span>
-            <div class="form-text">Fotografía JPG, PNG o WebP, máximo 2 MB.</div>
-        </div>
-
-        @if (Model.TieneFoto)
-        {
-            <div class="mb-4">
-                <p class="form-label">Fotografía actual</p>
-                <img src="@Url.Action("Foto", "PerfilInstructor", new { id = Model.UsuarioId })"
-                     alt="Fotografía profesional actual"
-                     class="current-photo" />
+        <div class="wh-surface-title mb-4">
+            <div>
+                <h2>Mi perfil profesional</h2>
+                <p>Información del instructor</p>
             </div>
-        }
+        </div>
 
-        <div class="d-flex flex-wrap gap-2">
-            <button type="submit" class="btn profile-save-btn">Guardar cambios</button>
-            <a asp-controller="Colaborador" asp-action="Index" class="btn profile-back-btn">Volver al panel</a>
+        <div class="wh-colab-form-grid">
+            <div>
+                <div class="wh-colab-field">
+                    <div class="wh-colab-input-label">🏋️ Especialidad</div>
+                    <select asp-for="Especialidad" class="form-select">
+                        <option value="">Seleccioná una especialidad</option>
+                        <option value="CrossFit">CrossFit</option>
+                        <option value="Entrenamiento funcional">Entrenamiento funcional</option>
+                        <option value="Musculación">Musculación</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Pilates">Pilates</option>
+                        <option value="Spinning">Spinning</option>
+                        <option value="Nutrición deportiva">Nutrición deportiva</option>
+                    </select>
+                    <span asp-validation-for="Especialidad" class="text-danger"></span>
+                </div>
+
+                <div class="wh-colab-field">
+                    <div class="wh-colab-input-label">🎓 Certificaciones y formación</div>
+                    <textarea asp-for="Certificaciones"
+                              class="form-control"
+                              maxlength="2000"
+                              rows="5"
+                              placeholder="Ej.: Certificación de entrenador personal"></textarea>
+                    <span asp-validation-for="Certificaciones" class="text-danger"></span>
+                    <div class="form-text">En esta etapa describís tus certificaciones. Los documentos se agregarán después.</div>
+                </div>
+            </div>
+
+            <div>
+                <div class="wh-colab-field">
+                    <div class="wh-colab-input-label">📷 Fotografía profesional</div>
+                    <div class="wh-colab-form-grid" style="grid-template-columns:1fr 240px; gap:24px;">
+                        <div class="wh-upload-box">
+                            <span class="upload-icon">☁</span>
+                            <div class="mb-2 fw-bold">Arrastrá tu fotografía aquí o hacé clic para seleccionar</div>
+                            <div class="form-text mb-3">Fotografía JPG, PNG o WebP, máximo 2 MB.</div>
+                            <input asp-for="Foto" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                            <span asp-validation-for="Foto" class="text-danger d-block mt-2"></span>
+                        </div>
+
+                        <div class="wh-current-photo">
+                            <div class="wh-colab-input-label mb-3">🖼 Fotografía actual</div>
+                            @if (Model.TieneFoto)
+                            {
+                                <img src="@Url.Action("Foto", "PerfilInstructor", new { id = Model.UsuarioId })"
+                                     alt="Fotografía profesional actual" />
+                            }
+                            else
+                            {
+                                <img src="~/images/colaborador-entrenador.png" alt="Vista previa de entrenador" asp-append-version="true" />
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wh-btn-row">
+            <button type="submit" class="wh-btn-primary">✔ Guardar cambios</button>
+            <a asp-controller="Colaborador" asp-action="Index" class="wh-btn-secondary">← Volver al panel</a>
         </div>
     </form>
 </div>

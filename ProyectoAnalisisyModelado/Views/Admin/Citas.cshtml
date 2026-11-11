@@ -1,108 +1,137 @@
 @model ProyectoAnalisisyModelado.ViewModels.CitasAdminViewModel
 @{
     ViewData["Title"] = "Citas";
+    var total = Model?.Citas?.Count ?? 0;
+    var pendientes = Model?.Citas?.Count(c => !c.EsEstadoFinal && c.Estado.ToLower().Contains("pend")) ?? 0;
+    var finales = Model?.Citas?.Count(c => c.EsEstadoFinal) ?? 0;
+    var futuras = Model?.Citas?.Count(c => c.Inicio > DateTime.Now) ?? 0;
 }
+<link rel="stylesheet" href="~/css/wellness-staff-pages.css" asp-append-version="true" />
 
-<div class="container py-4 escath-view">
+<div class="wh-theme-page">
+    <section class="wh-hero">
+        <div class="wh-hero-grid">
+            <div>
+                <div class="wh-kicker-line"></div>
+                <div class="wh-admin-tag">Wellness Hub <span aria-hidden="true">|</span> Administración</div>
+                <h1>Gestión de citas</h1>
+                <p>Supervisá, filtrá y reasigná las citas registradas por los clientes en todo el sistema.</p>
+            </div>
+            <div class="wh-actions-inline">
+                <a asp-controller="Admin" asp-action="Index" class="wh-btn-secondary">← Volver al panel</a>
+            </div>
+        </div>
+    </section>
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-        <div>
-            <h2 class="fw-bold mb-1">Citas</h2>
-            <p class="text-secondary mb-0">Administra y reasigna las citas de todo el sistema.</p>
+    <section class="wh-surface">
+        <div class="wh-grid-4">
+            <div class="wh-stat-card"><div class="wh-stat-label">Citas visibles</div><div class="wh-stat-value">@total</div><div class="wh-stat-note">Resultado actual del filtro.</div></div>
+            <div class="wh-stat-card"><div class="wh-stat-label">Pendientes</div><div class="wh-stat-value">@pendientes</div><div class="wh-stat-note">Citas aún en proceso.</div></div>
+            <div class="wh-stat-card"><div class="wh-stat-label">Estados finales</div><div class="wh-stat-value">@finales</div><div class="wh-stat-note">Canceladas, finalizadas o cerradas.</div></div>
+            <div class="wh-stat-card"><div class="wh-stat-label">Próximas citas</div><div class="wh-stat-value">@futuras</div><div class="wh-stat-note">Con fecha futura programada.</div></div>
         </div>
-        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-warning">← Volver al Panel</a>
-    </div>
+    </section>
 
-    <!-- FILTROS -->
-    <form method="get" asp-controller="Admin" asp-action="Citas" class="row g-2 mb-4">
-        <div class="col-md-3">
-            <label asp-for="Buscar" class="form-label">Cliente o servicio</label>
-            <input asp-for="Buscar" class="form-control" maxlength="150" placeholder="Buscar..." />
+    <section class="wh-surface">
+        <div class="wh-surface-title">
+            <div>
+                <h2>Filtros de búsqueda</h2>
+                <p>Encontrá rápidamente una cita por cliente, estado, colaborador o rango de fechas.</p>
+            </div>
         </div>
-        <div class="col-md-2">
-            <label asp-for="EstadoId" class="form-label">Estado</label>
-            <select asp-for="EstadoId" asp-items="Model.Estados" class="form-select">
-                <option value="">Todos</option>
-            </select>
-        </div>
-        <div class="col-md-3">
-            <label asp-for="ColaboradorId" class="form-label">Colaborador</label>
-            <select asp-for="ColaboradorId" asp-items="Model.Colaboradores" class="form-select">
-                <option value="">Todos</option>
-            </select>
-        </div>
-        <div class="col-md-2">
-            <label asp-for="Desde" class="form-label">Desde</label>
-            <input asp-for="Desde" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
-        </div>
-        <div class="col-md-2">
-            <label asp-for="Hasta" class="form-label">Hasta</label>
-            <input asp-for="Hasta" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
-        </div>
-        <div class="col-12 d-flex gap-2">
-            <button type="submit" class="btn btn-warning">Filtrar</button>
-            <a asp-controller="Admin" asp-action="Citas" class="btn btn-outline-light">Limpiar</a>
-        </div>
-    </form>
 
-    <!-- TABLA -->
-    <div class="card bg-black border-warning shadow">
-        <div class="card-body">
-            <p class="text-secondary mb-3">
-                Citas encontradas: <strong class="text-white">@Model.Citas.Count</strong>
-                @if (Model.LimiteAlcanzado)
-                {
-                    <span class="text-warning ms-2">(se muestran las 200 más recientes; usa los filtros para acotar)</span>
-                }
-            </p>
+        <form method="get" asp-controller="Admin" asp-action="Citas" class="wh-form-grid-appointments">
+            <div class="wh-field">
+                <label asp-for="Buscar">Cliente o servicio</label>
+                <input asp-for="Buscar" class="form-control" maxlength="150" placeholder="Buscar..." />
+            </div>
+            <div class="wh-field">
+                <label asp-for="EstadoId">Estado</label>
+                <select asp-for="EstadoId" asp-items="Model.Estados" class="form-select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="wh-field">
+                <label asp-for="ColaboradorId">Colaborador</label>
+                <select asp-for="ColaboradorId" asp-items="Model.Colaboradores" class="form-select">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+            <div class="wh-field">
+                <label asp-for="Desde">Desde</label>
+                <input asp-for="Desde" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+            </div>
+            <div class="wh-field">
+                <label asp-for="Hasta">Hasta</label>
+                <input asp-for="Hasta" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+            </div>
+            <div class="wh-actions-inline">
+                <button type="submit" class="wh-btn-primary">Filtrar</button>
+                <a asp-controller="Admin" asp-action="Citas" class="wh-btn-secondary">Limpiar</a>
+            </div>
+        </form>
+    </section>
 
-            <div class="table-responsive">
-                <table class="table table-dark table-hover align-middle">
+    <section class="wh-surface">
+        <div class="wh-surface-title">
+            <div>
+                <h2>Listado de citas</h2>
+                <p>
+                    Citas encontradas: <strong>@total</strong>
+                    @if (Model.LimiteAlcanzado)
+                    {
+                        <span class="ms-2 text-warning">(se muestran las 200 más recientes; usa los filtros para acotar)</span>
+                    }
+                </p>
+            </div>
+        </div>
+
+        @if (!Model.Citas.Any())
+        {
+            <div class="wh-empty-state">No se encontraron citas con los filtros actuales.</div>
+        }
+        else
+        {
+            <div class="wh-list-table table-responsive">
+                <table class="table align-middle">
                     <thead>
-                        <tr class="text-warning">
-                            <th scope="col">ID</th>
-                            <th scope="col">Cliente</th>
-                            <th scope="col">Servicio</th>
-                            <th scope="col">Colaborador</th>
-                            <th scope="col">Fecha y hora</th>
-                            <th scope="col">Estado</th>
-                            <th scope="col" class="text-center">Acciones</th>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>Profesional</th>
+                            <th>Fecha y hora</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @if (!Model.Citas.Any())
+                        @foreach (var cita in Model.Citas)
                         {
-                            <tr><td colspan="7" class="text-center text-secondary">No se encontraron citas.</td></tr>
-                        }
-                        else
-                        {
-                            @foreach (var cita in Model.Citas)
-                            {
-                                <tr>
-                                    <td>@cita.CitaId</td>
-                                    <td><strong>@cita.Cliente</strong></td>
-                                    <td>@cita.Servicio</td>
-                                    <td>@cita.Colaborador</td>
-                                    <td>@cita.Inicio.ToString("dd/MM/yyyy HH:mm") – @cita.Fin.ToString("HH:mm")</td>
-                                    <td>
-                                        <span class="badge @(cita.EsEstadoFinal ? "bg-secondary" : "bg-success")">@cita.Estado</span>
-                                    </td>
-                                    <td class="text-center text-nowrap">
-                                        <a asp-controller="Admin" asp-action="DetalleCita" asp-route-id="@cita.CitaId"
-                                           class="btn btn-sm btn-outline-info me-1">Ver</a>
+                            var esFinal = cita.EsEstadoFinal;
+                            <tr>
+                                <td>#@cita.CitaId</td>
+                                <td><strong>@cita.Cliente</strong></td>
+                                <td>@cita.Servicio</td>
+                                <td>@cita.Colaborador</td>
+                                <td>@cita.Inicio.ToString("dd/MM/yyyy HH:mm") – @cita.Fin.ToString("HH:mm")</td>
+                                <td>
+                                    <span class="wh-state-chip @(esFinal ? "final" : null)">@cita.Estado</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="wh-actions-cell">
+                                        <a asp-controller="Admin" asp-action="DetalleCita" asp-route-id="@cita.CitaId" class="wh-btn-secondary">Ver</a>
                                         @if (!cita.EsEstadoFinal && cita.Inicio > DateTime.Now)
                                         {
-                                            <a asp-controller="Admin" asp-action="ReasignarCita" asp-route-id="@cita.CitaId"
-                                               class="btn btn-sm btn-outline-warning">Reasignar</a>
+                                            <a asp-controller="Admin" asp-action="ReasignarCita" asp-route-id="@cita.CitaId" class="wh-btn-primary">Reasignar</a>
                                         }
-                                    </td>
-                                </tr>
-                            }
+                                    </div>
+                                </td>
+                            </tr>
                         }
                     </tbody>
                 </table>
             </div>
-        </div>
-    </div>
+        }
+    </section>
 </div>

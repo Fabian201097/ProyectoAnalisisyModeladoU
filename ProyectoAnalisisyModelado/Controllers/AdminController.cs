@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -49,10 +49,7 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return View();
         }
-        public IActionResult Membresia()
-        {
-            return View();
-        }
+
         public IActionResult Pagos()
         {
             return View();
@@ -61,10 +58,7 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return View();
         }
-        public IActionResult Citas()
-        {
-            return View();
-        }
+
         public IActionResult Entrenamiento()
         {
             return View();
@@ -81,13 +75,10 @@ namespace ProyectoAnalisisyModelado.Controllers
         {
             return View();
         }
-        public IActionResult Horarios()
-        {
-            return View();
-        }
+
         public IActionResult Inventario()
         {
-            return View();
+            return RedirectToAction("Index", "InventarioSprint3");
         }
         public IActionResult Notificaciones()
         {
