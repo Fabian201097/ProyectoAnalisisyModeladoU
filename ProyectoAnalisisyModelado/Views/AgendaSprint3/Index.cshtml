@@ -8,7 +8,52 @@
 <section class="s3-card"><h2>Agregar horario</h2><form asp-action="GuardarHorario" method="post" class="s3-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="0"/>
 <label>Día <select class="form-select" name="dia" required>@for(byte d=1;d<=7;d++){<option value="@d">@(new[]{"Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"}[d-1])</option>}</select></label>
 <label>Inicio<input class="form-control" type="time" name="inicio" required /></label><label>Fin<input class="form-control" type="time" name="fin" required /></label><button class="s3-button" type="submit">Guardar horario</button></form>
-<h3>Horarios configurados</h3><div class="table-responsive"><table class="table table-dark"><thead><tr><th>Día (1=Lun)</th><th>Inicio</th><th>Fin</th><th>Activo</th></tr></thead><tbody>@foreach(var h in Model.Horarios){<tr><td>@h.DiaSemana</td><td>@h.HoraInicio</td><td>@h.HoraFin</td><td>@(h.Activo?"Sí":"No")</td></tr>}</tbody></table></div></section>
+<h3>Horarios configurados</h3>
+<div class="table-responsive">
+    <table class="table table-dark align-middle">
+        <thead>
+            <tr><th>Día</th><th>Inicio</th><th>Fin</th><th>Activo</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+        @{
+            var dias = new[] { "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo" };
+        }
+        @foreach (var horario in Model.Horarios)
+        {
+            <tr>
+                <td>@(horario.DiaSemana >= 1 && horario.DiaSemana <= 7 ? dias[horario.DiaSemana - 1] : "—")</td>
+                <td>@horario.HoraInicio</td>
+                <td>@horario.HoraFin</td>
+                <td>@(horario.Activo ? "Sí" : "No")</td>
+                <td>
+                    <details>
+                        <summary>Editar horario</summary>
+                        <form asp-action="GuardarHorario" method="post" class="s3-inline mt-2">
+                            <input type="hidden" name="id" value="@horario.HorarioColaboradorId" />
+                            <label>Día
+                                <select class="form-select" name="dia" required>
+                                    @for (var i = 0; i < dias.Length; i++)
+                                    {
+                                        <option value="@(i + 1)" selected="@(horario.DiaSemana == i + 1)">@dias[i]</option>
+                                    }
+                                </select>
+                            </label>
+                            <label>Inicio
+                                <input class="form-control" type="time" name="inicio" step="1" value="@horario.HoraInicio.ToString(@"hh\:mm\:ss")" required />
+                            </label>
+                            <label>Fin
+                                <input class="form-control" type="time" name="fin" step="1" value="@horario.HoraFin.ToString(@"hh\:mm\:ss")" required />
+                            </label>
+                            <button class="s3-button" type="submit">Guardar cambios</button>
+                        </form>
+                    </details>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+</section>
 <section class="s3-card"><h2>Mis citas</h2><div class="table-responsive"><table class="table table-dark align-middle"><thead><tr><th>Cliente</th><th>Servicio</th><th>Inicio</th><th>Estado</th><th>Reprogramar</th></tr></thead><tbody>
 @foreach(var c in Model.Citas){<tr><td>@c.Cliente</td><td>@c.Servicio</td><td>@c.Inicio.ToString("dd/MM/yyyy HH:mm")</td><td>@c.Estado</td><td>@if(c.Editable){<form asp-action="Reprogramar" method="post" class="s3-inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@c.Id"/><input type="datetime-local" class="form-control" name="nuevoInicio" required/><button class="s3-button" type="submit">Reprogramar</button></form>}</td></tr>}
 </tbody></table></div></section></main>

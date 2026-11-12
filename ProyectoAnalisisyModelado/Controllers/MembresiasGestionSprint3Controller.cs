@@ -6,29 +6,30 @@ using ProyectoAnalisisyModelado.Services;
 using Microsoft.Data.SqlClient;
 
 namespace ProyectoAnalisisyModelado.Controllers;
+
 public class MembresiaSolicitudSprint3
 {
-    public long Id { get; set; }
-    public string Cliente { get; set; } = "";
-    public string Plan { get; set; } = "";
-    public string Estado { get; set; } = "";
-    public decimal Precio { get; set; }
-    public DateTime Inicio { get; set; }
-    public DateTime Vencimiento { get; set; }
-    public bool Aprobada { get; set; }
+	public long Id { get; set; }
+	public string Cliente { get; set; } = "";
+	public string Plan { get; set; } = "";
+	public string Estado { get; set; } = "";
+	public decimal Precio { get; set; }
+	public DateTime Inicio { get; set; }
+	public DateTime Vencimiento { get; set; }
+	public bool Aprobada { get; set; }
 }
-[Authorize(Roles="Administrador")]
+[Authorize(Roles = "Administrador")]
 public class MembresiasGestionSprint3Controller : Controller
 {
-    private readonly Sprint3Db _db;
-    private readonly UserManager<IdentityUser> _users;
-    public MembresiasGestionSprint3Controller(AppDbContext db, UserManager<IdentityUser> users)
-    { _db = new Sprint3Db(db); _users = users; }
+	private readonly Sprint3Db _db;
+	private readonly UserManager<IdentityUser> _users;
+	public MembresiasGestionSprint3Controller(AppDbContext db, UserManager<IdentityUser> users)
+	{ _db = new Sprint3Db(db); _users = users; }
 
-    [HttpGet]
-    public async Task<IActionResult> Index()
-    {
-        var filas = await _db.List(@"SELECT mc.MembresiaClienteId,mc.PrecioAplicado,mc.FechaInicio,mc.FechaVencimiento,
+	[HttpGet]
+	public async Task<IActionResult> Index()
+	{
+		var filas = await _db.List(@"SELECT mc.MembresiaClienteId,mc.PrecioAplicado,mc.FechaInicio,mc.FechaVencimiento,
           p.Nombre+' '+p.PrimerApellido Cliente,pm.Nombre [Plan],em.Nombre Estado,
           CONVERT(bit,CASE WHEN EXISTS(SELECT 1 FROM dbo.HistorialEstadoMembresia h
              WHERE h.MembresiaClienteId=mc.MembresiaClienteId AND h.Observacion='APROBADA_PENDIENTE_PAGO') THEN 1 ELSE 0 END) Aprobada
@@ -36,22 +37,27 @@ public class MembresiasGestionSprint3Controller : Controller
           JOIN dbo.PlanMembresia pm ON pm.PlanMembresiaId=mc.PlanMembresiaId
           JOIN dbo.EstadoMembresia em ON em.EstadoMembresiaId=mc.EstadoMembresiaId
           ORDER BY mc.MembresiaClienteId DESC",
-          r => new MembresiaSolicitudSprint3 {
-            Id=Sprint3Db.L(r,"MembresiaClienteId"),Cliente=Sprint3Db.S(r,"Cliente"),
-            Plan=Sprint3Db.S(r,"Plan"),Estado=Sprint3Db.S(r,"Estado"),Precio=Sprint3Db.D(r,"PrecioAplicado"),
-            Inicio=Sprint3Db.Dt(r,"FechaInicio"),Vencimiento=Sprint3Db.Dt(r,"FechaVencimiento"),
-            Aprobada=Convert.ToBoolean(r["Aprobada"])
-          });
-        return View(filas);
-    }
+		  r => new MembresiaSolicitudSprint3
+		  {
+			  Id = Sprint3Db.L(r, "MembresiaClienteId"),
+			  Cliente = Sprint3Db.S(r, "Cliente"),
+			  Plan = Sprint3Db.S(r, "Plan"),
+			  Estado = Sprint3Db.S(r, "Estado"),
+			  Precio = Sprint3Db.D(r, "PrecioAplicado"),
+			  Inicio = Sprint3Db.Dt(r, "FechaInicio"),
+			  Vencimiento = Sprint3Db.Dt(r, "FechaVencimiento"),
+			  Aprobada = Convert.ToBoolean(r["Aprobada"])
+		  });
+		return View(filas);
+	}
 
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Resolver(long id,string decision)
-    {
-        if(id<=0 || decision is not ("APROBAR" or "RECHAZAR")) return BadRequest();
-        // EstadoMembresia en el respaldo no tiene APROBADA. La aprobación queda auditada
-        // en HistorialEstadoMembresia y la solicitud sigue PENDIENTE hasta un pago verificado.
-        var sql=@"SET XACT_ABORT ON; BEGIN TRY
+	[HttpPost, ValidateAntiForgeryToken]
+	public async Task<IActionResult> Resolver(long id, string decision)
+	{
+		if (id <= 0 || decision is not ("APROBAR" or "RECHAZAR")) return BadRequest();
+		// EstadoMembresia en el respaldo no tiene APROBADA. La aprobación queda auditada
+		// en HistorialEstadoMembresia y la solicitud sigue PENDIENTE hasta un pago verificado.
+		var sql = @"SET XACT_ABORT ON; BEGIN TRY
            BEGIN TRAN;
            DECLARE @actual tinyint,@codigo varchar(20),@nuevo tinyint;
            SELECT @actual=mc.EstadoMembresiaId FROM dbo.MembresiaCliente mc WITH(UPDLOCK,HOLDLOCK) WHERE mc.MembresiaClienteId=@id;
@@ -71,20 +77,22 @@ public class MembresiasGestionSprint3Controller : Controller
            INSERT dbo.HistorialEstadoMembresia(MembresiaClienteId,EstadoMembresiaId,FechaCambio,UsuarioId,Observacion)
               VALUES(@id,@nuevo,SYSDATETIME(),@usuario,CASE WHEN @decision='APROBAR' THEN 'APROBADA_PENDIENTE_PAGO' ELSE 'RECHAZADA_POR_ADMIN' END);
            COMMIT; END TRY BEGIN CATCH IF @@TRANCOUNT>0 ROLLBACK; THROW; END CATCH";
-        try {
-            await _db.Run(sql,Sprint3Db.P("@id",id),Sprint3Db.P("@usuario",_users.GetUserId(User)),Sprint3Db.P("@decision",decision));
-            TempData["S3Ok"] = decision=="APROBAR" ? "Solicitud aprobada; pendiente de pago confirmado." : "Solicitud rechazada.";
-        }catch(SqlException ex) when(ex.Number is 51101 or 51102 or 51103 or 51104){TempData["S3Error"]=ex.Message;}
-        return RedirectToAction(nameof(Index));
-    }
+		try
+		{
+			await _db.Run(sql, Sprint3Db.P("@id", id), Sprint3Db.P("@usuario", _users.GetUserId(User)), Sprint3Db.P("@decision", decision));
+			TempData["S3Ok"] = decision == "APROBAR" ? "Solicitud aprobada; pendiente de pago confirmado." : "Solicitud rechazada.";
+		}
+		catch (SqlException ex) when (ex.Number is 51101 or 51102 or 51103 or 51104) { TempData["S3Error"] = ex.Message; }
+		return RedirectToAction(nameof(Index));
+	}
 
-    [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Activar(long id,long pagoId)
-    {
-        if(id<=0||pagoId<=0)return BadRequest();
-        // Un pago confirmado EXISTENTE se asocia mediante el historial. No se simula un cobro.
-        // Evita reutilizar ese mismo pago para activar otra membresía.
-        var sql=@"SET XACT_ABORT ON; BEGIN TRY
+	[HttpPost, ValidateAntiForgeryToken]
+	public async Task<IActionResult> Activar(long id, long pagoId)
+	{
+		if (id <= 0 || pagoId <= 0) return BadRequest();
+		// Un pago confirmado EXISTENTE se asocia mediante el historial. No se simula un cobro.
+		// Evita reutilizar ese mismo pago para activar otra membresía.
+		var sql = @"SET XACT_ABORT ON; BEGIN TRY
           BEGIN TRAN;
           DECLARE @lockResult int;
           DECLARE @resource nvarchar(255)='SPRINT3_PAGO_'+CONVERT(varchar(20),@pago);
@@ -110,10 +118,12 @@ public class MembresiasGestionSprint3Controller : Controller
           INSERT dbo.HistorialEstadoMembresia(MembresiaClienteId,EstadoMembresiaId,FechaCambio,UsuarioId,Observacion)
             VALUES(@id,@activo,SYSDATETIME(),@usuario,'PAGO_CONFIRMADO_ID:'+CONVERT(varchar(20),@pago));
           COMMIT; END TRY BEGIN CATCH IF @@TRANCOUNT>0 ROLLBACK; THROW; END CATCH";
-        try {
-            await _db.Run(sql,Sprint3Db.P("@id",id),Sprint3Db.P("@pago",pagoId),Sprint3Db.P("@usuario",_users.GetUserId(User)));
-            TempData["S3Ok"]="Membresía activada utilizando un pago previamente confirmado.";
-        }catch(SqlException ex) when(ex.Number is >=51105 and <=51110){TempData["S3Error"]=ex.Message;}
-        return RedirectToAction(nameof(Index));
-    }
+		try
+		{
+			await _db.Run(sql, Sprint3Db.P("@id", id), Sprint3Db.P("@pago", pagoId), Sprint3Db.P("@usuario", _users.GetUserId(User)));
+			TempData["S3Ok"] = "Membresía activada utilizando un pago previamente confirmado.";
+		}
+		catch (SqlException ex) when (ex.Number is >= 51105 and <= 51110) { TempData["S3Error"] = ex.Message; }
+		return RedirectToAction(nameof(Index));
+	}
 }

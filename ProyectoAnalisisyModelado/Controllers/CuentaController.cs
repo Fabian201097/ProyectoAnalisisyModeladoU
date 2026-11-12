@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using ProyectoAnalisisyModelado.Data;
 using ProyectoAnalisisyModelado.Infrastructure;
 using ProyectoAnalisisyModelado.Models;
+using ProyectoAnalisisyModelado.Services;
 using ProyectoAnalisisyModelado.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 
@@ -187,22 +188,7 @@ namespace ProyectoAnalisisyModelado.Controllers
 						Activo = true
 					};
 
-					_context.Personas.Add(persona);
-					await _context.SaveChangesAsync();
-
-					var cliente = new Cliente
-					{
-						IdCliente = persona.PersonaId,
-						CuentaActiva = true
-					};
-
-					_context.Clientes.Add(cliente);
-
-					_context.Entry(cliente)
-						.Property("FechaRegistro")
-						.CurrentValue = DateTime.UtcNow.Date;
-
-					await _context.SaveChangesAsync();
+					await RegistroCliente.GuardarAsync(_context, persona);
 
 					// Confirmar ambas inserciones
 					await transaccion.CommitAsync();

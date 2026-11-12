@@ -17,6 +17,25 @@
                 <strong>Rol:</strong> @Model.Rol
             </div>
 
+            @if (Model.EsCliente)
+            {
+                <section class="border border-secondary rounded p-3 mb-4" aria-labelledby="membresia-cliente">
+                    <h3 id="membresia-cliente" class="h5">Última membresía registrada</h3>
+                    @if (Model.VencimientoMembresia is DateTime vencimiento)
+                    {
+                        <dl class="row mb-0">
+                            <dt class="col-sm-4">Plan</dt><dd class="col-sm-8">@Model.PlanMembresia</dd>
+                            <dt class="col-sm-4">Estado</dt><dd class="col-sm-8">@Model.EstadoMembresia</dd>
+                            <dt class="col-sm-4">Vencimiento</dt><dd class="col-sm-8">@vencimiento.ToString("dd/MM/yyyy")</dd>
+                        </dl>
+                    }
+                    else
+                    {
+                        <p class="mb-0">Sin membresía registrada.</p>
+                    }
+                </section>
+            }
+
             <form method="post" asp-controller="Admin" asp-action="EditarUsuario">
                 @Html.AntiForgeryToken()
                 <input type="hidden" asp-for="UsuarioId" />

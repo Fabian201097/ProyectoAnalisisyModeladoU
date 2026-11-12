@@ -1,0 +1,84 @@
+﻿@model ProyectoAnalisisyModelado.ViewModels.RegistroUsuarioAdminViewModel
+@{ ViewData["Title"] = "Registrar usuario"; }
+
+<main class="container py-4 escath-view" style="max-width: 820px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">Registrar usuario</h1>
+        <a asp-action="Usuarios" class="btn btn-outline-warning">Volver a usuarios</a>
+    </div>
+
+    <form asp-action="RegistrarUsuario" method="post" class="card bg-black text-light border-warning p-4">
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Rol" class="form-label"></label>
+                <select asp-for="Rol" class="form-select">
+                    <option value="Cliente">Cliente</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Correo" class="form-label"></label>
+                <input asp-for="Correo" class="form-control" autocomplete="off" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="PrimerApellido" class="form-label"></label>
+                <input asp-for="PrimerApellido" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="SegundoApellido" class="form-label"></label>
+                <input asp-for="SegundoApellido" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Telefono" class="form-label"></label>
+                <input asp-for="Telefono" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ConfirmarPassword" class="form-label"></label>
+                <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
+            </div>
+        </div>
+
+        <fieldset id="datos-cliente" class="mt-4">
+            <legend class="h5">Datos del cliente</legend>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="TipoIdentificacionId" class="form-label"></label>
+                    <select asp-for="TipoIdentificacionId" asp-items="Model.TiposIdentificacion" class="form-select">
+                        <option value="">Seleccioná un tipo</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="NumeroIdentificacion" class="form-label"></label>
+                    <input asp-for="NumeroIdentificacion" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="FechaNacimiento" class="form-label"></label>
+                    <input asp-for="FechaNacimiento" class="form-control" />
+                </div>
+            </div>
+        </fieldset>
+        <div class="mt-4"><button type="submit" class="btn btn-warning">Crear cuenta</button></div>
+    </form>
+</main>
+
+@section Scripts {
+    <script>
+        const rolRegistro = document.getElementById('Rol');
+        const datosCliente = document.getElementById('datos-cliente');
+        function actualizarCamposCliente() {
+            datosCliente.hidden = rolRegistro.value !== 'Cliente';
+            datosCliente.disabled = datosCliente.hidden;
+        }
+        rolRegistro.addEventListener('change', actualizarCamposCliente);
+        actualizarCamposCliente();
+    </script>
+}
