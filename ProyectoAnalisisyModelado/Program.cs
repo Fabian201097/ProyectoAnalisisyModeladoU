@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ProyectoAnalisisyModelado.Data;
 using ProyectoAnalisisyModelado.Infrastructure;
+using ProyectoAnalisisyModelado.Services;
+using QuestPDF.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +51,10 @@ builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
 });
 builder.Services.Configure<CorreoOptions>(builder.Configuration.GetSection("Correo"));
 builder.Services.AddTransient<ICorreoSender, SmtpCorreoSender>();
+builder.Services.AddScoped<FacturaPdfService>();
+builder.Services.AddScoped<PagoSandboxService>();
+
+QuestPDF.Settings.License = LicenseType.Community;
 
 
 var app = builder.Build();

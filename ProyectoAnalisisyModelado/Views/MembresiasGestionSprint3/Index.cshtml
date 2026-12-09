@@ -1,17 +1,220 @@
 @model List<ProyectoAnalisisyModelado.Controllers.MembresiaSolicitudSprint3>
-@{ Layout="~/Views/Shared/_AdminLayout.cshtml"; ViewData["Title"]="Solicitudes de membresía"; }
-<link rel="stylesheet" href="~/css/sprint3-flujos.css" asp-append-version="true" />
-<link rel="stylesheet" href="~/css/wellness-membresias-claro.css" asp-append-version="true" />
-<main class="s3-page s3-membresias-claro escath-view"><div class="s3-hero"><small>ADMINISTRACIÓN</small><h1>Solicitudes de membresía</h1><p>Revisá solicitudes pendientes. La aprobación no registra ni confirma un pago.</p></div>
-@if(TempData["S3Ok"]!=null){<div class="alert alert-success">@TempData["S3Ok"]</div>}
-@if(TempData["S3Error"]!=null){<div class="alert alert-danger">@TempData["S3Error"]</div>}
-<section class="s3-card"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h2 class="mb-0">Solicitudes registradas</h2><a asp-controller="Admin" asp-action="Membresia" class="s3-link">← Planes de membresía</a></div><div class="table-responsive"><table class="table table-dark align-middle"><thead><tr><th>ID</th><th>Cliente</th><th>Plan</th><th>Monto</th><th>Estado</th><th>Vencimiento</th><th>Acciones</th></tr></thead><tbody>
-@foreach(var m in Model){<tr><td>@m.Id</td><td>@m.Cliente</td><td>@m.Plan</td><td>₡@m.Precio.ToString("N2")</td><td>@m.Estado @if(m.Aprobada && m.Estado.Contains("Pend",StringComparison.OrdinalIgnoreCase)){<span class="badge bg-info text-dark">Aprobada, pendiente de pago</span>}</td><td>@m.Vencimiento.ToString("dd/MM/yyyy")</td><td><div class="s3-actions">
-@if(m.Estado.Contains("Pend",StringComparison.OrdinalIgnoreCase) && !m.Aprobada){
-<form asp-action="Resolver" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@m.Id"/><button name="decision" value="APROBAR" class="s3-button" type="submit">Aprobar</button><button name="decision" value="RECHAZAR" class="s3-button s3-outline" type="submit">Rechazar</button></form>}
-@if(m.Aprobada && m.Estado.Contains("Pend",StringComparison.OrdinalIgnoreCase)){
-<form asp-action="Activar" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@m.Id" />
-<label class="small">ID de pago confirmado <input type="number" class="form-control" name="pagoId" min="1" required /></label>
-<button class="s3-button" type="submit">Activar con pago verificado</button></form>}
-</div></td></tr>}
-</tbody></table></div></section></main>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Solicitudes de membresía";
+}
+
+<link rel="stylesheet"
+      href="~/css/sprint3-flujos.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/css/wellness-membresias-claro.css"
+      asp-append-version="true" />
+
+<main class="s3-page s3-membresias-claro escath-view">
+
+    <div class="s3-hero">
+
+        <small>ADMINISTRACIÓN</small>
+
+        <h1>Solicitudes de membresía</h1>
+
+        <p>
+            Revisá y gestioná las solicitudes de membresía.
+            Las membresías se activan automáticamente
+            después de confirmar el pago.
+        </p>
+
+    </div>
+
+    @if (TempData["S3Ok"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["S3Ok"]
+        </div>
+    }
+
+    @if (TempData["S3Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["S3Error"]
+        </div>
+    }
+
+    <section class="s3-card">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+            <h2 class="mb-0">
+                Solicitudes registradas
+            </h2>
+
+            <a asp-controller="Admin"
+               asp-action="Membresia"
+               class="s3-link">
+                ← Planes de membresía
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-dark align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Plan</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                        <th>Vencimiento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7"
+                                class="text-center py-4">
+                                No hay solicitudes registradas.
+                            </td>
+                        </tr>
+                    }
+
+                    @foreach (var m in Model)
+                    {
+                        var pendiente = m.Estado.Contains(
+                            "Pend",
+                            StringComparison.OrdinalIgnoreCase);
+
+                        <tr>
+
+                            <td>@m.Id</td>
+
+                            <td>@m.Cliente</td>
+
+                            <td>@m.Plan</td>
+
+                            <td>₡@m.Precio.ToString("N2")</td>
+
+                            <td>
+
+                                @if (pendiente && m.Aprobada)
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        Aprobada, pendiente de pago
+                                    </span>
+                                }
+                                else if (pendiente)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pendiente de aprobación
+                                    </span>
+                                }
+                                else if (m.Estado.Equals(
+                                    "ACTIVA",
+                                    StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <span class="badge bg-success">
+                                        Activa
+                                    </span>
+                                }
+                                else if (m.Estado.Equals(
+                                    "CANCELADA",
+                                    StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <span class="badge bg-danger">
+                                        Cancelada
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @m.Estado
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @if (pendiente)
+                                {
+                                    <span>Pendiente de activación</span>
+                                }
+                                else
+                                {
+                                    @m.Vencimiento.ToString("dd/MM/yyyy")
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="s3-actions">
+
+                                    @if (pendiente && !m.Aprobada)
+                                    {
+                                        <form asp-action="Resolver"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@m.Id" />
+
+                                            <button name="decision"
+                                                    value="APROBAR"
+                                                    class="s3-button"
+                                                    type="submit">
+                                                Aprobar
+                                            </button>
+
+                                            <button name="decision"
+                                                    value="RECHAZAR"
+                                                    class="s3-button s3-outline"
+                                                    type="submit"
+                                                    onclick="return confirm('¿Deseás rechazar esta solicitud?')">
+                                                Rechazar
+                                            </button>
+
+                                        </form>
+                                    }
+                                    else if (pendiente && m.Aprobada)
+                                    {
+                                        <a asp-controller="Admin"
+                                           asp-action="Pagos"
+                                           class="s3-button">
+                                            Ir a pagos
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="small">
+                                            Sin acciones disponibles
+                                        </span>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>

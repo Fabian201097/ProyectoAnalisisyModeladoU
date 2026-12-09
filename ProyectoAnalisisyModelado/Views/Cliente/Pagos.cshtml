@@ -1,351 +1,270 @@
+@model ProyectoAnalisisyModelado.ViewModels.PagoMembresiaViewModel
+
 @{
     ViewData["Title"] = "Pagos";
 }
 
 <div class="container-fluid py-4 bg-dark text-light min-vh-100 escath-view">
 
-
-    <!-- HEADER -->
-
     <div class="d-flex justify-content-between align-items-center mb-5">
-
         <div>
-
-            <h2 class="fw-bold mb-1">
-                Pago de Membresía
-            </h2>
-
+            <h2 class="fw-bold mb-1">Pago de membresía</h2>
             <p class="text-secondary mb-0">
-                Realiza el pago para mantener activa tu membresía.
+                Consultá y realizá el pago de tu membresía.
             </p>
-
         </div>
-
 
         <a asp-controller="Cliente"
            asp-action="Index"
            class="btn btn-outline-warning">
-
-            ← Volver al Panel
-
+            ← Volver al panel
         </a>
-
     </div>
-
-
-
-    <!-- ESTADO ACTUAL -->
-
-    <div class="alert alert-warning text-dark shadow mb-5">
-
-        <h4 class="fw-bold">
-            Membresía actual: Premium
-        </h4>
-
-        <p class="mb-0">
-
-            Monto de renovación:
-            <strong>$60</strong>
-
-            |
-
-            Estado:
-
-            <span class="badge bg-success">
-                Activa
-            </span>
-
-        </p>
-
-    </div>
-
-
-
-
-    <div class="row g-4">
-
-
-
-        <!-- FORMULARIO DE PAGO -->
-
-
-        <div class="col-lg-7">
-
-
-            <div class="card bg-black border-warning shadow">
-
-
-                <div class="card-header bg-warning text-dark">
-
-                    <h4 class="mb-0">
-                        Información de Pago
-                    </h4>
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <form>
-
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Nombre del titular
-                            </label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   value="Juan Pérez">
-
-                        </div>
-
-
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Número de tarjeta
-                            </label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   placeholder="0000 0000 0000 0000">
-
-                        </div>
-
-
-
-                        <div class="row">
-
-
-                            <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    Fecha vencimiento
-                                </label>
-
-                                <input type="text"
-                                       class="form-control"
-                                       placeholder="MM/AA">
-
-                            </div>
-
-
-
-                            <div class="col-md-6 mb-3">
-
-                                <label class="form-label">
-                                    CVV
-                                </label>
-
-                                <input type="password"
-                                       class="form-control"
-                                       placeholder="***">
-
-                            </div>
-
-
-                        </div>
-
-
-
-
-                        <div class="mb-4">
-
-
-                            <label class="form-label">
-                                Método de pago
-                            </label>
-
-
-                            <select class="form-select">
-
-
-                                <option>
-                                    Tarjeta de crédito
-                                </option>
-
-
-                                <option>
-                                    Tarjeta de débito
-                                </option>
-
-
-                                <option>
-                                    Transferencia SINPE Movil
-                                </option>
-
-
-                            </select>
-
-
-                        </div>
-
-
-
-                        <div class="text-end">
-
-
-                            <button type="button"
-                                    class="btn btn-warning px-4"
-                                    onclick="realizarPago()">
-
-                                Realizar Pago
-
-                            </button>
-
-
-                        </div>
-
-
-
-                    </form>
-
-
-                </div>
-
-
-            </div>
-
-
+    @if (TempData["PagoOk"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["PagoOk"]
         </div>
+    }
 
-
-
-
-
-
-        <!-- RESUMEN DEL PAGO -->
-
-
-        <div class="col-lg-5">
-
-
-            <div class="card bg-black border-warning shadow mb-4">
-
-
-                <div class="card-header bg-warning text-dark">
-
-                    <h4 class="mb-0">
-                        Resumen
-                    </h4>
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <p>
-                        <strong>Plan:</strong>
-                        Premium
-                    </p>
-
-
-                    <hr class="border-secondary">
-
-
-                    <p>
-                        <strong>Beneficios:</strong>
-                    </p>
-
-
-                    <p>
-                        ✓ Acceso gimnasio
-                    </p>
-
-                    <p>
-                        ✓ Entrenador personal
-                    </p>
-
-                    <p>
-                        ✓ Plan nutricional
-                    </p>
-
-
-                    <hr class="border-secondary">
-
-
-
-                    <h3 class="text-warning">
-
-                        Total:
-                        $60
-
-                    </h3>
-
-
-                </div>
-
-
-            </div>
-
-
-
-
-
-            <div class="card bg-black border-warning shadow">
-
-
-                <div class="card-body text-center">
-
-
-                    <h5 class="text-warning">
-                        Seguridad
-                    </h5>
-
-
-                    <p class="text-secondary">
-                        Tus datos de pago están protegidos.
-                    </p>
-
-
-                    <span class="badge bg-success">
-                        Pago seguro
-                    </span>
-
-
-                </div>
-
-
-            </div>
-
-
+    @if (TempData["PagoError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["PagoError"]
         </div>
+    }
+    @if (!Model.TieneMembresia)
+    {
+        <div class="alert alert-warning">
+            <h4>No tenés una membresía seleccionada</h4>
+            <p>Seleccioná uno de los planes disponibles.</p>
 
-
-
-
-    </div>
-
-
-
-</div>
-
-
-
-@section Scripts {
-
-    <script>
-
-        function realizarPago(){
-
-            Swal.fire({
-
-                icon: 'success',
-                title: '¡Pago realizado correctamente!',
-                text: 'Tu membresía Premium continúa activa.',
-                confirmButtonColor: '#f59e0b'
-
-            });
-
+            <a asp-controller="Cliente"
+               asp-action="Membresia"
+               class="btn btn-dark">
+                Consultar membresías
+            </a>
+        </div>
+    }
+    else
+    {
+        @if (Model.Estado == "ACTIVA")
+        {
+            <div class="alert alert-success mb-4">
+                <h4>Membresía activa</h4>
+                <p class="mb-0">
+                    Tu membresía @Model.NombrePlan se encuentra activa.
+                </p>
+            </div>
+        }
+        else if (!Model.Aprobada)
+        {
+            <div class="alert alert-warning mb-4">
+                <h4>Pendiente de aprobación</h4>
+                <p class="mb-0">
+                    El administrador debe aprobar tu solicitud
+                    antes de que puedas realizar el pago.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-success mb-4">
+                <h4>Solicitud aprobada</h4>
+                <p class="mb-0">
+                    Tu solicitud fue aprobada por el administrador.
+                    Ya podés continuar con el proceso de pago.
+                </p>
+            </div>
         }
 
-    </script>
+        <div class="row g-4">
 
-}
+            <!-- INFORMACIÓN DE PAGO -->
+
+            <div class="col-lg-7">
+                <div class="card bg-black border-warning shadow">
+
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">Información de pago</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="mb-4">
+                            <label class="form-label">Cliente</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   value="@Model.NombreCliente"
+                                   readonly />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Método de pago</label>
+
+                            <div class="border border-secondary rounded p-3">
+                                <strong>WellnessPay Sandbox</strong>
+
+                                <p class="text-secondary mb-0 mt-2">
+                                    Pago mediante una plataforma de pruebas.
+                                    No se realizarán cobros reales.
+                                </p>
+                            </div>
+                        </div>
+
+                        @if (Model.PuedePagar)
+                        {
+                            <form asp-controller="Cliente"
+                                  asp-action="ProcesarPagoSandbox"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="membresiaId"
+                                       value="@Model.MembresiaClienteId" />
+
+                                <div class="mb-4">
+                                    <label class="form-label">
+                                        Seleccionar tarjeta de prueba
+                                    </label>
+
+                                    <select name="tarjetaPrueba"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">
+                                            Seleccionar tarjeta
+                                        </option>
+
+                                        <option value="APROBADA">
+                                            Tarjeta 01 - Pago aprobado
+                                        </option>
+
+                                        <option value="RECHAZADA">
+                                            Tarjeta 02 - Fondos insuficientes
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-warning w-100 py-3">
+                                    Realizar pago de prueba
+                                </button>
+
+                            </form>
+                        }
+                        else if (Model.Estado == "ACTIVA")
+                        {
+                            <a asp-controller="Cliente"
+                               asp-action="Facturacion"
+                               class="btn btn-outline-warning w-100">
+                                Consultar facturación
+                            </a>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="btn btn-secondary w-100"
+                                    disabled>
+                                Pago no disponible
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN DE MEMBRESÍA -->
+
+            <div class="col-lg-5">
+                <div class="card bg-black border-warning shadow mb-4">
+
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0">Resumen de membresía</h4>
+                    </div>
+
+                    <div class="card-body">
+
+                        <h3 class="text-warning">
+                            @Model.NombrePlan
+                        </h3>
+
+                        <p class="text-secondary">
+                            @Model.Descripcion
+                        </p>
+
+                        <hr class="border-secondary" />
+
+                        <p>
+                            <strong>Duración:</strong>
+                            @Model.DuracionDias días
+                        </p>
+
+                        <p>
+                            <strong>Fecha de inicio:</strong>
+                            @Model.FechaInicio.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <p>
+                            <strong>Fecha de vencimiento:</strong>
+                            @Model.FechaVencimiento.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <p>
+                            <strong>Estado:</strong>
+
+                            @if (Model.Estado == "ACTIVA")
+                            {
+                                <span class="badge bg-success">
+                                    Activa
+                                </span>
+                            }
+                            else if (Model.Aprobada)
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Pendiente de pago
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    Pendiente de aprobación
+                                </span>
+                            }
+                        </p>
+
+                        <hr class="border-secondary" />
+
+                        <p class="text-secondary mb-1">
+                            Precio de la membresía
+                        </p>
+
+                        <h2 class="text-warning">
+                            ₡@Model.Precio.ToString("N2")
+                        </h2>
+
+                    </div>
+                </div>
+
+                <div class="card bg-black border-warning shadow">
+                    <div class="card-body text-center">
+
+                        <h5 class="text-warning">
+                            Entorno de pruebas
+                        </h5>
+
+                        <p class="text-secondary mb-0">
+                            No ingresés información bancaria real.
+                            Los pagos serán simulados mediante Sandbox.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+</div>

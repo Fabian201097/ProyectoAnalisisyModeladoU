@@ -1,331 +1,289 @@
+@model ProyectoAnalisisyModelado.ViewModels.FacturacionClienteViewModel
+
 @{
     ViewData["Title"] = "Facturación";
 }
 
 <div class="container-fluid py-4 bg-dark text-light min-vh-100 escath-view">
 
-    <!-- HEADER -->
+    <!-- ENCABEZADO -->
+
     <div class="d-flex justify-content-between align-items-center mb-5">
 
         <div>
-            <h2 class="fw-bold mb-1">
-                Mis Facturas
-            </h2>
+            <h2 class="fw-bold mb-1">Mis facturas</h2>
 
             <p class="text-secondary mb-0">
-                Consulta y descarga el historial de tus pagos.
+                Consultá el historial de tus pagos y comprobantes.
             </p>
         </div>
 
         <a asp-controller="Cliente"
            asp-action="Index"
            class="btn btn-outline-warning">
-            ← Volver al Panel
+            ← Volver al panel
         </a>
 
     </div>
 
+    <!-- INDICADORES -->
 
-    <!-- RESUMEN DE FACTURACION -->
+    <div class="row g-4 mb-5">
 
-    <div class="alert alert-warning text-dark shadow mb-5">
+        <div class="col-md-4">
+            <div class="card bg-black border-warning shadow h-100">
+                <div class="card-body">
 
-        <h4 class="fw-bold">
-            Resumen de pagos
-        </h4>
+                    <p class="text-secondary mb-2">
+                        Total aplicado a facturas
+                    </p>
 
-        <p class="mb-1">
-            Membresía actual:
-            <strong>Premium</strong>
-        </p>
+                    <h2 class="text-warning fw-bold">
+                        ₡@Model.TotalPagado.ToString("N2")
+                    </h2>
 
-        <p class="mb-1">
-            Último pago:
-            <strong>$60</strong>
-        </p>
+                </div>
+            </div>
+        </div>
 
-        <p class="mb-0">
-            Estado:
-            <span class="badge bg-success">
-                Pagado
-            </span>
-        </p>
+        <div class="col-md-4">
+            <div class="card bg-black border-warning shadow h-100">
+                <div class="card-body">
+
+                    <p class="text-secondary mb-2">
+                        Facturas emitidas
+                    </p>
+
+                    <h2 class="text-warning fw-bold">
+                        @Model.TotalFacturas
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-black border-warning shadow h-100">
+                <div class="card-body">
+
+                    <p class="text-secondary mb-2">
+                        Último pago
+                    </p>
+
+                    <h2 class="text-warning fw-bold">
+                        @(Model.FechaUltimoPago?.ToString("dd/MM/yyyy")
+                            ?? "Sin pagos")
+                    </h2>
+
+                </div>
+            </div>
+        </div>
 
     </div>
 
+    <!-- HISTORIAL DE FACTURACIÓN -->
 
-
-    <!-- HISTORIAL DE FACTURAS -->
-
-    <h3 class="mb-4">
-        Historial de Facturas
-    </h3>
-
+    <h3 class="mb-4">Historial de facturación</h3>
 
     <div class="card bg-black border-warning shadow">
 
         <div class="card-body">
 
+            @if (Model.Facturas.Count == 0)
+            {
+                <div class="text-center py-5">
+
+                    <h4>No tenés facturas registradas</h4>
+
+                    <p class="text-secondary">
+                        Tus facturas aparecerán aquí cuando se generen.
+                    </p>
+
+                    <a asp-controller="Cliente"
+                       asp-action="Pagos"
+                       class="btn btn-warning">
+                        Ir a pagos
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-dark table-hover align-middle">
+
+                        <thead>
+                            <tr class="text-warning">
+                                <th>Número</th>
+                                <th>Fecha</th>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var factura in Model.Facturas)
+                            {
+                                <tr>
+
+                                    <td>
+                                        #FAC-@factura.NumeroFactura.ToString("D6")
+                                    </td>
+
+                                    <td>
+                                        @factura.FechaEmision.ToString("dd/MM/yyyy")
+                                    </td>
+
+                                    <td>
+                                        @factura.Concepto
+                                    </td>
+
+                                    <td>
+                                        ₡@factura.Monto.ToString("N2")
+                                    </td>
+
+                                    <td>
+
+                                        @if (factura.Estado == "ANULADA")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Anulada
+                                            </span>
+                                        }
+                                        else if (factura.Pagada)
+                                        {
+                                            <span class="badge bg-success">
+                                                Pagada
+                                            </span>
+                                        }
+                                        else if (factura.Estado == "BORRADOR")
+                                        {
+                                            <span class="badge bg-secondary">
+                                                Borrador
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Pendiente
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (factura.Estado == "EMITIDA")
+                                        {
+                                            <a asp-controller="Cliente"
+                                               asp-action="DescargarFactura"
+                                               asp-route-id="@factura.FacturaId"
+                                               class="btn btn-outline-warning btn-sm">
+                                                Descargar PDF
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button type="button"
+                                                    class="btn btn-outline-secondary btn-sm"
+                                                    disabled>
+                                                No disponible
+                                            </button>
+                                        }
 
-            <div class="table-responsive">
+                                    </td>
 
-                <table class="table table-dark table-hover align-middle">
+                                </tr>
+                            }
 
-                    <thead>
+                        </tbody>
 
-                        <tr class="text-warning">
+                    </table>
 
-                            <th>
-                                Número
-                            </th>
-
-                            <th>
-                                Fecha
-                            </th>
-
-                            <th>
-                                Concepto
-                            </th>
-
-                            <th>
-                                Monto
-                            </th>
-
-                            <th>
-                                Estado
-                            </th>
-
-                            <th>
-                                Acción
-                            </th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody>
-
-
-                        <tr>
-
-                            <td>
-                                #FAC-001
-                            </td>
-
-                            <td>
-                                30/07/2026
-                            </td>
-
-                            <td>
-                                Membresía Premium
-                            </td>
-
-                            <td>
-                                $60
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-success">
-                                    Pagada
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <button class="btn btn-outline-warning btn-sm"
-                                        onclick="descargarFactura()">
-
-                                    Descargar
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-
-                        <tr>
-
-                            <td>
-                                #FAC-002
-                            </td>
-
-                            <td>
-                                30/06/2026
-                            </td>
-
-                            <td>
-                                Membresía Premium
-                            </td>
-
-                            <td>
-                                $60
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-success">
-                                    Pagada
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <button class="btn btn-outline-warning btn-sm"
-                                        onclick="descargarFactura()">
-
-                                    Descargar
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-
-                        <tr>
-
-                            <td>
-                                #FAC-003
-                            </td>
-
-                            <td>
-                                30/05/2026
-                            </td>
-
-                            <td>
-                                Membresía Premium
-                            </td>
-
-                            <td>
-                                $60
-                            </td>
-
-                            <td>
-
-                                <span class="badge bg-success">
-                                    Pagada
-                                </span>
-
-                            </td>
-
-                            <td>
-
-                                <button class="btn btn-outline-warning btn-sm"
-                                        onclick="descargarFactura()">
-
-                                    Descargar
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-                    </tbody>
-
-
-                </table>
-
-
-            </div>
-
+                </div>
+            }
 
         </div>
 
     </div>
 
+    <!-- INFORMACIÓN ADICIONAL -->
 
-
-    <!-- METODOS DE PAGO -->
-
-    <div class="row mt-5">
-
+    <div class="row g-4 mt-4">
 
         <div class="col-md-4">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-                <div class="card-body text-center">
-
-                    <h4 class="text-warning">
-                        Ultimo método de pago
-                    </h4>
-
-                    <p>
-                        💳 Tarjeta terminada en 4582
-                    </p>
-
-                </div>
-
-            </div>
-
-
-        </div>
-
-
-        <div class="col-md-8">
-
 
             <div class="card bg-black border-warning shadow h-100">
 
                 <div class="card-body">
 
                     <h4 class="text-warning">
-                        Próximo cobro
+                        Último método de pago
                     </h4>
 
-                    <p>
-                        Tu próxima renovación será el:
+                    <p class="mb-0">
+
+                        @(string.IsNullOrEmpty(Model.UltimoMetodoPago)
+                            ? "Sin pagos registrados"
+                            : Model.UltimoMetodoPago)
+
                     </p>
-
-                    <h3>
-                        30/08/2026
-                    </h3>
-
-                    <span class="badge bg-success">
-                        Membresía activa
-                    </span>
 
                 </div>
 
             </div>
 
+        </div>
+
+        <div class="col-md-8">
+
+            <div class="card bg-black border-warning shadow h-100">
+
+                <div class="card-body">
+
+                    <h4 class="text-warning">
+                        Membresía actual
+                    </h4>
+
+                    @if (!string.IsNullOrEmpty(Model.MembresiaActual))
+                    {
+                        <h3>@Model.MembresiaActual</h3>
+
+                        <p class="mb-2">
+                            Fecha de vencimiento:
+
+                            <strong>
+                                @Model.FechaVencimiento?.ToString("dd/MM/yyyy")
+                            </strong>
+                        </p>
+
+                        <span class="badge bg-success">
+                            Membresía activa
+                        </span>
+                    }
+                    else
+                    {
+                        <p class="text-secondary">
+                            No tenés una membresía activa.
+                        </p>
+
+                        <a asp-controller="Cliente"
+                           asp-action="Membresia"
+                           class="btn btn-outline-warning">
+                            Consultar membresías
+                        </a>
+                    }
+
+                </div>
+
+            </div>
 
         </div>
 
-
     </div>
 
-
 </div>
-
-
-@section Scripts {
-
-    <script>
-
-        function descargarFactura(){
-
-            Swal.fire({
-
-                icon: 'success',
-                title: 'Factura descargada',
-                text: 'La factura se generó correctamente.',
-                confirmButtonColor: '#f59e0b'
-
-            });
-
-        }
-
-    </script>
-
-}

@@ -50,14 +50,6 @@ namespace ProyectoAnalisisyModelado.Controllers
 			return View();
 		}
 
-		public IActionResult Pagos()
-		{
-			return View();
-		}
-		public IActionResult Facturacion()
-		{
-			return View();
-		}
 
 		public IActionResult Entrenamiento()
 		{

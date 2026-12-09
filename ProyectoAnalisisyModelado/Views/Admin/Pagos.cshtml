@@ -1,363 +1,477 @@
-@{ ViewData["Title"] = "Pagos"; }
-<link rel="stylesheet" href="~/css/wellness-admin-pages.css" asp-append-version="true" />
-<main class="wh-admpage wh-admpage-pagos escath-view"><header class="wh-ap-hero wh-ap-hero-pagos">
-    <div class="wh-ap-hero-content">
-        <div class="wh-ap-kicker">ADMINISTRACIÓN</div>
-        <h1>Pagos</h1>
-        <p>Consultá y administrá los pagos de membresías.</p>
-        <span class="wh-ap-demo-note">Vista demostrativa · datos de ejemplo</span>
+@model ProyectoAnalisisyModelado.ViewModels.PagosAdminViewModel
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<link rel="stylesheet"
+      href="~/css/wellness-admin-pages.css"
+      asp-append-version="true" />
+
+<main class="wh-admpage wh-admpage-pagos escath-view">
+
+    <!-- ENCABEZADO -->
+
+    <header class="wh-ap-hero wh-ap-hero-pagos">
+
+        <div class="wh-ap-hero-content">
+
+            <div class="wh-ap-kicker">
+                ADMINISTRACIÓN
+            </div>
+
+            <h1>Pagos</h1>
+
+            <p>
+                Consultá y administrá los pagos de membresías.
+            </p>
+
+        </div>
+
+        <div class="wh-ap-hero-photo"
+             aria-hidden="true">
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Index"
+           class="wh-ap-back">
+            ← Volver al panel
+        </a>
+
+    </header>
+
+    <!-- MENSAJES -->
+    @if (TempData["PagoOk"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["PagoOk"]
+        </div>
+    }
+
+    @if (TempData["PagoError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["PagoError"]
+        </div>
+    }
+
+    <!-- INDICADORES -->
+
+    <div class="wh-ap-metrics">
+
+        <div class="wh-ap-metric">
+
+            <span class="wh-ap-metric-symbol">▤</span>
+
+            <div>
+                <strong>@Model.TotalPagos</strong>
+                <small>Pagos registrados</small>
+            </div>
+
+        </div>
+
+        <div class="wh-ap-metric">
+
+            <span class="wh-ap-metric-symbol">₡</span>
+
+            <div>
+                <strong>
+                    ₡@Model.IngresosConfirmados.ToString("N2")
+                </strong>
+
+                <small>Ingresos confirmados</small>
+            </div>
+
+        </div>
+
+        <div class="wh-ap-metric">
+
+            <span class="wh-ap-metric-symbol">✓</span>
+
+            <div>
+                <strong>@Model.PagosConfirmados</strong>
+                <small>Pagos confirmados</small>
+            </div>
+
+        </div>
+
+        <div class="wh-ap-metric">
+
+            <span class="wh-ap-metric-symbol">✕</span>
+
+            <div>
+                <strong>@Model.PagosRechazados</strong>
+                <small>Pagos rechazados</small>
+            </div>
+
+        </div>
+
     </div>
-    <div class="wh-ap-hero-photo" aria-hidden="true"></div>
-    <a asp-controller="Admin" asp-action="Index" class="wh-ap-back">← Volver al panel</a>
-</header><div class="wh-ap-metrics"><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">♧</span><div><strong>3</strong><small>Pagos de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">$</span><div><strong>$190</strong><small>Ingresos de ejemplo</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">▣</span><div><strong>2</strong><small>Pagos con tarjeta</small></div></div><div class="wh-ap-metric "><span class="wh-ap-metric-symbol">▤</span><div><strong>1</strong><small>Pago SINPE Móvil</small></div></div></div><div class="wh-ap-section-title"><div><h2>Pagos registrados</h2><p>Consultá las transacciones de ejemplo.</p></div><button type="button" class="btn wh-ap-btn-lime" onclick="registrarPago()">＋ Registrar pago</button></div><div class="wh-ap-surface "><div class="wh-ap-toolbar"><label class="wh-ap-input-with-icon"><span>⌕</span><input class="form-control" type="search" data-wh-search="wh-pagos-table" aria-label="Buscar en la tabla" placeholder="Buscar por nombre, categoría o descripción..." /></label><select class="form-select wh-ap-filter-select" data-wh-status="wh-pagos-table" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Pagado</option><option>Pendiente</option></select><button type="button" class="btn wh-ap-btn-outline" data-wh-clear="wh-pagos-table">Limpiar filtros</button></div><div class="table-responsive"><table id="wh-pagos-table" class="table wh-ap-table align-middle">
+
+    <!-- TÍTULO DE SECCIÓN -->
+
+    <div class="wh-ap-section-title">
+
+        <div>
+            <h2>Pagos registrados</h2>
+
+            <p>
+                Consultá las transacciones de los clientes.
+            </p>
+        </div>
+
+        <button type="button"
+                class="btn wh-ap-btn-lime"
+                data-bs-toggle="modal"
+                data-bs-target="#pagoManualModal">
+            ＋ Registrar pago
+        </button>
+
+    </div>
+
+    <div class="wh-ap-surface">
+
+        <!-- FILTROS -->
+
+        <div class="wh-ap-toolbar">
+
+            <label class="wh-ap-input-with-icon">
+
+                <span>⌕</span>
+
+                <input class="form-control"
+                       type="search"
+                       data-wh-search="wh-pagos-table"
+                       aria-label="Buscar pagos"
+                       placeholder="Buscar cliente, concepto o método..." />
+
+            </label>
+
+            <select class="form-select wh-ap-filter-select"
+                    data-wh-status="wh-pagos-table"
+                    aria-label="Filtrar por estado">
+
+                <option value="">Todos los estados</option>
+                <option>Confirmado</option>
+                <option>Rechazado</option>
+                <option>Pendiente</option>
+                <option>Anulado</option>
+
+            </select>
+
+            <button type="button"
+                    class="btn wh-ap-btn-outline"
+                    data-wh-clear="wh-pagos-table">
+                Limpiar filtros
+            </button>
+
+        </div>
+
+        <!-- TABLA DE PAGOS -->
+
+        <div class="table-responsive">
+
+            <table id="wh-pagos-table"
+                   class="table wh-ap-table align-middle">
 
                 <thead>
 
-                    <tr class="text-warning">
-
+                    <tr>
                         <th>ID</th>
                         <th>Cliente</th>
-                        <th>Membresía</th>
+                        <th>Concepto</th>
                         <th>Fecha</th>
                         <th>Monto</th>
                         <th>Método</th>
                         <th>Estado</th>
                         <th class="text-center">Acciones</th>
-
                     </tr>
 
                 </thead>
 
-
                 <tbody>
 
-
-                    <!-- PAGO 1 -->
-
-                    <tr>
-
-                        <td>
-                            1
-                        </td>
-
-                        <td>
-                            <strong>Juan Pérez</strong>
-                        </td>
-
-                        <td>
-                            Premium
-                        </td>
-
-                        <td>
-                            10/08/2026
-                        </td>
-
-                        <td>
-                            $60
-                        </td>
-
-                        <td>
-                            Tarjeta
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Pagado
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1"
-                                    onclick="verPago()">
-
-                                Ver
-
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1"
-                                    onclick="registrarPago()">
-
-                                Modificar
-
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger"
-                                    onclick="eliminarPago()">
-
-                                Eliminar
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-
-                    <!-- PAGO 2 -->
-
-                    <tr>
-
-                        <td>
-                            2
-                        </td>
-
-                        <td>
-                            <strong>María Rodríguez</strong>
-                        </td>
-
-                        <td>
-                            Básico
-                        </td>
-
-                        <td>
-                            09/08/2026
-                        </td>
-
-                        <td>
-                            $30
-                        </td>
-
-                        <td>
-                            SINPE Móvil
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Pagado
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-
-                                Ver
-
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-
-                                Modificar
-
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-
-                                Eliminar
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-
-                    <!-- PAGO 3 -->
-
-                    <tr>
-
-                        <td>
-                            3
-                        </td>
-
-                        <td>
-                            <strong>Carlos Gómez</strong>
-                        </td>
-
-                        <td>
-                            Elite
-                        </td>
-
-                        <td>
-                            08/08/2026
-                        </td>
-
-                        <td>
-                            $100
-                        </td>
-
-                        <td>
-                            Tarjeta
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Pagado
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info me-1">
-
-                                Ver
-
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-warning me-1">
-
-                                Modificar
-
-                            </button>
-
-                            <button class="btn btn-sm btn-outline-danger">
-
-                                Eliminar
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
+                    @if (Model.Pagos.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8"
+                                class="text-center py-4">
+                                No hay pagos registrados.
+                            </td>
+                        </tr>
+                    }
+
+                    @foreach (var pago in Model.Pagos)
+                    {
+                        <tr>
+
+                            <td>@pago.PagoId</td>
+
+                            <td>
+                                <strong>@pago.Cliente</strong>
+                            </td>
+
+                            <td>@pago.Concepto</td>
+
+                            <td>
+                                @pago.FechaPago.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                ₡@pago.Monto.ToString("N2")
+                            </td>
+
+                            <td>@pago.MetodoPago</td>
+
+                            <td>
+
+                                @switch (pago.Estado)
+                                {
+                                    case "CONFIRMADO":
+                                        <span class="badge bg-success">
+                                            Confirmado
+                                        </span>
+                                        break;
+
+                                    case "RECHAZADO":
+                                        <span class="badge bg-danger">
+                                            Rechazado
+                                        </span>
+                                        break;
+
+                                    case "PENDIENTE":
+                                        <span class="badge bg-warning text-dark">
+                                            Pendiente
+                                        </span>
+                                        break;
+
+                                    case "ANULADO":
+                                        <span class="badge bg-secondary">
+                                            Anulado
+                                        </span>
+                                        break;
+
+                                    default:
+                                        <span class="badge bg-secondary">
+                                            @pago.Estado
+                                        </span>
+                                        break;
+                                }
+
+                            </td>
+
+                            <td class="text-center">
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-info"
+                                        data-id="@pago.PagoId"
+                                        data-cliente="@pago.Cliente"
+                                        data-concepto="@pago.Concepto"
+                                        data-monto="@pago.Monto.ToString("N2")"
+                                        data-metodo="@pago.MetodoPago"
+                                        data-estado="@pago.Estado"
+                                        data-fecha="@pago.FechaPago.ToString("dd/MM/yyyy HH:mm")"
+                                        data-referencia="@pago.Referencia"
+                                        data-observacion="@pago.Observacion"
+                                        onclick="verPago(this)">
+                                    Ver
+                                </button>
+
+                            </td>
+
+                        </tr>
+                    }
 
                 </tbody>
 
-            </table></div></div></main>
-<script src="~/js/wellness-admin-pages.js" asp-append-version="true" defer></script>
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
 
 <div class="modal fade"
-     id="pagoModal"
-     tabindex="-1">
+     id="pagoManualModal"
+     tabindex="-1"
+     aria-hidden="true">
 
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
 
-        <div class="modal-content bg-dark text-white border-warning">
+        <div class="modal-content">
 
-            <div class="modal-header border-warning">
+            <form asp-controller="Admin"
+                  asp-action="RegistrarPagoManual"
+                  method="post">
 
-                <h5 class="modal-title text-warning">
-                    Registrar Pago
-                </h5>
+                @Html.AntiForgeryToken()
 
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
+                <div class="modal-header">
 
-            </div>
+                    <h5 class="modal-title">
+                        Registrar pago manual
+                    </h5>
 
-
-            <div class="modal-body">
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Cliente
-                    </label>
-
-                    <input type="text"
-                           id="clientePago"
-                           class="form-control bg-black text-white border-secondary"
-                           placeholder="Nombre del cliente">
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
 
                 </div>
 
+                <div class="modal-body">
 
+                    @if (Model.MembresiasPendientes.Count == 0)
+                    {
+                        <div class="alert alert-info">
+                            No hay membresías aprobadas
+                            pendientes de pago.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="mb-3">
 
-                <div class="mb-3">
+                            <label class="form-label">
+                                Cliente y membresía
+                            </label>
 
-                    <label class="form-label">
-                        Membresía
-                    </label>
+                            <select name="membresiaId"
+                                    id="membresiaPagoManual"
+                                    class="form-select"
+                                    required
+                                    onchange="actualizarMontoManual()">
 
-                    <input type="text"
-                           id="membresiaPago"
-                           class="form-control bg-black text-white border-secondary"
-                           placeholder="Membresía">
+                                <option value="">
+                                    Seleccionar membresía
+                                </option>
+
+                                @foreach (var membresia in
+                                    Model.MembresiasPendientes)
+                                {
+                                    <option value="@membresia.MembresiaClienteId"
+                                            data-monto="@membresia.Monto.ToString("N2")"
+                                            data-plan="@membresia.NombrePlan">
+
+                                        @membresia.Cliente -
+                                        @membresia.NombrePlan -
+                                        ₡@membresia.Monto.ToString("N2")
+
+                                    </option>
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="alert alert-success">
+
+                            <p class="mb-1">
+                                Plan:
+                                <strong id="planPagoManual">
+                                    Sin seleccionar
+                                </strong>
+                            </p>
+
+                            <p class="mb-0">
+                                Monto a pagar:
+                                <strong id="montoPagoManual">
+                                    ₡0,00
+                                </strong>
+                            </p>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Método de pago
+                            </label>
+
+                            <select name="metodoPago"
+                                    id="metodoPagoManual"
+                                    class="form-select"
+                                    onchange="actualizarReferenciaManual()"
+                                    required>
+
+                                <option value="EFECTIVO">
+                                    Efectivo
+                                </option>
+
+                                <option value="SINPE_MOVIL">
+                                    SINPE Móvil
+                                </option>
+
+                                <option value="TRANSFERENCIA">
+                                    Transferencia bancaria
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label"
+                                   id="labelReferenciaManual">
+                                Referencia (opcional)
+                            </label>
+
+                            <input type="text"
+                                   name="referencia"
+                                   id="referenciaPagoManual"
+                                   class="form-control bg-white text-black"
+                                   maxlength="100"
+                                   placeholder="Número de comprobante" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Observaciones
+                            </label>
+
+                            <textarea name="observacion"
+                                      class="form-control bg-white text-black"
+                                      maxlength="400"
+                                      rows="3"
+                                      placeholder="Información adicional del pago"></textarea>
+
+                        </div>
+
+                        <div class="alert alert-warning mb-0">
+
+                            Al confirmar el pago se activará
+                            automáticamente la membresía y
+                            se generará su factura.
+
+                        </div>
+                    }
 
                 </div>
 
+                <div class="modal-footer">
 
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
 
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Fecha
-                    </label>
-
-                    <input type="text"
-                           id="fechaPago"
-                           class="form-control bg-black text-white border-secondary"
-                           placeholder="Fecha">
-
-                </div>
-
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Monto
-                    </label>
-
-                    <input type="text"
-                           id="montoPago"
-                           class="form-control bg-black text-white border-secondary"
-                           placeholder="Monto">
+                    @if (Model.MembresiasPendientes.Count > 0)
+                    {
+                        <button type="submit"
+                                class="btn wh-ap-btn-lime"
+                                onclick="return confirm('¿Confirmás que recibiste el pago completo?')">
+                            Confirmar pago
+                        </button>
+                    }
 
                 </div>
 
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Método de pago
-                    </label>
-
-                    <select id="metodoPago"
-                            class="form-select bg-black text-white border-secondary">
-
-                        <option>
-                            Tarjeta
-                        </option>
-
-                        <option>
-                            SINPE Móvil
-                        </option>
-
-                        <option>
-                            Transferencia bancaria
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-            </div>
-
-
-            <div class="modal-footer border-warning">
-
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                    Cancelar
-
-                </button>
-
-                <button type="button"
-                        class="btn btn-warning"
-                        onclick="confirmarPago()">
-
-                    Registrar Pago
-
-                </button>
-
-            </div>
+            </form>
 
         </div>
 
@@ -365,93 +479,12 @@
 
 </div>
 
-
+<script src="~/js/wellness-admin-pages.js"
+        asp-append-version="true"
+        defer>
+</script>
 
 @section Scripts {
-
-    <script>
-
-        // Abrir modal para registrar pago
-
-        function registrarPago() {
-
-            document.getElementById("clientePago").value = "Juan Pérez";
-
-            document.getElementById("membresiaPago").value = "Premium";
-
-            document.getElementById("fechaPago").value = "10/08/2026";
-
-            document.getElementById("montoPago").value = "$60";
-
-            document.getElementById("metodoPago").value = "Tarjeta";
-
-
-            new bootstrap.Modal(
-                document.getElementById("pagoModal")
-            ).show();
-
-        }
-
-
-
-        // Confirmar registro de pago
-
-        function confirmarPago() {
-
-            Swal.fire({
-
-                icon: "success",
-
-                title: "¡Pago registrado!",
-
-                text: "El pago de Juan Pérez fue registrado correctamente.",
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-
-
-        // Ver pago
-
-        function verPago() {
-
-            Swal.fire({
-
-                icon: "info",
-
-                title: "Pago #001",
-
-                text: "Cliente: Juan Pérez | Membresía: Premium | Monto: $60 | Método: Tarjeta",
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-
-
-        // Eliminar pago
-
-        function eliminarPago() {
-
-            Swal.fire({
-
-                icon: "success",
-
-                title: "¡Pago eliminado!",
-
-                text: "El pago de Juan Pérez fue eliminado correctamente.",
-
-                confirmButtonColor: "#f59e0b"
-
-            });
-
-        }
-
-    </script>
-
+    <script src="~/js/wellness-admin-pagos.js"
+            asp-append-version="true"></script>
 }

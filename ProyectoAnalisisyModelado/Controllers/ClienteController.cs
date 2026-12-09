@@ -172,16 +172,6 @@ namespace ProyectoAnalisisyModelado.Controllers
 			}
 		}
 
-
-		public IActionResult Pagos()
-		{
-			return View();
-		}
-		public IActionResult Facturacion()
-		{
-			return View();
-		}
-
 		public IActionResult Entrenamiento()
 		{
 			return View();
