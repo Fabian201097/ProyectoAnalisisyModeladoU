@@ -1,564 +1,119 @@
+@model ProyectoAnalisisyModelado.ViewModels.ReportesOperativosViewModel
+@using System.Text.Json
 @{
     ViewData["Title"] = "Reportes Operativos";
+    var etiquetas = Model.IngresosPorMes.Select(x => x.Mes).ToList();
+    var valores = Model.IngresosPorMes.Select(x => x.Total).ToList();
 }
 
-<!-- HEADER -->
-
-<div class="d-flex justify-content-between align-items-center mb-5 escath-view">
-
-
-    <div>
-
-        <h2 class="fw-bold mb-1">
-            Reportes Operativos
-        </h2>
-
-        <p class="text-secondary mb-0">
-            Genera reportes para apoyar la supervisión del negocio.
-        </p>
-
-    </div>
-
-
-    <a asp-controller="Admin"
-       asp-action="Index"
-       class="btn btn-outline-warning">
-
-        ← Volver al Panel
-
-    </a>
-
-
-</div>
-
-<!-- GENERAR REPORTE -->
-
-<div class="d-flex justify-content-between align-items-center mt-5 mb-4">
-
-
-    <div>
-
-        <h3 class="mb-1">
-            Generar reporte
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Selecciona el tipo y período del reporte.
-        </p>
-
-    </div>
-
-
-</div>
-
-<div class="card bg-black border-warning shadow mb-5">
-
-
-    <div class="card-body">
-
-        <div class="row g-3 align-items-end">
-
-
-            <div class="col-md-5">
-
-                <label class="form-label">
-                    Tipo de reporte
-                </label>
-
-                <select id="tipoReporte"
-                        class="form-select">
-
-                    <option>
-                        Seleccione un reporte
-                    </option>
-
-                    <option value="Clientes">
-                        👥 Clientes
-                    </option>
-
-                    <option value="Membresías">
-                        💳 Membresías
-                    </option>
-
-                    <option value="Consultas">
-                        💬 Consultas
-                    </option>
-
-                    <option value="Progreso físico">
-                        📈 Progreso físico
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="col-md-4">
-
-                <label class="form-label">
-                    Período
-                </label>
-
-                <select id="periodoReporte"
-                        class="form-select">
-
-                    <option>
-                        Seleccione un período
-                    </option>
-
-                    <option>
-                        Agosto 2026
-                    </option>
-
-                    <option>
-                        Julio 2026
-                    </option>
-
-                    <option>
-                        Junio 2026
-                    </option>
-
-                    <option>
-                        Últimos 3 meses
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="col-md-3">
-
-                <button type="button"
-                        class="btn btn-warning w-100"
-                        onclick="generarReporte()">
-
-                    Generar Reporte
-
-                </button>
-
-            </div>
-
-
+<div class="container-fluid py-4 text-light escath-view">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Reportes operativos</h2>
+            <p class="text-secondary mb-0">Resumen y estadísticas calculadas con información de WellnessHub.</p>
         </div>
-
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-warning">← Volver al panel</a>
     </div>
 
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-warning">Revisá el rango de fechas seleccionado.</div>
+    }
 
-</div>
-
-<!-- REPORTES DISPONIBLES -->
-
-<div class="d-flex justify-content-between align-items-center mb-4">
-
-
-    <div>
-
-        <h3 class="mb-1">
-            Reportes disponibles
-        </h3>
-
-        <p class="text-secondary mb-0">
-            Consulta los reportes generados recientemente.
-        </p>
-
+    <div class="card bg-black border-warning shadow mb-4">
+        <div class="card-body">
+            <form asp-controller="Admin" asp-action="Dashboard" method="get" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="fechaDesde" class="form-label">Fecha inicial</label>
+                    <input id="fechaDesde" name="fechaDesde" type="date" class="form-control" value="@Model.FechaDesde.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="col-md-4">
+                    <label for="fechaHasta" class="form-label">Fecha final</label>
+                    <input id="fechaHasta" name="fechaHasta" type="date" class="form-control" value="@Model.FechaHasta.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-warning flex-fill">Aplicar filtros</button>
+                    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary">Limpiar</a>
+                </div>
+            </form>
+            <div class="mt-3">
+                <a asp-controller="Admin" asp-action="ExportarReporteExcel" asp-route-fechaDesde="@Model.FechaDesde.ToString("yyyy-MM-dd")" asp-route-fechaHasta="@Model.FechaHasta.ToString("yyyy-MM-dd")" class="btn btn-success">
+                    <i class="bi bi-file-earmark-excel"></i> Descargar Excel
+                </a>
+                <small class="text-secondary ms-2">Período: @Model.FechaDesde.ToString("dd/MM/yyyy") al @Model.FechaHasta.ToString("dd/MM/yyyy")</small>
+            </div>
+        </div>
     </div>
 
+    <h4 class="text-warning mb-3">Resumen general</h4>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3"><div class="card bg-black border-warning h-100"><div class="card-body"><div class="text-secondary">Clientes activos</div><div class="display-6 fw-bold">@Model.TotalClientes</div><small class="text-success">@Model.ClientesNuevos nuevos en el período</small></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card bg-black border-warning h-100"><div class="card-body"><div class="text-secondary">Membresías activas</div><div class="display-6 fw-bold">@Model.MembresiasActivas</div><small class="text-secondary">@Model.MembresiasVencidas vencidas · @Model.MembresiasPendientes pendientes</small></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card bg-black border-warning h-100"><div class="card-body"><div class="text-secondary">Ingresos confirmados</div><div class="display-6 fw-bold">₡@Model.IngresosConfirmados.ToString("N2")</div><small class="text-secondary">@Model.PagosConfirmados pagos confirmados</small></div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="card bg-black border-warning h-100"><div class="card-body"><div class="text-secondary">Inscripciones</div><div class="display-6 fw-bold">@Model.Inscripciones</div><small class="text-secondary">Durante el período</small></div></div></div>
+    </div>
 
-</div>
+    <div class="row g-4 mb-4">
+        <div class="col-xl-7">
+            <div class="card bg-black border-warning h-100">
+                <div class="card-header bg-warning text-dark"><h5 class="mb-0">Ingresos confirmados por mes</h5></div>
+                <div class="card-body">
+                    <canvas id="graficaIngresos" height="120"></canvas>
+                    @if (!Model.IngresosPorMes.Any())
+                    {
+                        <p class="text-secondary mb-0">No hay pagos confirmados en el período seleccionado.</p>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card bg-black border-warning h-100">
+                <div class="card-header bg-warning text-dark"><h5 class="mb-0">Actividad operativa</h5></div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Consultas recibidas</span><strong>@Model.ConsultasRecibidas</strong></div>
+                    <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Consultas pendientes</span><strong>@Model.ConsultasPendientes</strong></div>
+                    <div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>Citas programadas</span><strong>@Model.Citas</strong></div>
+                    <div class="d-flex justify-content-between py-2"><span>Evaluaciones físicas</span><strong>@Model.EvaluacionesFisicas</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<!-- TABLA DE REPORTES -->
-
-<div class="card bg-black border-warning shadow">
-
-
-    <div class="card-body">
-
-        <div class="table-responsive">
-
-            <table class="table table-dark table-hover align-middle">
-
-                <thead>
-
-                    <tr class="text-warning">
-
-                        <th>ID</th>
-                        <th>Tipo</th>
-                        <th>Período</th>
-                        <th>Generado</th>
-                        <th>Estado</th>
-                        <th class="text-center">Acciones</th>
-
-                    </tr>
-
-                </thead>
-
-
+    <div class="card bg-black border-warning">
+        <div class="card-header bg-warning text-dark"><h5 class="mb-0">Detalle de indicadores</h5></div>
+        <div class="card-body table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead><tr class="text-warning"><th>Indicador</th><th class="text-end">Resultado</th><th>Período / criterio</th></tr></thead>
                 <tbody>
-
-
-                    <!-- REPORTE 1 -->
-
-                    <tr>
-
-                        <td>
-                            1
-                        </td>
-
-                        <td>
-                            <strong>Clientes</strong>
-                        </td>
-
-                        <td>
-                            Agosto 2026
-                        </td>
-
-                        <td>
-                            10/08/2026
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Disponible
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info"
-                                    onclick="verReporte(
-                                'Clientes',
-                                'Agosto 2026',
-                                '45 clientes registrados, 38 clientes activos y 7 clientes con membresía próxima a vencer.'
-                                )">
-
-                                Ver reporte
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- REPORTE 2 -->
-
-                    <tr>
-
-                        <td>
-                            2
-                        </td>
-
-                        <td>
-                            <strong>Membresías</strong>
-                        </td>
-
-                        <td>
-                            Agosto 2026
-                        </td>
-
-                        <td>
-                            10/08/2026
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Disponible
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info"
-                                    onclick="verReporte(
-                                'Membresías',
-                                'Agosto 2026',
-                                '28 membresías Básicas, 35 Premium y 12 Elite se encuentran activas actualmente.'
-                                )">
-
-                                Ver reporte
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- REPORTE 3 -->
-
-                    <tr>
-
-                        <td>
-                            3
-                        </td>
-
-                        <td>
-                            <strong>Consultas</strong>
-                        </td>
-
-                        <td>
-                            Agosto 2026
-                        </td>
-
-                        <td>
-                            09/08/2026
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Disponible
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info"
-                                    onclick="verReporte(
-                                'Consultas',
-                                'Agosto 2026',
-                                '24 consultas recibidas, 19 respondidas y 5 consultas pendientes de atención.'
-                                )">
-
-                                Ver reporte
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
-                    <!-- REPORTE 4 -->
-
-                    <tr>
-
-                        <td>
-                            4
-                        </td>
-
-                        <td>
-                            <strong>Progreso físico</strong>
-                        </td>
-
-                        <td>
-                            Últimos 3 meses
-                        </td>
-
-                        <td>
-                            08/08/2026
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-                                Disponible
-                            </span>
-
-                        </td>
-
-                        <td class="text-center">
-
-                            <button class="btn btn-sm btn-outline-info"
-                                    onclick="verReporte(
-                                'Progreso físico',
-                                'Últimos 3 meses',
-                                '32 clientes presentan evolución positiva y 6 clientes requieren seguimiento.'
-                                )">
-
-                                Ver reporte
-
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-
+                    <tr><td>Clientes activos</td><td class="text-end">@Model.TotalClientes</td><td>Estado activo actual</td></tr>
+                    <tr><td>Clientes nuevos</td><td class="text-end">@Model.ClientesNuevos</td><td>Fecha de registro dentro del período</td></tr>
+                    <tr><td>Membresías activas</td><td class="text-end">@Model.MembresiasActivas</td><td>Estado ACTIVA y fechas que se cruzan con el período</td></tr>
+                    <tr><td>Membresías vencidas</td><td class="text-end">@Model.MembresiasVencidas</td><td>Estado VENCIDA o fecha de vencimiento anterior a hoy, dentro del período</td></tr>
+                    <tr><td>Membresías pendientes</td><td class="text-end">@Model.MembresiasPendientes</td><td>Estado PENDIENTE y fecha de inicio dentro del período</td></tr>
+                    <tr><td>Pagos confirmados</td><td class="text-end">@Model.PagosConfirmados</td><td>Fecha de pago dentro del período</td></tr>
+                    <tr><td>Ingresos confirmados</td><td class="text-end">₡@Model.IngresosConfirmados.ToString("N2")</td><td>Suma de Pago.Monto para estado CONFIRMADO</td></tr>
+                    <tr><td>Inscripciones</td><td class="text-end">@Model.Inscripciones</td><td>Fecha de inscripción dentro del período</td></tr>
+                    <tr><td>Consultas recibidas</td><td class="text-end">@Model.ConsultasRecibidas</td><td>Fecha de creación dentro del período</td></tr>
+                    <tr><td>Citas</td><td class="text-end">@Model.Citas</td><td>Fecha de inicio dentro del período</td></tr>
+                    <tr><td>Evaluaciones físicas</td><td class="text-end">@Model.EvaluacionesFisicas</td><td>Fecha de registro dentro del período</td></tr>
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
-
-
-</div>
-
-<!-- MODAL VER REPORTE -->
-
-<div class="modal fade"
-     id="reporteModal"
-     tabindex="-1"
-     aria-hidden="true">
-
-
-    <div class="modal-dialog modal-dialog-centered">
-
-
-        <div class="modal-content bg-dark text-white border-warning">
-
-
-            <div class="modal-header border-warning">
-
-                <h5 class="modal-title text-warning">
-                    Reporte Operativo
-                </h5>
-
-
-                <button type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal">
-                </button>
-
-            </div>
-
-
-            <div class="modal-body">
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Tipo de reporte
-                    </label>
-
-                    <input type="text"
-                           id="tipoReporteModal"
-                           class="form-control bg-black"
-                           readonly>
-
-                </div>
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Período
-                    </label>
-
-                    <input type="text"
-                           id="periodoReporteModal"
-                           class="form-control bg-black"
-                           readonly>
-
-                </div>
-
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Resumen
-                    </label>
-
-                    <textarea id="resumenReporteModal"
-                              class="form-control bg-black"
-                              rows="4"
-                              readonly></textarea>
-
-                </div>
-
-
-            </div>
-
-
-            <div class="modal-footer border-warning">
-
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-
-                    Cerrar
-
-                </button>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-
 </div>
 
 @section Scripts {
-
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-
-        function generarReporte() {
-
-            const tipo =
-                document.getElementById("tipoReporte").value;
-
-            const periodo =
-                document.getElementById("periodoReporte").value;
-
-
-            if (
-                tipo === "Seleccione un reporte" ||
-                periodo === "Seleccione un período"
-            ) {
-
-                Swal.fire({
-
-                    icon: "warning",
-
-                    title: "Datos incompletos",
-
-                    text: "Selecciona el tipo y período del reporte.",
-
-                    confirmButtonColor: "#f59e0b"
-
-                });
-
-                return;
-
-            }
-
-
-            Swal.fire({
-
-                icon: "success",
-
-                title: "¡Reporte generado!",
-
-                text: "El reporte fue generado correctamente.",
-
-                confirmButtonColor: "#f59e0b"
-
+        const etiquetasIngresos = @Html.Raw(JsonSerializer.Serialize(etiquetas));
+        const valoresIngresos = @Html.Raw(JsonSerializer.Serialize(valores));
+        const canvasIngresos = document.getElementById('graficaIngresos');
+        if (canvasIngresos && etiquetasIngresos.length > 0) {
+            new Chart(canvasIngresos, {
+                type: 'bar',
+                data: { labels: etiquetasIngresos, datasets: [{ label: 'Ingresos confirmados (₡)', data: valoresIngresos, backgroundColor: 'rgba(251,191,36,.65)', borderColor: '#fbbf24', borderWidth: 1 }] },
+                options: { responsive: true, plugins: { legend: { labels: { color: '#fff' } } }, scales: { x: { ticks: { color: '#ddd' }, grid: { color: '#333' } }, y: { beginAtZero: true, ticks: { color: '#ddd' }, grid: { color: '#333' } } } }
             });
-
         }
-
-
-        function verReporte(tipo, periodo, resumen) {
-
-            document.getElementById("tipoReporteModal").value =
-                tipo;
-
-            document.getElementById("periodoReporteModal").value =
-                periodo;
-
-            document.getElementById("resumenReporteModal").value =
-                resumen;
-
-
-            new bootstrap.Modal(
-                document.getElementById("reporteModal")
-            ).show();
-
-        }
-
     </script>
-
-
 }

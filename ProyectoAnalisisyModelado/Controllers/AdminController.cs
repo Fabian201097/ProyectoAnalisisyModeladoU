@@ -63,12 +63,23 @@ namespace ProyectoAnalisisyModelado.Controllers
 		{
 			return View();
 		}
-		public IActionResult Dashboard()
-		{
-			return View();
-		}
 
-		public IActionResult Inventario()
+        [HttpGet]
+        public async Task<IActionResult> Dashboard(DateTime? fechaDesde, DateTime? fechaHasta)
+        {
+            var desde = (fechaDesde ?? new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1)).Date;
+            var hasta = (fechaHasta ?? DateTime.Today).Date;
+
+            if (desde > hasta)
+                (desde, hasta) = (hasta, desde);
+
+            var modelo = await ObtenerReporteAsync(desde, hasta);
+
+            return View(modelo);
+        }
+
+
+        public IActionResult Inventario()
 		{
 			return RedirectToAction("Index", "InventarioSprint3");
 		}
