@@ -36,8 +36,8 @@ Al correr el proyecto, iniciar sesión con las siguientes cuentas según el rol 
 | Rol | Correo | Contraseña | Pantalla de destino |
 |---|---|---|---|
 | Administrador | mernandec@gmail.com | Test123 | Panel de administración |
-| Cliente | prueba@gmail.com | prUeba123 | Panel del cliente |
-| Instructor (Colaborador) | isaacmendezm@gmail.com | Test123 | Panel del colaborador |
+| Cliente | prueba@gmail.com | prUeba123* | Panel del cliente |
+| Instructor (Colaborador) | colaborador1@gmail.com | Colaborador12345* | Panel del colaborador |
 
 Las contraseñas distinguen entre mayúsculas y minúsculas. La política de contraseñas del sistema exige al menos 6 caracteres, una mayúscula, una minúscula y un dígito.
 
