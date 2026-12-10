@@ -1,499 +1,576 @@
+@model ProyectoAnalisisyModelado.ViewModel.ProgresoClienteViewModel
+@using System.Text.Json
+
 @{
     ViewData["Title"] = "Mi Progreso";
+
+    var historialGrafica = Model.Historial.OrderBy(x => x.Fecha).ToList();
+
+    var graficaJson = JsonSerializer.Serialize(
+        historialGrafica.Select(r => new
+        {
+            fecha = r.Fecha.ToString("dd/MM/yyyy"),
+            detalles = r.Detalles.Select(d => new
+            {
+                tipo = d.Tipo,
+                valor = d.Valor,
+                unidad = d.Unidad
+            })
+        })
+    );
 }
 
-<div class="container-fluid py-4 bg-dark text-light min-vh-100 escath-view" style="padding-bottom:120px;">
+<div class="wh-analytics-page">
+    <div class="wh-analytics-content">
 
+        <!-- Encabezado -->
+        <section class="wh-analytics-hero">
+            <div class="wh-analytics-inner">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2 class="fw-bold mb-1">Mi progreso físico</h2>
+                        <p class="mb-0">
+                            Registrá tus mediciones, consultá tu historial y seguí tus metas.
+                        </p>
+                    </div>
 
-    <!-- HEADER -->
-
-    <div class="d-flex justify-content-between align-items-center mb-5">
-
-        <div>
-
-            <h2 class="fw-bold mb-1">
-                Mi Progreso Físico
-            </h2>
-
-            <p class="text-secondary mb-0">
-                Registra y consulta tu evolución física.
-            </p>
-
-        </div>
-
-
-        <a asp-controller="Cliente"
-           asp-action="Index"
-           class="btn btn-outline-warning">
-
-            ← Volver al Panel
-
-        </a>
-
-    </div>
-
-
-
-
-
-    <!-- RESUMEN ACTUAL -->
-
-
-    <div class="alert alert-warning text-dark shadow mb-5">
-
-
-        <h4 class="fw-bold">
-            Última evaluación
-        </h4>
-
-
-        <p class="mb-1">
-            Fecha:
-            <strong>
-                05/08/2026
-            </strong>
-        </p>
-
-
-        <p class="mb-0">
-
-            Estado:
-
-            <span class="badge bg-success">
-                En progreso
-            </span>
-
-        </p>
-
-
-    </div>
-
-
-
-
-
-    <!-- INDICADORES -->
-
-
-    <div class="row g-4 mb-5">
-
-
-        <div class="col-md-3">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body text-center">
-
-
-                    <span class="display-5">
-                        ⚖️
-                    </span>
-
-
-                    <h4 class="text-warning mt-3">
-                        Peso
-                    </h4>
-
-
-                    <h2>
-                        78 kg
-                    </h2>
-
-
-                    <p class="text-success">
-                        ↓ 2 kg
-                    </p>
-
-
+                    <a asp-action="Index"
+                       class="wh-analytics-button wh-analytics-button-outline">
+                        ← Volver al panel
+                    </a>
                 </div>
+            </div>
+        </section>
 
+        <!-- Mensajes -->
+        <section class="wh-analytics-section">
 
+            @if (TempData["ProgresoOk"] != null)
+            {
+                <div class="wh-analytics-flash">
+                    @TempData["ProgresoOk"]
+                </div>
+            }
+
+            @if (TempData["ProgresoError"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["ProgresoError"]
+                </div>
+            }
+
+            <!-- Última evaluación -->
+            <div class="wh-analytics-panel mb-4">
+                <div class="wh-analytics-panel-body">
+                    <h5 class="fw-bold mb-2">Última evaluación</h5>
+
+                    @if (Model.FechaUltimoRegistro.HasValue)
+                    {
+                        <span>
+                            Fecha:
+                            <strong>
+                                @Model.FechaUltimoRegistro.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                            </strong>
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="wh-analytics-muted">
+                            Todavía no tenés evaluaciones registradas.
+                            Podés crear la primera desde el formulario.
+                        </span>
+                    }
+                </div>
             </div>
 
+        </section>
 
-        </div>
+        <!-- Últimas mediciones -->
+        <section class="wh-analytics-section">
 
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body text-center">
-
-
-                    <span class="display-5">
-                        💪
-                    </span>
-
-
-                    <h4 class="text-warning mt-3">
-                        Masa muscular
-                    </h4>
-
-
-                    <h2>
-                        62 kg
-                    </h2>
-
-
-                    <p class="text-success">
-                        +3%
-                    </p>
-
-
-                </div>
-
-
+            <div class="wh-analytics-heading">
+                <h4>Últimas mediciones</h4>
             </div>
 
+            <div class="row g-3 mb-4">
 
-        </div>
+                @if (Model.UltimasMediciones.Any())
+                {
+                    @foreach (var medicion in Model.UltimasMediciones)
+                    {
+                        <div class="col-sm-6 col-xl-3">
+                            <div class="wh-analytics-card h-100">
+                                <div class="text-center">
+                                    <h6>@medicion.Nombre</h6>
 
+                                    <h2>
+                                        @medicion.Valor.ToString("0.###")
+                                        <small class="fs-6">@medicion.Unidad</small>
+                                    </h2>
 
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body text-center">
-
-
-                    <span class="display-5">
-                        🔥
-                    </span>
-
-
-                    <h4 class="text-warning mt-3">
-                        Grasa corporal
-                    </h4>
-
-
-                    <h2>
-                        18%
-                    </h2>
-
-
-                    <p class="text-success">
-                        -2%
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body text-center">
-
-
-                    <span class="display-5">
-                        📏
-                    </span>
-
-
-                    <h4 class="text-warning mt-3">
-                        Altura
-                    </h4>
-
-
-                    <h2>
-                        1.78 m
-                    </h2>
-
-
-                    <p>
-                        Registrada
-                    </p>
-
-
-                </div>
-
+                                    @if (medicion.Diferencia.HasValue)
+                                    {
+                                        <small class="wh-analytics-muted">
+                                            @(medicion.Diferencia.Value > 0 ? "+" : "")@medicion.Diferencia.Value.ToString("0.###")
+                                            @medicion.Unidad respecto al registro anterior
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <small class="wh-analytics-muted">
+                                            Primera medición
+                                        </small>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="wh-analytics-panel">
+                            <div class="wh-analytics-panel-body">
+                                <p class="wh-analytics-empty mb-0">
+                                    Aún no hay mediciones para mostrar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
 
             </div>
+        </section>
 
+        <!-- Formularios y gráfica -->
+        <section class="wh-analytics-section">
 
-        </div>
+            <div class="row g-4 mb-4">
 
+                <!-- Registrar evaluación -->
+                <div class="col-xl-6">
+                    <div class="wh-analytics-panel h-100">
 
-    </div>
-
-
-
-
-
-    <!-- REGISTRAR PROGRESO -->
-
-
-    <div class="row g-4">
-
-
-
-        <div class="col-lg-6">
-
-
-            <div class="card bg-black border-warning shadow">
-
-
-                <div class="card-header bg-warning text-dark">
-
-
-                    <h4 class="mb-0">
-                        Registrar nueva medición
-                    </h4>
-
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <form>
-
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Peso actual (kg)
-                            </label>
-
-                            <input type="number"
-                                   class="form-control"
-                                   placeholder="Ej: 77">
-
+                        <div class="wh-analytics-panel-header">
+                            <h4 class="mb-0">Registrar evaluación</h4>
                         </div>
 
+                        <div class="wh-analytics-panel-body">
 
+                            <form asp-action="RegistrarProgreso" method="post">
+                                @Html.AntiForgeryToken()
 
-                        <div class="mb-3">
+                                <p class="wh-analytics-muted">
+                                    Ingresá solamente las mediciones que te hayan realizado.
+                                    Los campos vacíos no se guardan.
+                                </p>
 
-                            <label class="form-label">
-                                Porcentaje de grasa
-                            </label>
+                                @for (var i = 0; i < Model.TiposMedicion.Count; i++)
+                                {
+                                    <div class="row align-items-center mb-3">
 
-                            <input type="number"
-                                   class="form-control"
-                                   placeholder="Ej: 17">
+                                        <div class="col-7">
+                                            <label class="wh-analytics-label">
+                                                @Model.TiposMedicion[i].Nombre
+                                                (@Model.TiposMedicion[i].Unidad)
+                                            </label>
+                                        </div>
+
+                                        <div class="col-5">
+                                            <input type="hidden"
+                                                   name="Mediciones[@i].TipoMedicionFisicaId"
+                                                   value="@Model.TiposMedicion[i].Id" />
+
+                                            <input class="wh-analytics-input"
+                                                   type="number"
+                                                   step="0.001"
+                                                   min="0.001"
+                                                   name="Mediciones[@i].Valor"
+                                                   placeholder="Valor" />
+                                        </div>
+
+                                    </div>
+                                }
+
+                                <div class="mb-3 mt-3">
+                                    <label class="wh-analytics-label">
+                                        Observaciones
+                                    </label>
+
+                                    <textarea class="wh-analytics-input"
+                                              name="Observacion"
+                                              rows="3"
+                                              maxlength="1000"
+                                              placeholder="Comentarios sobre esta evaluación"></textarea>
+                                </div>
+
+                                <button type="submit" class="wh-analytics-button">
+                                    Guardar evaluación
+                                </button>
+
+                            </form>
 
                         </div>
-
-
-
-                        <div class="mb-3">
-
-                            <label class="form-label">
-                                Observaciones
-                            </label>
-
-                            <textarea class="form-control"
-                                      rows="3"
-                                      placeholder="Comentarios sobre tu progreso"></textarea>
-
-                        </div>
-
-
-
-                        <div class="text-end">
-
-
-                            <button type="button"
-                                    class="btn btn-warning"
-                                    onclick="guardarProgreso()">
-
-                                Guardar Progreso
-
-                            </button>
-
-
-                        </div>
-
-
-                    </form>
-
-
+                    </div>
                 </div>
 
+                <!-- Evolución de mediciones -->
+                <div class="col-xl-6">
+                    <div class="wh-analytics-panel h-100">
+
+                        <div class="wh-analytics-panel-header">
+                            <h4 class="mb-0">Evolución de mediciones</h4>
+                        </div>
+
+                        <div class="wh-analytics-panel-body">
+
+                            @if (Model.Historial.Any())
+                            {
+                                <label for="tipoGrafica" class="wh-analytics-label">
+                                    Medición a consultar
+                                </label>
+
+                                <select id="tipoGrafica"
+                                        class="wh-analytics-input mb-3">
+                                </select>
+
+                                <div class="wh-analytics-chart">
+                                    <canvas id="graficaProgreso" height="180"></canvas>
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="wh-analytics-empty">
+                                    La gráfica aparecerá cuando registres al menos una evaluación.
+                                </p>
+                            }
+
+                        </div>
+                    </div>
+                </div>
 
             </div>
+        </section>
 
+        <!-- Metas físicas -->
+        <section class="wh-analytics-section">
 
-        </div>
+            <div class="row g-4 mb-4">
 
+                <!-- Crear meta -->
+                <div class="col-xl-5">
+                    <div class="wh-analytics-panel h-100">
 
+                        <div class="wh-analytics-panel-header">
+                            <h4 class="mb-0">Crear una meta física</h4>
+                        </div>
 
+                        <div class="wh-analytics-panel-body">
 
+                            <form asp-action="CrearMetaFisica" method="post">
+                                @Html.AntiForgeryToken()
 
+                                <div class="mb-3">
+                                    <label class="wh-analytics-label">
+                                        Tipo de medición
+                                    </label>
 
-        <!-- HISTORIAL -->
+                                    <select class="wh-analytics-input"
+                                            name="TipoMedicionFisicaId"
+                                            required>
 
+                                        <option value="">Seleccioná...</option>
 
-        <div class="col-lg-6">
+                                        @foreach (var tipo in Model.TiposMedicion)
+                                        {
+                                            <option value="@tipo.Id">
+                                                @tipo.Nombre (@tipo.Unidad)
+                                            </option>
+                                        }
 
+                                    </select>
+                                </div>
 
-            <div class="card bg-black border-warning shadow">
+                                <div class="mb-3">
+                                    <label class="wh-analytics-label">
+                                        Valor objetivo
+                                    </label>
 
+                                    <input class="wh-analytics-input"
+                                           type="number"
+                                           step="0.001"
+                                           min="0.001"
+                                           name="ValorObjetivo"
+                                           required />
+                                </div>
 
-                <div class="card-header bg-warning text-dark">
+                                <div class="mb-3">
+                                    <label class="wh-analytics-label">
+                                        Fecha de inicio
+                                    </label>
 
+                                    <input class="wh-analytics-input"
+                                           type="date"
+                                           name="FechaInicio"
+                                           value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                                           required />
+                                </div>
 
-                    <h4 class="mb-0">
-                        Historial de evolución
-                    </h4>
+                                <div class="mb-3">
+                                    <label class="wh-analytics-label">
+                                        Fecha objetivo (opcional)
+                                    </label>
 
+                                    <input class="wh-analytics-input"
+                                           type="date"
+                                           name="FechaObjetivo" />
+                                </div>
 
+                                <div class="mb-3">
+                                    <label class="wh-analytics-label">
+                                        Observación
+                                    </label>
+
+                                    <textarea class="wh-analytics-input"
+                                              name="Observacion"
+                                              maxlength="500"
+                                              rows="2"></textarea>
+                                </div>
+
+                                <button type="submit" class="wh-analytics-button">
+                                    Guardar meta
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Mis metas -->
+                <div class="col-xl-7">
+                    <div class="wh-analytics-panel h-100">
 
+                        <div class="wh-analytics-panel-header">
+                            <h4 class="mb-0">Mis metas</h4>
+                        </div>
 
-                <div class="card-body">
+                        <div class="wh-analytics-panel-body">
 
+                            @if (Model.Metas.Any())
+                            {
+                                <div class="table-responsive">
 
-                    <table class="table table-dark table-hover">
+                                    <table class="wh-analytics-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Medición</th>
+                                                <th>Actual</th>
+                                                <th>Objetivo</th>
+                                                <th>Estado</th>
+                                                <th>Fecha objetivo</th>
+                                            </tr>
+                                        </thead>
 
+                                        <tbody>
+                                            @foreach (var meta in Model.Metas)
+                                            {
+                                                <tr>
+                                                    <td>@meta.Tipo</td>
 
-                        <thead>
+                                                    <td>
+                                                        @(meta.ValorActual.HasValue
+                                                                                                        ? meta.ValorActual.Value.ToString("0.###") + " " + meta.Unidad
+                                                                                                        : "Sin registro")
+                                            </td>
 
+                                                    <td>
+                                                        @meta.Objetivo.ToString("0.###") @meta.Unidad
+                                                    </td>
 
-                            <tr class="text-warning">
+                                                    <td>
+                                                        <span class="badge @(meta.Estado == "Activa" ? "bg-info text-dark" : meta.Estado == "Alcanzada" ? "bg-success" : "bg-secondary")">
+                                                            @meta.Estado
+                                                        </span>
+                                                    </td>
 
-                                <th>
-                                    Fecha
-                                </th>
+                                                    <td>
+                                                        @(meta.FechaObjetivo?.ToString("dd/MM/yyyy") ?? "Sin fecha")
+                                                    </td>
+                                                </tr>
+                                                                                }
+                                        </tbody>
+                                    </table>
 
-                                <th>
-                                    Peso
-                                </th>
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="wh-analytics-empty">
+                                    Todavía no registraste metas físicas.
+                                </p>
+                            }
 
-                                <th>
-                                    Grasa
-                                </th>
-
-                            </tr>
-
-
-                        </thead>
-
-
-
-                        <tbody>
-
-
-                            <tr>
-
-                                <td>
-                                    05/08/2026
-                                </td>
-
-                                <td>
-                                    78 kg
-                                </td>
-
-                                <td>
-                                    18%
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>
-                                    05/07/2026
-                                </td>
-
-                                <td>
-                                    80 kg
-                                </td>
-
-                                <td>
-                                    20%
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>
-                                    05/06/2026
-                                </td>
-
-                                <td>
-                                    82 kg
-                                </td>
-
-                                <td>
-                                    22%
-                                </td>
-
-                            </tr>
-
-
-                        </tbody>
-
-
-                    </table>
-
-
+                        </div>
+                    </div>
                 </div>
-
 
             </div>
+        </section>
 
+        <!-- Historial -->
+        <section class="wh-analytics-section">
 
-        </div>
+            <div class="wh-analytics-panel">
 
+                <div class="wh-analytics-panel-header">
+                    <h4 class="mb-0">Historial de evaluaciones</h4>
+                </div>
+
+                <div class="wh-analytics-panel-body">
+
+                    @if (Model.Historial.Any())
+                    {
+                        @foreach (var registro in Model.Historial)
+                        {
+                            <div class="border-bottom py-3">
+
+                                <div class="d-flex justify-content-between flex-wrap">
+                                    <strong>
+                                        @registro.Fecha.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                    </strong>
+
+                                    <span class="wh-analytics-muted">
+                                        Registro #@registro.Id
+                                    </span>
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-3 mt-2">
+
+                                    @foreach (var detalle in registro.Detalles)
+                                    {
+                                        <span class="wh-analytics-status">
+                                            @detalle.Tipo:
+                                            @detalle.Valor.ToString("0.###")
+                                            @detalle.Unidad
+                                        </span>
+                                    }
+
+                                </div>
+
+                                @if (!string.IsNullOrWhiteSpace(registro.Observacion))
+                                {
+                                    <p class="wh-analytics-muted mb-0 mt-2">
+                                        @registro.Observacion
+                                    </p>
+                                }
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="wh-analytics-empty mb-0">
+                            No hay evaluaciones registradas todavía.
+                        </p>
+                    }
+
+                </div>
+            </div>
+        </section>
 
     </div>
-
-
-
 </div>
 
-
-
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
+        const historialProgreso = @Html.Raw(graficaJson);
 
-        function guardarProgreso(){
+        const selector = document.getElementById('tipoGrafica');
+        const canvas = document.getElementById('graficaProgreso');
 
-            Swal.fire({
+        if (selector && canvas && historialProgreso.length) {
 
-                icon:'success',
-                title:'¡Progreso registrado!',
-                text:'Tu nueva medición fue guardada correctamente.',
-                confirmButtonColor:'#f59e0b'
+            const tiposDisponibles = [
+                ...new Set(
+                    historialProgreso.flatMap(r =>
+                        r.detalles.map(d => d.tipo)
+                    )
+                )
+            ].sort();
 
+            tiposDisponibles.forEach(tipo => {
+                const op = document.createElement('option');
+                op.value = tipo;
+                op.textContent = tipo;
+                selector.appendChild(op);
             });
 
+            const contexto = canvas.getContext('2d');
+            let grafica;
+
+            function actualizarGrafica(tipo) {
+
+                const puntos = historialProgreso.map(r => {
+                    const d = r.detalles.find(x => x.tipo === tipo);
+
+                    return d
+                        ? { fecha: r.fecha, valor: d.valor, unidad: d.unidad }
+                        : null;
+                }).filter(Boolean);
+
+                if (grafica) {
+                    grafica.destroy();
+                }
+
+                grafica = new Chart(contexto, {
+                    type: 'line',
+
+                    data: {
+                        labels: puntos.map(p => p.fecha),
+
+                        datasets: [{
+                            label: tipo + (puntos[0] ? ' (' + puntos[0].unidad + ')' : ''),
+                            data: puntos.map(p => p.valor),
+                            borderColor: '#fbbf24',
+                            backgroundColor: 'rgba(251,191,36,.15)',
+                            tension: .25,
+                            fill: true
+                        }]
+                    },
+
+                    options: {
+                        responsive: true,
+
+                        scales: {
+                            y: {
+                                ticks: { color: '#ddd' },
+                                grid: { color: '#333' }
+                            },
+
+                            x: {
+                                ticks: { color: '#ddd' },
+                                grid: { color: '#333' }
+                            }
+                        },
+
+                        plugins: {
+                            legend: {
+                                labels: { color: '#fff' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            selector.value = tiposDisponibles[0];
+            actualizarGrafica(selector.value);
+
+            selector.addEventListener('change', e => {
+                actualizarGrafica(e.target.value);
+            });
         }
-
     </script>
-
 }

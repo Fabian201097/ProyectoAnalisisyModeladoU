@@ -1,525 +1,183 @@
+@model ProyectoAnalisisyModelado.ViewModel.ClienteDashboardViewModel
+
 @{
     ViewData["Title"] = "Dashboard Cliente";
 }
 
-<div class="container-fluid py-4 bg-dark text-light min-vh-100 escath-view" style="padding-bottom:120px;">
-
-
-    <!-- HEADER -->
-
-    <div class="d-flex justify-content-between align-items-center mb-5">
-
-
-        <div>
-
-            <h2 class="fw-bold mb-1">
-                Hola, @User.Identity?.Name 👋
-            </h2>
-
-
-            <p class="text-secondary mb-0">
-                Bienvenido a tu panel personal Wellness Hub.
-            </p>
-
-        </div>
-
-
-        <a asp-controller="Cliente"
-           asp-action="Index"
-           class="btn btn-outline-warning">
-
-            ← Volver al Panel
-
-        </a>
-
-
-    </div>
-
-
-
-
-
-    <!-- RESUMEN PRINCIPAL -->
-
-
-    <div class="row g-4 mb-5">
-
-
-        <!-- MEMBRESIA -->
-
-
-        <div class="col-lg-4">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body">
-
-
-                    <div class="d-flex justify-content-between">
-
-
-                        <h4 class="text-warning">
-                            Membresía
-                        </h4>
-
-
-                        <span class="display-6">
-                            💳
-                        </span>
-
-
-                    </div>
-
-
-                    <hr class="border-warning">
-
-
-                    <h3>
-                        Premium
-                    </h3>
-
-
-                    <p>
-                        Estado:
-                        <span class="badge bg-success">
-                            Activa
-                        </span>
-                    </p>
-
-
-                    <p>
-                        Vencimiento:
-                        <strong>
-                            30/08/2026
-                        </strong>
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <!-- ACTIVIDADES -->
-
-
-        <div class="col-lg-4">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body">
-
-
-                    <div class="d-flex justify-content-between">
-
-
-                        <h4 class="text-warning">
-                            Actividades
-                        </h4>
-
-
-                        <span class="display-6">
-                            🏋️
-                        </span>
-
-
-                    </div>
-
-
-                    <hr class="border-warning">
-
-
-                    <h3>
-                        3
-                    </h3>
-
-
-                    <p>
-                        Clases inscritas este mes.
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-
-
-
-        <!-- PROGRESO -->
-
-
-        <div class="col-lg-4">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-body">
-
-
-                    <div class="d-flex justify-content-between">
-
-
-                        <h4 class="text-warning">
-                            Progreso
-                        </h4>
-
-
-                        <span class="display-6">
-                            📈
-                        </span>
-
-
-                    </div>
-
-
-                    <hr class="border-warning">
-
-
-                    <h3 class="text-success">
-                        +15%
-                    </h3>
-
-
-                    <p>
-                        Evolución física.
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </div>
-
-
-
-
-
-    <!-- INFORMACION DEL CLIENTE -->
-
-
-    <div class="row g-4 mb-5">
-
-
-
-        <!-- PROXIMAS ACTIVIDADES -->
-
-
-        <div class="col-lg-6">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-header bg-warning text-dark">
-
-                    <h4 class="mb-0">
-                        Próximas actividades
-                    </h4>
-
-                </div>
-
-
-
-                <div class="card-body">
-
-
-                    <div class="mb-3">
-
-                        <h5>
-                            🧘 Yoga
-                        </h5>
-
-                        <p class="text-secondary mb-0">
-                            Lunes - 6:00 PM
-                        </p>
-
-                    </div>
-
-
-                    <hr class="border-secondary">
-
-
-                    <div class="mb-3">
-
-                        <h5>
-                            🏋️ Cross Training
-                        </h5>
-
-                        <p class="text-secondary mb-0">
-                            Martes - 7:00 PM
-                        </p>
-
-                    </div>
-
-
-                    <hr class="border-secondary">
-
-
+<div class="wh-analytics-page">
+    <div class="wh-analytics-content">
+
+        <section class="wh-analytics-hero">
+            <div class="wh-analytics-inner">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                     <div>
-
-                        <h5>
-                            🏃‍🌿 Clase al aire libre
-                        </h5>
-
-                        <p class="text-secondary mb-0">
-                            Viernes - 5:00 PM
-                        </p>
-
+                        <h2 class="fw-bold mb-1">Hola, @Model.NombreCliente 👋</h2>
+                        <p class="mb-0">Resumen de tus actividades y estado de tu membresía.</p>
                     </div>
 
+                    <a asp-controller="Cliente" asp-action="Index"
+                       class="wh-analytics-button wh-analytics-button-outline">
+                        ← Volver al panel
+                    </a>
+                </div>
+            </div>
+        </section>
 
+        <section class="wh-analytics-section">
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-4">
+                    <div class="wh-analytics-card h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Membresía</h4>
+                            <span class="wh-analytics-icon">💳</span>
+                        </div>
+
+                        <hr />
+
+                        @if (Model.NombreMembresia != null)
+                        {
+                            <h3>@Model.NombreMembresia</h3>
+
+                            <p>
+                                Estado:
+                                <span class="badge @(string.Equals(Model.EstadoMembresia, "Activa", StringComparison.OrdinalIgnoreCase) ? "bg-success" : "bg-secondary")">
+                                    @Model.EstadoMembresia
+                                </span>
+                            </p>
+
+                            <p class="mb-0">
+                                Vencimiento:
+                                <strong>@Model.FechaVencimientoMembresia?.ToString("dd/MM/yyyy")</strong>
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="wh-analytics-muted mb-0">
+                                No tenés una membresía registrada.
+                            </p>
+                        }
+                    </div>
                 </div>
 
+                <div class="col-lg-4">
+                    <div class="wh-analytics-card h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Actividades</h4>
+                            <span class="wh-analytics-icon">🏋️</span>
+                        </div>
+
+                        <hr />
+
+                        <h3>@Model.InscripcionesMes</h3>
+                        <p class="mb-0">Inscripciones realizadas este mes.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="wh-analytics-card h-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Mi progreso</h4>
+                            <span class="wh-analytics-icon">📈</span>
+                        </div>
+
+                        <hr />
+
+                        <h3>@Model.RegistrosProgreso</h3>
+                        <p>Evaluaciones físicas registradas.</p>
+
+                        <a asp-action="Progreso"
+                           class="wh-analytics-button mt-2">
+                            Ver mi progreso
+                        </a>
+                    </div>
+                </div>
 
             </div>
+        </section>
 
+        <section class="wh-analytics-section">
+            <div class="row g-4">
 
-        </div>
+                <div class="col-lg-8">
+                    <div class="wh-analytics-panel h-100">
+                        <div class="wh-analytics-panel-header">
+                            <h4 class="mb-0">Próximas actividades</h4>
+                        </div>
 
+                        <div class="wh-analytics-panel-body">
+                            @if (Model.ProximasActividades.Any())
+                            {
+                                @foreach (var actividad in Model.ProximasActividades)
+                                {
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 py-3">
+                                        <div>
+                                            <h5 class="mb-1">@actividad.Nombre</h5>
+                                            <span class="wh-analytics-muted">
+                                                @actividad.Inicio.ToString("dddd dd/MM/yyyy · hh:mm tt")
+                                            </span>
+                                        </div>
 
+                                        <span class="wh-analytics-status">
+                                            @actividad.Estado
+                                        </span>
+                                    </div>
 
+                                    <hr />
+                                }
+                            }
+                            else
+                            {
+                                <p class="wh-analytics-empty mb-0">
+                                    No tenés actividades próximas inscritas.
+                                </p>
+                            }
 
-
-
-        <!-- ULTIMO PAGO -->
-
-
-        <div class="col-lg-6">
-
-
-            <div class="card bg-black border-warning shadow h-100">
-
-
-                <div class="card-header bg-warning text-dark">
-
-
-                    <h4 class="mb-0">
-                        Información de pago
-                    </h4>
-
-
+                            <a asp-action="Actividades"
+                               class="wh-analytics-button wh-analytics-button-outline mt-2">
+                                Consultar actividades
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
+                <div class="col-lg-4">
+                    <div class="wh-analytics-panel h-100">
+                        <div class="wh-analytics-panel-header">
+                            <h4 class="mb-0">Accesos rápidos</h4>
+                        </div>
 
+                        <div class="wh-analytics-panel-body d-grid gap-2">
+                            <a asp-action="Perfil"
+                               class="wh-analytics-button wh-analytics-button-outline">
+                                Mi perfil
+                            </a>
 
-                <div class="card-body">
+                            <a asp-action="Membresia"
+                               class="wh-analytics-button wh-analytics-button-outline">
+                                Mi membresía
+                            </a>
 
+                            <a asp-action="Pagos"
+                               class="wh-analytics-button wh-analytics-button-outline">
+                                Mis pagos
+                            </a>
 
-                    <p>
-                        Último pago:
-                    </p>
+                            <a asp-action="Actividades"
+                               class="wh-analytics-button wh-analytics-button-outline">
+                                Mis actividades
+                            </a>
 
-
-                    <h3>
-                        $60
-                    </h3>
-
-
-                    <p>
-                        Fecha:
-                        <strong>
-                            30/07/2026
-                        </strong>
-                    </p>
-
-
-                    <p>
-                        Método:
-                        💳 Tarjeta terminada en 4582
-                    </p>
-
-
-                    <span class="badge bg-success">
-                        Pago realizado
-                    </span>
-
-
+                            <a asp-action="Progreso"
+                               class="wh-analytics-button wh-analytics-button-outline">
+                                Mi progreso físico
+                            </a>
+                        </div>
+                    </div>
                 </div>
-
 
             </div>
-
-
-        </div>
-
-
+        </section>
 
     </div>
-
-
-
-
-
-
-    <!-- ACCESOS RAPIDOS -->
-
-
-    <h3 class="mb-4">
-        Accesos rápidos
-    </h3>
-
-
-
-    <div class="row g-4">
-
-
-
-        <div class="col-md-3">
-
-
-            <a asp-controller="Cliente"
-               asp-action="Perfil"
-               class="client-card text-decoration-none">
-
-
-                <div class="card bg-black border-warning shadow text-center p-4">
-
-
-                    <span class="display-5">
-                        👤
-                    </span>
-
-
-                    <h5 class="text-warning mt-3">
-                        Mi Perfil
-                    </h5>
-
-
-                </div>
-
-
-            </a>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <a asp-controller="Cliente"
-               asp-action="Membresia"
-               class="client-card text-decoration-none">
-
-
-                <div class="card bg-black border-warning shadow text-center p-4">
-
-
-                    <span class="display-5">
-                        💳
-                    </span>
-
-
-                    <h5 class="text-warning mt-3">
-                        Membresía
-                    </h5>
-
-
-                </div>
-
-
-            </a>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <a asp-controller="Cliente"
-               asp-action="Nutricion"
-               class="client-card text-decoration-none">
-
-
-                <div class="card bg-black border-warning shadow text-center p-4">
-
-
-                    <span class="display-5">
-                        🥗
-                    </span>
-
-
-                    <h5 class="text-warning mt-3">
-                        Nutrición
-                    </h5>
-
-
-                </div>
-
-
-            </a>
-
-
-        </div>
-
-
-
-
-
-        <div class="col-md-3">
-
-
-            <a asp-controller="Cliente"
-               asp-action="Progreso"
-               class="client-card text-decoration-none">
-
-
-                <div class="card bg-black border-warning shadow text-center p-4">
-
-
-                    <span class="display-5">
-                        📈
-                    </span>
-
-
-                    <h5 class="text-warning mt-3">
-                        Progreso
-                    </h5>
-
-
-                </div>
-
-
-            </a>
-
-
-        </div>
-
-
-
-    </div>
-
-
-
 </div>

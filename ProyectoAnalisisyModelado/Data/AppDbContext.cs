@@ -27,7 +27,13 @@ public class AppDbContext : DbContext
 	public DbSet<ColaboradorServicio> ColaboradoresServicio => Set<ColaboradorServicio>();
 	public DbSet<HorarioColaborador> HorariosColaborador => Set<HorarioColaborador>();
 	public DbSet<BloqueoHorario> BloqueosHorario => Set<BloqueoHorario>();
-	protected override void OnModelCreating(ModelBuilder b)
+    public DbSet<TipoMedicionFisica> TiposMedicionFisica => Set<TipoMedicionFisica>();
+    public DbSet<EstadoMetaFisica> EstadosMetaFisica => Set<EstadoMetaFisica>();
+    public DbSet<RegistroProgresoFisico> RegistrosProgresoFisico => Set<RegistroProgresoFisico>();
+    public DbSet<DetalleProgresoFisico> DetallesProgresoFisico => Set<DetalleProgresoFisico>();
+    public DbSet<MetaFisica> MetasFisicas => Set<MetaFisica>();
+
+    protected override void OnModelCreating(ModelBuilder b)
 	{
 		b.Entity<Persona>(e => {
 			e.ToTable("Persona"); e.HasKey(x => x.PersonaId);
@@ -156,5 +162,41 @@ public class AppDbContext : DbContext
 			e.ToTable("BloqueoHorario"); e.HasKey(x => x.BloqueoHorarioId);
 			e.Property(x => x.Motivo).HasMaxLength(250);
 		});
-	}
+        
+        b.Entity<TipoMedicionFisica>(e => {
+            e.ToTable("TipoMedicionFisica"); e.HasKey(x => x.TipoMedicionFisicaId);
+            e.Property(x => x.Codigo).HasMaxLength(30).IsUnicode(false);
+            e.Property(x => x.Nombre).HasMaxLength(100);
+            e.Property(x => x.UnidadMedida).HasMaxLength(20);
+        });
+        b.Entity<EstadoMetaFisica>(e => {
+            e.ToTable("EstadoMetaFisica"); e.HasKey(x => x.EstadoMetaFisicaId);
+            e.Property(x => x.Codigo).HasMaxLength(20).IsUnicode(false);
+            e.Property(x => x.Nombre).HasMaxLength(50);
+        });
+        b.Entity<RegistroProgresoFisico>(e => {
+            e.ToTable("RegistroProgresoFisico"); e.HasKey(x => x.RegistroProgresoFisicoId);
+            e.Property(x => x.FechaRegistro).HasColumnType("datetime2(0)").HasDefaultValueSql("sysutcdatetime()");
+            e.Property(x => x.UsuarioId).HasMaxLength(450);
+            e.Property(x => x.Observacion).HasMaxLength(1000);
+            e.HasMany(x => x.Detalles).WithOne(x => x.Registro).HasForeignKey(x => x.RegistroProgresoFisicoId);
+        });
+        b.Entity<DetalleProgresoFisico>(e => {
+            e.ToTable("DetalleProgresoFisico"); e.HasKey(x => new { x.RegistroProgresoFisicoId, x.TipoMedicionFisicaId });
+            e.Property(x => x.Valor).HasColumnType("decimal(10,3)");
+            e.HasOne(x => x.TipoMedicion).WithMany().HasForeignKey(x => x.TipoMedicionFisicaId);
+        });
+        b.Entity<MetaFisica>(e => {
+            e.ToTable("MetaFisica"); e.HasKey(x => x.MetaFisicaId);
+            e.Property(x => x.ValorObjetivo).HasColumnType("decimal(10,3)");
+            e.Property(x => x.FechaInicio).HasColumnType("date").HasDefaultValueSql("CONVERT(date,getdate())");
+            e.Property(x => x.FechaObjetivo).HasColumnType("date");
+            e.Property(x => x.FechaCumplimiento).HasColumnType("date");
+            e.Property(x => x.FechaCreacion).HasColumnType("datetime2(0)").HasDefaultValueSql("sysutcdatetime()");
+            e.Property(x => x.UsuarioId).HasMaxLength(450);
+            e.Property(x => x.Observacion).HasMaxLength(500);
+            e.HasOne(x => x.TipoMedicion).WithMany().HasForeignKey(x => x.TipoMedicionFisicaId);
+            e.HasOne(x => x.Estado).WithMany().HasForeignKey(x => x.EstadoMetaFisicaId);
+        });
+    }
 }

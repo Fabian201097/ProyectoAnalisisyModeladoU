@@ -180,14 +180,15 @@ namespace ProyectoAnalisisyModelado.Controllers
 		{
 			return View();
 		}
-		public IActionResult Progreso()
-		{
-			return View();
-		}
-		public IActionResult Dashboard()
-		{
-			return View();
-		}
+		//public IActionResult Progreso()
+		//{
+		//	return View();
+		//}
+		//public IActionResult Dashboard()
+		//{
+		//	return View();
+		//} 
+
 	}
 }
 
